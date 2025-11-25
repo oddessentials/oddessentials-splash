@@ -1,5 +1,3 @@
-Here’s a ready-to-drop-in `README.md` for the ASCII cube project:
-
 ````md
 # OddEssentials — ASCII Cube Splash
 
