@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.0.1...v1.1.0) (2025-11-25)
+
+
+### Features
+
+* update title, redirect, and deploy ([e1cb02a](https://github.com/oddessentials/oddessentials-splash/commit/e1cb02a24d1ad3488e9f841cae70582a27ef8c1e))
+
 ## [1.0.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.0.0...v1.0.1) (2025-11-25)
 
 
