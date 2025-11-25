@@ -421,7 +421,7 @@ const loader = new THREE.TextureLoader();
       material.uniforms.opacity.value = 1 - p;
       if (!hasNavigated && t > 1.6) {
         hasNavigated = true;
-        window.location.href = "chat.html";
+        window.location.href = "index.html";
       }
     }
 
