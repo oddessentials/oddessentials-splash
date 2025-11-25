@@ -1,3 +1,10 @@
+## [1.1.3](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.2...v1.1.3) (2025-11-25)
+
+
+### Bug Fixes
+
+* memory leaks resolved ([03378b7](https://github.com/oddessentials/oddessentials-splash/commit/03378b77ee4e2f9b46749737e81aa290924e5444))
+
 ## [1.1.2](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.1...v1.1.2) (2025-11-25)
 
 
