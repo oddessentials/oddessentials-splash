@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   viewBox="0 0 340.0488527563874 340.0488527563874"
+   width="340.0488527563874"
+   height="340.0488527563874"
+   version="1.1"
+   id="svg5"
+   sodipodi:docname="logo.svg"
+   inkscape:version="1.4.2 (f4327f4, 2025-05-13)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs5" />
+  <sodipodi:namedview
+     id="namedview5"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="1.786508"
+     inkscape:cx="111.95024"
+     inkscape:cy="252.16792"
+     inkscape:window-width="1615"
+     inkscape:window-height="1211"
+     inkscape:window-x="1006"
+     inkscape:window-y="56"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="g5"
+     showguides="true" />
+  <rect
+     x="0"
+     y="0"
+     width="340.0488527563874"
+     height="340.0488527563874"
+     fill="white"
+     id="rect1" />
+  <g
+     transform="translate(170.0244263781937, 170.0244263781937) rotate(-45) scale(-1,1) translate(-140.45084971874738, -100.0)"
+     id="g5">
+    <circle
+       cx="100.0"
+       cy="100.0"
+       r="80.90169943749474"
+       fill="none"
+       stroke="black"
+       stroke-width="38.19660112501052"
+       id="circle1" />
+    <rect
+       x="80.90169943749474"
+       y="0.0"
+       width="38.19660112501052"
+       height="200.0"
+       fill="black"
+       id="rect2" />
+    <rect
+       x="119.09830056250526"
+       y="161.80339887498948"
+       width="161.80339887498948"
+       height="38.19660112501052"
+       fill="black"
+       id="rect3" />
+    <rect
+       x="117.66627"
+       y="80.750519"
+       width="163.08426"
+       height="38.49897"
+       fill="#000000"
+       id="rect4"
+       style="stroke-width:1.00792" />
+    <rect
+       x="119.09830056250526"
+       y="0.0"
+       width="161.80339887498948"
+       height="38.19660112501052"
+       fill="black"
+       id="rect5" />
+    <text
+       xml:space="preserve"
+       style="font-size:37.3333px;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;fill:#ffffff"
+       x="73.128159"
+       y="343.5806"
+       id="text1"
+       transform="matrix(-0.70710678,0.70710678,0.70710678,0.70710678,0,0)"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         x="73.128159"
+         y="343.5806"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:37.3333px;font-family:'Open Sans';-inkscape-font-specification:'Open Sans';fill:#000000">™</tspan></text>
+  </g>
+</svg>
