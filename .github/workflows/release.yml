@@ -4,6 +4,11 @@ on:
   push:
     branches: ["main"]
 
+permissions:
+ contents: write      # allow pushing tags & commits (CHANGELOG, package.json)
+ issues: write        # allow @semantic-release/github to read/write issues
+ pull-requests: write # optional but nice for comments / PR integration
+
 jobs:
   release:
     runs-on: ubuntu-latest
