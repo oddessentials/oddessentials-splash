@@ -17,7 +17,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:svgo && vite build && node obfuscate.mjs",
+    "build": "vite build && node obfuscate.mjs",
     "build:svgo": "svgo -f public/img --config=svgo.config.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules",
