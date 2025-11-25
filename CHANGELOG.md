@@ -1,3 +1,10 @@
+## [1.1.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.0...v1.1.1) (2025-11-25)
+
+
+### Bug Fixes
+
+* deployment wiring ([5465a19](https://github.com/oddessentials/oddessentials-splash/commit/5465a1955bf860bf0d633613b0a32d24ea7e6eeb))
+
 # [1.1.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.0.1...v1.1.0) (2025-11-25)
 
 
