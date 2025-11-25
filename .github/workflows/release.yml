@@ -60,6 +60,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: "oddessentials-splash"   # <-- your Pages project name
-          directory: "dist"                     # Vite build output
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+          projectName: "oddessentials-splash"
+          directory: "dist"
