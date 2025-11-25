@@ -5,9 +5,9 @@ on:
     branches: ["main"]
 
 permissions:
- contents: write      # allow pushing tags & commits (CHANGELOG, package.json)
- issues: write        # allow @semantic-release/github to read/write issues
- pull-requests: write # optional but nice for comments / PR integration
+  contents: write      # allow pushing tags & commits (CHANGELOG, package.json)
+  issues: write        # allow semantic-release git plugin to touch issues if needed
+  pull-requests: write # optional but handy for future integrations
 
 jobs:
   release:
@@ -47,7 +47,7 @@ jobs:
         run: |
           payload=$(cat <<EOF
           {
-            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on `main`.\nGit tag: https://github.com/${{ github.repository }}/tree/${{ steps.semantic.outputs.new_release_git_tag }}"
+            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on \`main\`.\nGit tag: https://github.com/${{ github.repository }}/tree/${{ steps.semantic.outputs.new_release_git_tag }}"
           }
           EOF
           )
@@ -56,9 +56,8 @@ jobs:
       # 4) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
       - name: Deploy to Cloudflare Pages
         if: steps.semantic.outputs.new_release_published == 'true'
-        uses: cloudflare/pages-action@v1
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          projectName: "oddessentials-splash"
-          directory: "dist"
+          command: pages publish dist --project-name=oddessentials-splash
