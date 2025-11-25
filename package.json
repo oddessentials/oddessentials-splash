@@ -1,7 +1,7 @@
 {
   "name": "oddessentials-splash",
   "version": "1.1.0",
-  "description": "ASCII cube splash experience for OddEssentials.com built with Vite and Three.js.",
+  "description": "ASCII cube for OddEssentials.com built with Vite and Three.js.",
   "author": "Odd Essentials LLC",
   "license": "SEE LICENSE IN LICENSE.txt",
   "repository": {
