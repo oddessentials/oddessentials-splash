@@ -1,28 +1,20 @@
+// svgo.config.cjs
 module.exports = {
   multipass: true,
   plugins: [
-    "removeDoctype",
-    "removeXMLProcInst",
-    "removeComments",
-    "removeMetadata",
-    "removeEditorsNSData",
-    "cleanupAttrs",
-    "mergeStyles",
-    "inlineStyles",
-    "minifyStyles",
-    "cleanupIDs",
-    "removeUselessDefs",
-    "cleanupNumericValues",
-    "convertColors",
-    "removeUnknownsAndDefaults",
-    "removeNonInheritableGroupAttrs",
-    "removeUselessStrokeAndFill",
-    "removeUnusedNS",
-    "cleanupEnableBackground",
-    "convertPathData",
-    "convertTransform",
-    "removeDimensions",
-    // Keep viewBox / layout intact:
-    { name: "removeViewBox", active: false }
+    // Base safe optimizations
+    "preset-default",
+
+    // Keep viewBox so layout/aspect ratio stays intact
+    {
+      name: "removeViewBox",
+      active: false
+    },
+
+    // Optional: strip width/height so SVG scales by viewBox only
+    {
+      name: "removeDimensions",
+      active: true
+    }
   ]
 };

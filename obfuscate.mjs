@@ -1,11 +1,15 @@
+// obfuscate.mjs
+import JavaScriptObfuscator from "javascript-obfuscator";
 import fs from "fs";
-import { obfuscate } from "javascript-obfuscator";
 import path from "path";
+
+const { obfuscate } = JavaScriptObfuscator;
 
 const assetsDir = "./dist/assets";
 
 for (const file of fs.readdirSync(assetsDir)) {
-  if (file.startsWith("main") && file.endsWith(".js")) {
+  // Only obfuscate your main app chunk, not vendor/three
+  if (file.startsWith("index") && file.endsWith(".js")) {
     const full = path.join(assetsDir, file);
     const code = fs.readFileSync(full, "utf8");
 
@@ -23,11 +27,7 @@ for (const file of fs.readdirSync(assetsDir)) {
       disableConsoleOutput: true,
       numbersToExpressions: true,
       simplify: true,
-
-      // 🔒 Only allow this code to run on your prod domain
       domainLock: ["oddessentials.com", "www.oddessentials.com"]
-      // optional: some versions support domainLockRedirectUrl
-      // domainLockRedirectUrl: "https://oddessentials.com"
     });
 
     fs.writeFileSync(full, result.getObfuscatedCode(), "utf8");
