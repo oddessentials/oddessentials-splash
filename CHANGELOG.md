@@ -1,3 +1,10 @@
+## [1.0.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.0.0...v1.0.1) (2025-11-25)
+
+
+### Bug Fixes
+
+* remove github releases ([68f84b4](https://github.com/oddessentials/oddessentials-splash/commit/68f84b45e9e9b083674b37ed7057a962e2874806))
+
 # 1.0.0 (2025-11-25)
 
 
