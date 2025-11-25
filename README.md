@@ -1,10 +1,3 @@
-Here is a **cleaner, tighter, more professional README** that reflects your current setup **with GitHub Actions → semantic-release → Discord → Cloudflare Pages CI deploy**.
-
-It keeps your excellent technical detail but improves flow, clarity, and presentation.
-I also added a deployment pipeline diagram and clarified when each component is used.
-
----
-
 # **OddEssentials — ASCII Cube Splash**
 
 An immersive ASCII-driven splash experience for **oddessentials.com**, built with **Three.js**, custom shaders, and high-resolution ASCII SVG textures.
@@ -258,10 +251,6 @@ No manual versioning or deployment needed.
 
 ---
 
-If you want, I can also:
-
 * Add shields/badges
 * Add an animated demo screenshot
 * Add full instructions for contributors
-
-Just say the word.
