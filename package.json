@@ -1,14 +1,37 @@
 {
+  "name": "oddessentials-splash",
+  "version": "1.0.0",
+  "description": "ASCII cube splash experience for OddEssentials.com built with Vite and Three.js.",
+  "author": "Odd Essentials LLC",
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oddessentials/oddessentials-splash.git"
+  },
+  "homepage": "https://oddessentials.com/",
+  "private": true,
+
+  "type": "module",
+
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+
   "scripts": {
     "dev": "vite",
     "build": "npm run build:svgo && vite build && node obfuscate.mjs",
     "build:svgo": "svgo -f public/img --config=svgo.config.cjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "clean": "rm -rf dist node_modules"
   },
+
   "devDependencies": {
     "svgo": "^4.0.0",
-    "vite": "^7.2.4"
+    "vite": "^7.2.4",
+    "javascript-obfuscator": "^4.1.0"
   },
+
   "dependencies": {
     "three": "^0.181.2"
   }

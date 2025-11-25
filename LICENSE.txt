@@ -1,0 +1,11 @@
+Odd Essentials Splash — Copyright © 2025 Odd Essentials LLC
+
+All rights reserved.
+
+This software, including its source code, shaders, animations, assets,
+and interactions, is proprietary and confidential. Unauthorized copying,
+distribution, modification, or use of this software is strictly
+prohibited without explicit written permission from Odd Essentials LLC.
+
+For licensing inquiries, please contact:
+admin@oddessentials.com
