@@ -47,7 +47,7 @@ jobs:
         run: |
           payload=$(cat <<EOF
           {
-            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on \`main\`.\nGitHub release: https://github.com/${{ github.repository }}/releases/tag/${{ steps.semantic.outputs.new_release_git_tag }}"
+            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on `main`.\nGit tag: https://github.com/${{ github.repository }}/tree/${{ steps.semantic.outputs.new_release_git_tag }}"
           }
           EOF
           )
