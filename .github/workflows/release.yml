@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    branches: ["main"]
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # semantic-release needs full history
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # 1) BUILD FIRST — if this fails, no release, no deploy
+      - name: Build project
+        run: npm run build
+
+      # 2) SEMANTIC-RELEASE — decides if there is a new release
+      - name: Run semantic-release
+        id: semantic
+        uses: cycjimmy/semantic-release-action@v4
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # 3) DISCORD NOTIFICATION (only when a new release is published)
+      - name: Notify Discord of new release
+        if: steps.semantic.outputs.new_release_published == 'true'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: |
+          payload=$(cat <<EOF
+          {
+            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on \`main\`.\nGitHub release: https://github.com/${{ github.repository }}/releases/tag/${{ steps.semantic.outputs.new_release_git_tag }}"
+          }
+          EOF
+          )
+          curl -X POST -H "Content-Type: application/json" --data "$payload" "$DISCORD_WEBHOOK_URL"
+
+      # 4) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
+      - name: Deploy to Cloudflare Pages
+        if: steps.semantic.outputs.new_release_published == 'true'
+        uses: cloudflare/pages-action@v1
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          projectName: "oddessentials-splash"   # <-- your Pages project name
+          directory: "dist"                     # Vite build output
+          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
