@@ -79,18 +79,41 @@ scene.add(fill);
 const loader = new THREE.TextureLoader();
 
 (async () => {
-  const textures = await Promise.all(
-    TEXTURES.map((src) => loader.loadAsync(src))
-  );
-  textures.forEach((t) => {
+  // ---------------------- PROGRESSIVE TEXTURE LOADING ----------------------
+  // Allocate texture slots up front
+  const textures = new Array(TEXTURES.length);
+  let texturesReadyCount = 0;
+
+  const configureTexture = (t) => {
     t.colorSpace = THREE.SRGBColorSpace;
     if (!isMobile) t.anisotropy = 16;
-  });
+  };
+
+  // 1) Load the primary texture FIRST (blocking) so we can show the cube ASAP
+  const primaryTex = await loader.loadAsync(TEXTURES[0]);
+  configureTexture(primaryTex);
+  textures[0] = primaryTex;
+  texturesReadyCount = 1;
+
+  // 2) Start loading the remaining textures in the background (non-blocking)
+  (async () => {
+    for (let i = 1; i < TEXTURES.length; i++) {
+      try {
+        const tex = await loader.loadAsync(TEXTURES[i]);
+        configureTexture(tex);
+        textures[i] = tex;
+        texturesReadyCount++;
+      } catch (err) {
+        console.error("Failed to load texture:", TEXTURES[i], err);
+      }
+    }
+  })();
+  // ------------------------------------------------------------------------
 
   const material = new THREE.ShaderMaterial();
   material.uniforms = {
-    tex1: { value: textures[0] },
-    tex2: { value: textures[1] },
+    tex1: { value: textures[0] },       // primary texture
+    tex2: { value: textures[0] },       // start as same; cycle updates this once others load
     mixRatio: { value: 0 },
     time: { value: 0 },
     reveal: { value: 0 },
@@ -302,8 +325,12 @@ const loader = new THREE.TextureLoader();
 
   setInterval(() => {
     if (isExploding) return;
-    currentFrame = (currentFrame + 1) % textures.length;
-    material.uniforms.tex2.value = textures[currentFrame];
+    // Wait until we have at least 2 textures before starting cross-fades
+    if (texturesReadyCount < 2) return;
+
+    currentFrame = (currentFrame + 1) % texturesReadyCount;
+    const nextTex = textures[currentFrame] || textures[0];
+    material.uniforms.tex2.value = nextTex;
     transitionStart = performance.now();
     isTransitioning = true;
   }, CYCLE_DURATION);
@@ -402,6 +429,7 @@ const loader = new THREE.TextureLoader();
     requestAnimationFrame(animate);
   }
 
+  // Loading screen is still REAL, but now only waits for the first texture
   loadingEl.style.opacity = "0";
   setTimeout(() => loadingEl.remove(), 1200);
   animate();
