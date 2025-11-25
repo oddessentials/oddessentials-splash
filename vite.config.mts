@@ -11,6 +11,18 @@ export default defineConfig({
         drop_debugger: true
       },
       mangle: true
+    },
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: [
+            "three",
+            "three/examples/jsm/postprocessing/EffectComposer.js",
+            "three/examples/jsm/postprocessing/RenderPass.js",
+            "three/examples/jsm/postprocessing/UnrealBloomPass.js"
+          ]
+        }
+      }
     }
   }
 });

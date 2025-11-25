@@ -1,17 +1,7 @@
 {
-  "name": "oddessentials-ascii-cube",
-  "version": "1.0.0",
-  "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "vite build && javascript-obfuscator dist/assets --output dist/assets --compact true --control-flow-flattening true --dead-code-injection true --self-defending true --string-array true --string-array-encoding base64 --string-array-threshold 0.75 --rename-globals true",
+    "build": "vite build && node obfuscate.mjs",
     "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^5.0.0",
-    "javascript-obfuscator": "^4.1.0"
-  },
-  "dependencies": {
-    "three": "^0.160.0"
   }
 }
