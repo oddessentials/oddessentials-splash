@@ -1,3 +1,16 @@
+# 1.0.0 (2025-11-25)
+
+
+### Bug Fixes
+
+* progressive loading of tiles ([a724ea9](https://github.com/oddessentials/oddessentials-splash/commit/a724ea9d147df2920752d3428c8e426b5b444c2b))
+* remove prompt ([1d81b1f](https://github.com/oddessentials/oddessentials-splash/commit/1d81b1f742eb932e0bb6e60a643f94e0488f3fec))
+
+
+### Features
+
+* add svg optimization ([811d033](https://github.com/oddessentials/oddessentials-splash/commit/811d033624410c36a8ea6825d6f723be8eff9495))
+
 # Changelog
 
 All notable changes to this project will be documented here by semantic-release.
