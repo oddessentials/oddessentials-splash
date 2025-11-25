@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.3...v1.2.0) (2025-11-25)
+
+
+### Features
+
+* add favicons ([6da51ae](https://github.com/oddessentials/oddessentials-splash/commit/6da51ae8f1023fd0f44f5e56ae7ca88d0dd89c9d))
+
 ## [1.1.3](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.2...v1.1.3) (2025-11-25)
 
 
