@@ -410,7 +410,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         material.uniforms.opacity.value = 1 - p;
         if (!hasNavigated && t > 1.6) {
           hasNavigated = true;
-          window.location.href = "index.html";
+          window.location.href = "https://github.com/oddessentials/odd-demonstration";
         }
       }
 
