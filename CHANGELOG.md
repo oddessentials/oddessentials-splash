@@ -1,3 +1,10 @@
+## [1.3.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.3.0...v1.3.1) (2026-01-06)
+
+
+### Bug Fixes
+
+* cleanup links ([18ca9c4](https://github.com/oddessentials/oddessentials-splash/commit/18ca9c45c8b58f9cc89136656dd1fa1d91318f25))
+
 # [1.3.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.2.0...v1.3.0) (2026-01-06)
 
 
