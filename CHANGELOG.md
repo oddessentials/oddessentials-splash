@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.2.0...v1.3.0) (2026-01-06)
+
+
+### Features
+
+* add social buttons ([dd4b091](https://github.com/oddessentials/oddessentials-splash/commit/dd4b091bc5a5fa8ddc6c41d65787c0fc25c3e194))
+
 # [1.2.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.1.3...v1.2.0) (2025-11-25)
 
 
