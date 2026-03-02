@@ -326,6 +326,13 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     addNP("selectstart", e => e.preventDefault());
     addNP("dragstart", e => e.preventDefault());
 
+    // ———————————————————————— NAV STATE THROTTLE (FR-014/015/016) ————————————————————————
+    let throttleInterval = 0;
+    let lastRenderTime = 0;
+    add("nav-state-change", function (e) {
+      throttleInterval = e.detail.state === "maximized" ? 250 : 0;
+    });
+
     // ———————————————————————— ANIMATION LOOP ————————————————————————
     let currentFrame = 0, transitionStart = 0, isTransitioning = false;
 
@@ -347,7 +354,10 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
     const clock = new THREE.Clock();
 
-    function animate() {
+    function animate(now) {
+      rafId = requestAnimationFrame(animate);
+      if (throttleInterval && now - lastRenderTime < throttleInterval) return;
+      lastRenderTime = now;
       const elapsed = clock.getElapsedTime();
       material.uniforms.time.value = elapsed;
       material.uniforms.reveal.value = Math.min(1, elapsed / TYPE_DURATION);
@@ -426,14 +436,13 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       }
 
       composer.render();
-      rafId = requestAnimationFrame(animate);
     }
 
     if (loadingEl) {
       loadingEl.style.opacity = "0";
       setTimeout(() => loadingEl.remove(), 1200);
     }
-    animate();
+    requestAnimationFrame(animate);
 
     // Cleanup
     const cleanup = () => {

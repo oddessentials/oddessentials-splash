@@ -119,7 +119,7 @@ jobs:
             if (!content) { console.error('HEADERS ASSERTION FAILED (SC-008): _headers not found'); process.exit(1); }
             // Split into stanzas (blank-line separated) and find /assets/* stanza
             const stanzas = content.split(/\n\s*\n/);
-            const assetsStanza = stanzas.find(s => /^\/assets\/\*/.test(s.trim()));
+            const assetsStanza = stanzas.find(s => /^\/assets\/\*/m.test(s.trim()));
             if (!assetsStanza) { console.error('HEADERS ASSERTION FAILED (SC-008): no /assets/* path pattern found in _headers'); process.exit(1); }
             if (!assetsStanza.includes('max-age=31536000')) { console.error('HEADERS ASSERTION FAILED (SC-008): /assets/* stanza missing max-age=31536000'); process.exit(1); }
             if (!assetsStanza.includes('immutable')) { console.error('HEADERS ASSERTION FAILED (SC-008): /assets/* stanza missing immutable directive'); process.exit(1); }
@@ -302,7 +302,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 9) DISCORD NOTIFICATION (only when a new release is published)
+      # 9) REBUILD WITH CORRECT VERSION (only when a new release is published)
+      # semantic-release bumps package.json locally; this rebuild reads the correct version
+      - name: Rebuild with correct version
+        if: steps.semantic.outputs.new_release_published == 'true'
+        run: npm run build
+
+      # 10) DISCORD NOTIFICATION (only when a new release is published)
       - name: Notify Discord of new release
         if: steps.semantic.outputs.new_release_published == 'true'
         env:

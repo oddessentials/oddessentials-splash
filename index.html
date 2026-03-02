@@ -125,12 +125,12 @@
     <!-- Terminal title bar -->
     <div class="nav-header">
       <div class="nav-header-dots">
-        <span class="nav-header-dot"></span>
-        <span class="nav-header-dot"></span>
-        <span class="nav-header-dot"></span>
+        <button class="nav-header-dot" aria-label="Close panel"></button>
+        <button class="nav-header-dot" aria-label="Restore panel size" aria-disabled="true"></button>
+        <button class="nav-header-dot" aria-label="Maximize panel"></button>
       </div>
       <span class="nav-header-title">oddessentials ~ nav</span>
-      <div class="nav-header-dots" style="visibility:hidden">
+      <div class="nav-header-dots" style="visibility:hidden" aria-hidden="true">
         <span class="nav-header-dot"></span>
         <span class="nav-header-dot"></span>
         <span class="nav-header-dot"></span>
@@ -296,6 +296,12 @@
  │  ║ ║ ║║ ║║  ║╣ ╚═╗╚═╗║╣ ║║║ ║ ║╠═╣║  ╚═╗  │
  │  ╚═╝═╩╝═╩╝  ╚═╝╚═╝╚═╝╚═╝╝╚╝ ╩ ╩╩ ╩╩═╝╚═╝  │
  └───────────────────────────────────────────┘</div>
+      <div class="nav-footer-slogan">Force multipliers for small businesses.</div>
+      <div class="nav-footer-version">
+        <a href="https://github.com/oddessentials/oddessentials-splash/releases"
+           target="_blank" rel="noopener noreferrer"
+           aria-label="Version %APP_VERSION% — view release notes">v%APP_VERSION%</a>
+      </div>
     </div>
 
   </nav>

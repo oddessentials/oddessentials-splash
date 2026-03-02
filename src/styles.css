@@ -126,18 +126,62 @@
 
 .nav-header-dots {
   display: flex;
-  gap: 6px;
+  gap: 0;
 }
 
 .nav-header-dot {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.nav-header-dot::before {
+  content: '';
   width: 10px;
   height: 10px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
-.nav-header-dot:nth-child(1) { background: #ff5f57; }
-.nav-header-dot:nth-child(2) { background: #ffbd2e; }
-.nav-header-dot:nth-child(3) { background: #28c840; }
+.nav-header-dot:nth-child(1)::before { background: #ff5f57; }
+.nav-header-dot:nth-child(2)::before { background: #ffbd2e; }
+.nav-header-dot:nth-child(3)::before { background: #28c840; }
+
+/* ——— Dot hover icons (macOS group-hover) ——— */
+.nav-header-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  color: rgba(0, 0, 0, 0.85);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+
+.nav-header-dots:hover .nav-header-dot:nth-child(1)::after { content: '\00D7'; opacity: 1; }
+.nav-header-dots:hover .nav-header-dot:nth-child(2)::after { content: '\2013'; opacity: 1; }
+.nav-header-dots:hover .nav-header-dot:nth-child(3)::after { content: '+'; opacity: 1; }
+
+/* ——— Yellow dot dimmed in normal state (FR-004) ——— */
+.nav-panel:not(.maximized) .nav-header-dot:nth-child(2) {
+  opacity: 0.35;
+  cursor: default;
+}
 
 .nav-header-title {
   font-family: var(--font-mono);
@@ -335,7 +379,7 @@
     rgba(0, 255, 0, 0.015) 4px
   );
   z-index: 10;
-  border-radius: 14px;
+  border-radius: inherit;
 }
 
 /* ——— Glow pulse on panel border ——— */
@@ -344,6 +388,76 @@
     0 0 30px rgba(0, 255, 0, 0.08),
     0 0 60px rgba(0, 255, 0, 0.04),
     inset 0 1px 0 rgba(0, 255, 0, 0.06);
+}
+
+/* ——— Maximized panel state ——— */
+.nav-panel.open.maximized {
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-height: none;
+  border-radius: 0;
+  bottom: auto;
+  right: auto;
+  transform: none;
+}
+
+/* ——— Opacity dip for maximize/restore transitions (FR-012) ——— */
+.nav-panel.dip-out {
+  opacity: 0 !important;
+  transition: opacity 0.15s var(--smooth-ease) !important;
+}
+
+.nav-panel.dip-in {
+  opacity: 1 !important;
+  transition: opacity 0.15s var(--smooth-ease) !important;
+}
+
+/* ——— Maximized content column for wide viewports (FR-008) ——— */
+@media (min-width: 1025px) {
+  .nav-panel.open.maximized .nav-body,
+  .nav-panel.open.maximized .nav-footer {
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+}
+
+/* ——— Footer slogan & version ——— */
+.nav-footer-slogan {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.4;
+  color: rgba(0, 255, 0, 0.18);
+  text-align: center;
+  letter-spacing: 0.5px;
+  margin-top: 6px;
+}
+
+.nav-footer-version {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  line-height: 1.4;
+  color: rgba(0, 255, 0, 0.18);
+  text-align: right;
+  letter-spacing: 0.5px;
+  margin-top: 3px;
+}
+
+.nav-footer-version a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.nav-footer-version a:hover {
+  color: rgba(0, 255, 0, 0.45);
+}
+
+.nav-footer-version a:focus-visible {
+  outline: 1px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* ——— Mobile adjustments ——— */
@@ -384,14 +498,31 @@
   .nav-footer-ascii {
     font-size: 7.5px;
   }
+
+  .nav-footer-slogan {
+    font-size: 7.5px;
+  }
+
+  .nav-footer-version {
+    font-size: 7px;
+  }
+
+  .nav-panel.open.maximized {
+    border-radius: 0;
+  }
 }
 
 /* ——— Reduced motion ——— */
 @media (prefers-reduced-motion: reduce) {
   .nav-panel,
+  .nav-panel.dip-out,
+  .nav-panel.dip-in,
   .nav-trigger,
   .nav-link,
-  .nav-link-arrow {
+  .nav-link-arrow,
+  .nav-header-dot,
+  .nav-header-dot::after,
+  .nav-footer-version a {
     transition-duration: 0.01ms !important;
   }
   .nav-trigger::before {
@@ -407,6 +538,11 @@
 }
 
 .nav-trigger:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+.nav-header-dot:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
 }
