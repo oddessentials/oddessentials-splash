@@ -41,7 +41,7 @@
 
 ### Implementation for User Story 1
 
-- [ ] T001 [US1] Add `seed: 0x0DD,` as the first property in the obfuscator options object in `obfuscate.mjs` at line 17 (before `compact: true`). Include a code comment: `// Fixed seed for deterministic builds (Constitution §I). 0 = random; must be non-zero.`
+- [x] T001 [US1] Add `seed: 0x0DD,` as the first property in the obfuscator options object in `obfuscate.mjs` at line 17 (before `compact: true`). Include a code comment: `// Fixed seed for deterministic builds (Constitution §I). 0 = random; must be non-zero.`
 
 **Checkpoint**: At this point, `npm run build && cp -r dist dist-first && rm -rf dist && npm run build && diff -r dist-first dist` should report no differences. User Story 1 is complete and independently verifiable.
 
@@ -55,8 +55,8 @@
 
 ### Implementation for User Story 2
 
-- [ ] T002 [US2] Add a "Verify build determinism" step in `.github/workflows/release.yml` between the "Build project" step (line 33) and the "Run semantic-release" step (line 36). The step must: (1) move `dist/` to `dist-first/`, (2) `rm -rf dist` to guarantee a clean slate, (3) run `npm run build` to produce a fresh `dist/`, (4) compare **only** these determinism-relevant files: `dist/index.html` and `dist/assets/*.js` — explicitly **ignore** `*.map`, `*.LICENSE.txt`, and `manifest*.json` if present, (5) on diff: exit non-zero with a clear error message listing each differing file, (6) on match: `rm -rf dist-first` and continue.
-- [ ] T003 [US2] Verify the release.yml step ordering is correct: Checkout → Setup Node → Install dependencies → Build project → **Verify build determinism** → Run semantic-release → Discord notification → Deploy to Cloudflare Pages. Ensure the `if` conditions on Discord and Deploy steps are unchanged.
+- [x] T002 [US2] Add a "Verify build determinism" step in `.github/workflows/release.yml` between the "Build project" step (line 33) and the "Run semantic-release" step (line 36). The step must: (1) move `dist/` to `dist-first/`, (2) `rm -rf dist` to guarantee a clean slate, (3) run `npm run build` to produce a fresh `dist/`, (4) compare **only** these determinism-relevant files: `dist/index.html` and `dist/assets/*.js` — explicitly **ignore** `*.map`, `*.LICENSE.txt`, and `manifest*.json` if present, (5) on diff: exit non-zero with a clear error message listing each differing file, (6) on match: `rm -rf dist-first` and continue.
+- [x] T003 [US2] Verify the release.yml step ordering is correct: Checkout → Setup Node → Install dependencies → Build project → **Verify build determinism** → Run semantic-release → Discord notification → Deploy to Cloudflare Pages. Ensure the `if` conditions on Discord and Deploy steps are unchanged.
 
 **Checkpoint**: CI pipeline now guards against non-deterministic builds. User Story 2 is complete when a push to main passes the gate, and deliberately removing the seed causes the gate to fail.
 
@@ -72,7 +72,7 @@
 
 ### Implementation
 
-- [ ] T004 [P] Create `.nvmrc` at repository root containing `20` (single line, no trailing newline). This pins the Node.js major version to match the CI environment (`node-version: 20` in release.yml line 25).
+- [x] T004 [P] Create `.nvmrc` at repository root containing `20` (single line, no trailing newline). This pins the Node.js major version to match the CI environment (`node-version: 20` in release.yml line 25).
 
 **Checkpoint**: Developers using `nvm use` or `fnm use` will automatically switch to Node 20, matching CI.
 
@@ -82,7 +82,7 @@
 
 **Purpose**: Final validation and cleanup.
 
-- [ ] T005 Run the local determinism verification: `npm run build && cp -r dist dist-first && rm -rf dist && npm run build && diff -r dist-first/assets dist/assets && diff dist-first/index.html dist/index.html && rm -rf dist-first`. Confirm zero differences.
+- [x] T005 Run the local determinism verification: `npm run build && cp -r dist dist-first && rm -rf dist && npm run build && diff -r dist-first/assets dist/assets && diff dist-first/index.html dist/index.html && rm -rf dist-first`. Confirm zero differences.
 - [ ] T006 Verify obfuscated output still works: run `npm run preview` and confirm the splash page loads correctly with all animations, textures, and interactions functioning.
 - [ ] T007 Run quickstart.md validation steps to confirm all documented verification procedures work.
 

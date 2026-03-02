@@ -14,6 +14,7 @@ for (const file of fs.readdirSync(assetsDir)) {
     const code = fs.readFileSync(full, "utf8");
 
     const result = obfuscate(code, {
+      seed: 0x0DD, // Fixed seed for deterministic builds (Constitution §I). 0 = random; must be non-zero.
       compact: true,
       controlFlowFlattening: true,
       controlFlowFlatteningThreshold: 0.85,
