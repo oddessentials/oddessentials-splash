@@ -6,6 +6,37 @@
   <title>OddEssentials, LLC.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
   <style>
+    /* ——— CSS Custom Properties ——— */
+    :root {
+      --green: #00ff00;
+      --green-dim: #00cc00;
+      --green-glow: rgba(0, 255, 0, 0.6);
+      --green-subtle: rgba(0, 255, 0, 0.08);
+      --cyan: #00ffff;
+      --cyan-glow: rgba(0, 255, 255, 0.4);
+      --amber: #ffb000;
+      --amber-glow: rgba(255, 176, 0, 0.4);
+      --white: #e0e0e0;
+      --white-bright: #ffffff;
+      --border: rgba(0, 255, 0, 0.25);
+      --border-hover: rgba(0, 255, 0, 0.7);
+      --bg-panel: rgba(0, 0, 0, 0.88);
+      --bg-panel-solid: #0a0a0a;
+      --font-mono: 'Courier New', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+      /* Elastic easing from issue #11 — Slush.app technique */
+      --elastic-ease-out: linear(
+        0, 0.2178 4.15%, 0.4487 8.52%, 0.7111 13.36%,
+        0.8557 16.42%, 0.9705 19.93%, 1.0294 22.42%,
+        1.0722 25.34%, 1.0936 27.46%, 1.1 30.08%,
+        1.0918 32.52%, 1.0676 36.18%, 1.0188 43.34%,
+        0.998 50.28%, 1.0042 59.04%, 1.0052 68.7%,
+        1.0014 83.82%, 1
+      );
+      --cubic-default: cubic-bezier(0.65, 0.05, 0, 1);
+      --smooth-ease: cubic-bezier(.32, .72, 0, 1);
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -43,60 +74,399 @@
       transition: opacity 1.2s ease-out;
     }
 
-    .nav-buttons {
+    /* ——————————————————————————————————————————
+       TERMINAL NAV — Trigger Button
+    —————————————————————————————————————————— */
+    .nav-trigger {
       position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 50;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      align-items: center;
-      padding: 10px;
-    }
-
-    .nav-btn {
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 8px;
-      color: #fff;
-      padding: 10px 16px;
-      font-family: 'Courier New', monospace;
-      font-size: 14px;
-      text-decoration: none;
-      transition: all 0.3s ease;
-      white-space: nowrap;
+      bottom: 24px;
+      right: 24px;
+      z-index: 200;
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.4s var(--elastic-ease-out);
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 0 12px rgba(0, 255, 0, 0.1), 0 0 4px rgba(0, 255, 0, 0.05);
+      animation: trigger-pulse 3s ease-in-out infinite;
     }
 
-    .nav-btn:hover {
-      border-color: rgba(0, 255, 0, 0.8);
-      box-shadow: 0 0 20px rgba(0, 255, 0, 0.6), 0 0 40px rgba(0, 255, 0, 0.3);
-      background: rgba(0, 255, 0, 0.05);
-      color: #0f0;
+    @keyframes trigger-pulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(0, 255, 0, 0.1), 0 0 4px rgba(0, 255, 0, 0.05); }
+      50% { box-shadow: 0 0 18px rgba(0, 255, 0, 0.2), 0 0 8px rgba(0, 255, 0, 0.1); }
     }
 
-    .nav-btn:active {
-      background: rgba(0, 255, 0, 0.3);
-      border-color: rgba(0, 255, 0, 1);
-      box-shadow: 0 0 30px rgba(0, 255, 0, 0.8), 0 0 60px rgba(0, 255, 0, 0.4);
+    .nav-trigger:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 20px var(--green-glow), 0 0 40px rgba(0, 255, 0, 0.15);
+      transform: scale(1.05);
+      animation: none;
+    }
+
+    .nav-trigger:active {
+      transform: scale(0.94);
+    }
+
+    .nav-trigger.open {
+      border-color: var(--green);
+      box-shadow: 0 0 24px var(--green-glow);
+      animation: none;
+    }
+
+    /* ASCII hamburger icon */
+    .nav-trigger-icon {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--green);
+      line-height: 1;
+      letter-spacing: 0;
+      white-space: pre;
+      text-align: center;
+      transition: all 0.35s var(--elastic-ease-out);
+    }
+
+    .nav-trigger.open .nav-trigger-icon {
+      color: var(--white-bright);
+    }
+
+    /* ——————————————————————————————————————————
+       TERMINAL NAV — Panel
+    —————————————————————————————————————————— */
+    .nav-panel {
+      position: fixed;
+      bottom: 90px;
+      right: 24px;
+      z-index: 190;
+      width: min(420px, calc(100vw - 48px));
+      max-height: min(75vh, 640px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg-panel);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+
+      /* Elastic entry animation from issue #11 */
+      transform: translateY(20px) scale(0.95);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        transform 0.5s var(--elastic-ease-out),
+        opacity 0.35s var(--smooth-ease),
+        visibility 0s linear 0.5s;
+    }
+
+    .nav-panel.open {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        transform 0.5s var(--elastic-ease-out),
+        opacity 0.3s var(--smooth-ease),
+        visibility 0s linear 0s;
+    }
+
+    /* ——— Panel Header (title bar) ——— */
+    .nav-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 18px 10px;
+      border-bottom: 1px solid rgba(0, 255, 0, 0.12);
+      flex-shrink: 0;
+    }
+
+    .nav-header-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-header-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .nav-header-dot:nth-child(1) { background: #ff5f57; }
+    .nav-header-dot:nth-child(2) { background: #ffbd2e; }
+    .nav-header-dot:nth-child(3) { background: #28c840; }
+
+    .nav-header-title {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.45);
+      letter-spacing: 0.5px;
+      flex: 1;
+      text-align: center;
+    }
+
+    /* ——— Scrollable body ——— */
+    .nav-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 0;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(0, 255, 0, 0.2) transparent;
+    }
+
+    .nav-body::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .nav-body::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .nav-body::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 0, 0.2);
+      border-radius: 4px;
+    }
+
+    /* ——— Section Groups ——— */
+    .nav-section {
+      padding: 4px 0;
+    }
+
+    .nav-section + .nav-section {
+      border-top: 1px solid rgba(0, 255, 0, 0.08);
+    }
+
+    .nav-section-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: rgba(0, 255, 0, 0.35);
+      padding: 10px 18px 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-section-label::before {
+      content: '>';
+      color: var(--green-dim);
+    }
+
+    /* ——— Nav Links ——— */
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 18px;
+      text-decoration: none;
+      color: var(--white);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      transition: all 0.25s var(--smooth-ease);
+      position: relative;
+      overflow: hidden;
+
+      /* Staggered entry */
+      transform: translateX(-12px);
+      opacity: 0;
+    }
+
+    .nav-panel.open .nav-link {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    /* Stagger delays — set via inline style in HTML */
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, var(--green-subtle) 0%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--green);
+    }
+
+    .nav-link:hover::before {
+      opacity: 1;
+    }
+
+    .nav-link:active {
       transform: scale(0.98);
-      color: #fff;
     }
 
-    @media (max-width: 768px) {
-      .nav-buttons {
-        flex-direction: column;
-        bottom: 10px;
-        gap: 8px;
+    .nav-link-prefix {
+      font-size: 11px;
+      color: var(--green-dim);
+      opacity: 0.5;
+      min-width: 16px;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-link:hover .nav-link-prefix {
+      opacity: 1;
+    }
+
+    .nav-link-icon {
+      font-size: 15px;
+      width: 22px;
+      text-align: center;
+      flex-shrink: 0;
+      filter: grayscale(0.3);
+      transition: filter 0.25s ease;
+    }
+
+    .nav-link:hover .nav-link-icon {
+      filter: grayscale(0);
+    }
+
+    .nav-link-text {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-link-badge {
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(0, 255, 0, 0.1);
+      color: var(--green-dim);
+      border: 1px solid rgba(0, 255, 0, 0.15);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .nav-link-arrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.15);
+      transition: all 0.25s var(--elastic-ease-out);
+      flex-shrink: 0;
+    }
+
+    .nav-link:hover .nav-link-arrow {
+      color: var(--green);
+      transform: translateX(3px);
+    }
+
+    /* ——— Footer / ASCII art ——— */
+    .nav-footer {
+      border-top: 1px solid rgba(0, 255, 0, 0.12);
+      padding: 12px 18px;
+      flex-shrink: 0;
+    }
+
+    .nav-footer-ascii {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      line-height: 1.2;
+      color: rgba(0, 255, 0, 0.2);
+      text-align: center;
+      white-space: pre;
+      letter-spacing: 1px;
+    }
+
+    /* ——— Scanline overlay on panel ——— */
+    .nav-panel::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 255, 0, 0.015) 2px,
+        rgba(0, 255, 0, 0.015) 4px
+      );
+      z-index: 10;
+      border-radius: 14px;
+    }
+
+    /* ——— Glow pulse on panel border ——— */
+    .nav-panel.open {
+      box-shadow:
+        0 0 30px rgba(0, 255, 0, 0.08),
+        0 0 60px rgba(0, 255, 0, 0.04),
+        inset 0 1px 0 rgba(0, 255, 0, 0.06);
+    }
+
+    /* ——— Mobile adjustments ——— */
+    @media (max-width: 480px) {
+      .nav-trigger {
+        bottom: 16px;
+        right: 16px;
+        width: 50px;
+        height: 50px;
       }
 
-      .nav-btn {
-        font-size: 13px;
-        padding: 8px 14px;
+      .nav-panel {
+        bottom: 76px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+        max-height: 70vh;
       }
+
+      .nav-link {
+        padding: 9px 14px;
+        font-size: 12px;
+      }
+
+      .nav-section-label {
+        padding: 8px 14px 5px;
+        font-size: 9px;
+      }
+
+      .nav-header {
+        padding: 12px 14px 8px;
+      }
+
+      .nav-footer {
+        padding: 10px 14px;
+      }
+
+      .nav-footer-ascii {
+        font-size: 7.5px;
+      }
+    }
+
+    /* ——— Reduced motion ——— */
+    @media (prefers-reduced-motion: reduce) {
+      .nav-panel,
+      .nav-trigger,
+      .nav-link,
+      .nav-link-arrow {
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ——— Keyboard focus styles ——— */
+    .nav-link:focus-visible {
+      outline: 1px solid var(--green);
+      outline-offset: -1px;
+      background: var(--green-subtle);
+    }
+
+    .nav-trigger:focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 2px;
     }
   </style>
   <link rel="preload" as="image" href="/img/ascii-01.svg" />
@@ -132,24 +502,251 @@
   <meta name="msapplication-TileImage" content="/img/favicons/ms-icon-144x144.png">
 
   <!-- Address bar color -->
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000000">
 
 </head>
 
 <body>
-  <nav class="nav-buttons">
-    <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer" class="nav-btn"
-      aria-label="Pete Palles on LinkedIn">LinkedIn</a>
-    <a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-btn"
-      aria-label="OddEssentials on GitHub">GitHub</a>
-    <a href="https://www.npmjs.com/search?q=@oddessentials" target="_blank" rel="noopener noreferrer" class="nav-btn"
-      aria-label="OddEssentials NPM packages">NPM Packages</a>
-    <a href="https://hub.docker.com/u/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-btn"
-      aria-label="OddEssentials on Docker Hub">Docker Hub</a>
-    <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer" class="nav-btn"
-      aria-label="Pete Palles on Medium">Medium Articles</a>
+
+  <!-- ════════════════════════════════════════════
+       TERMINAL NAV
+  ════════════════════════════════════════════ -->
+
+  <!-- Trigger Button -->
+  <button class="nav-trigger" id="navTrigger" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navPanel">
+    <span class="nav-trigger-icon" id="navTriggerIcon">&#9776;</span>
+  </button>
+
+  <!-- Navigation Panel -->
+  <nav class="nav-panel" id="navPanel" role="navigation" aria-label="Main navigation">
+
+    <!-- Terminal title bar -->
+    <div class="nav-header">
+      <div class="nav-header-dots">
+        <span class="nav-header-dot"></span>
+        <span class="nav-header-dot"></span>
+        <span class="nav-header-dot"></span>
+      </div>
+      <span class="nav-header-title">oddessentials ~ nav</span>
+      <div class="nav-header-dots" style="visibility:hidden">
+        <span class="nav-header-dot"></span>
+        <span class="nav-header-dot"></span>
+        <span class="nav-header-dot"></span>
+      </div>
+    </div>
+
+    <!-- Scrollable nav body -->
+    <div class="nav-body">
+
+      <!-- ═══ PRIMARY: Developer / Open Source ═══ -->
+      <div class="nav-section">
+        <div class="nav-section-label">developer</div>
+
+        <a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.04s" aria-label="OddEssentials on GitHub">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9635;</span>
+          <span class="nav-link-text">GitHub</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://www.npmjs.com/search?q=@oddessentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.07s" aria-label="OddEssentials NPM packages">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9654;</span>
+          <span class="nav-link-text">NPM Packages</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://pypi.org/user/oddessentials/" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.10s" aria-label="OddEssentials on PyPI">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9672;</span>
+          <span class="nav-link-text">PyPI</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://hub.docker.com/u/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.13s" aria-label="OddEssentials on Docker Hub">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9638;</span>
+          <span class="nav-link-text">Docker Hub</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://marketplace.visualstudio.com/publishers/OddEssentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.16s" aria-label="OddEssentials on VS Code Marketplace">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9671;</span>
+          <span class="nav-link-text">VS Code Extensions</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://app.codecov.io/github/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.19s" aria-label="OddEssentials on Codecov">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9673;</span>
+          <span class="nav-link-text">Codecov</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.22s" aria-label="Pete Palles on Medium">
+          <span class="nav-link-prefix">$</span>
+          <span class="nav-link-icon">&#9998;</span>
+          <span class="nav-link-text">Medium Articles</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+      </div>
+
+      <!-- ═══ SECONDARY: Apps & Properties ═══ -->
+      <div class="nav-section">
+        <div class="nav-section-label">apps</div>
+
+        <a href="https://chat.oddessentials.com" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.25s" aria-label="OddEssentials Chat">
+          <span class="nav-link-prefix">~</span>
+          <span class="nav-link-icon">&#9993;</span>
+          <span class="nav-link-text">Chat</span>
+          <span class="nav-link-badge">app</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://maps.oddessentials.com" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.28s" aria-label="OddEssentials Maps">
+          <span class="nav-link-prefix">~</span>
+          <span class="nav-link-icon">&#9737;</span>
+          <span class="nav-link-text">Maps</span>
+          <span class="nav-link-badge">app</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://finance.oddessentials.com" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.31s" aria-label="OddEssentials Finance">
+          <span class="nav-link-prefix">~</span>
+          <span class="nav-link-icon">&#9830;</span>
+          <span class="nav-link-text">Finance</span>
+          <span class="nav-link-badge">app</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://coneyislandpottsville.com" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.34s" aria-label="Coney Island Pottsville">
+          <span class="nav-link-prefix">~</span>
+          <span class="nav-link-icon">&#9733;</span>
+          <span class="nav-link-text">Coney Island</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://chat.coneyislandpottsville.com" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.37s" aria-label="Coney Island Chat">
+          <span class="nav-link-prefix">~</span>
+          <span class="nav-link-icon">&#9993;</span>
+          <span class="nav-link-text">Coney Island Chat</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+      </div>
+
+      <!-- ═══ TERTIARY: Social / Connect ═══ -->
+      <div class="nav-section">
+        <div class="nav-section-label">connect</div>
+
+        <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.40s" aria-label="Pete Palles on LinkedIn">
+          <span class="nav-link-prefix">#</span>
+          <span class="nav-link-icon">&#9679;</span>
+          <span class="nav-link-text">LinkedIn</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://x.com/odd_essentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.43s" aria-label="OddEssentials on X">
+          <span class="nav-link-prefix">#</span>
+          <span class="nav-link-icon">&#10006;</span>
+          <span class="nav-link-text">X / Twitter</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://www.facebook.com/oddessentials" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.46s" aria-label="OddEssentials on Facebook">
+          <span class="nav-link-prefix">#</span>
+          <span class="nav-link-icon">&#9830;</span>
+          <span class="nav-link-text">Facebook</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
+        <a href="https://gravatar.com/really3675c8a1ca" target="_blank" rel="noopener noreferrer" class="nav-link"
+          style="transition-delay: 0.49s" aria-label="Gravatar Profile">
+          <span class="nav-link-prefix">#</span>
+          <span class="nav-link-icon">&#9787;</span>
+          <span class="nav-link-text">Gravatar</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- ASCII art footer -->
+    <div class="nav-footer">
+      <div class="nav-footer-ascii">
+ ┌──────────────────────────────────────┐
+ │  ╔═╗╔╦╗╔╦╗  ╔═╗╔═╗╔═╗╔═╗╔╗╔╔╦╗   │
+ │  ║ ║ ║║ ║║  ║╣ ╚═╗╚═╗║╣ ║║║ ║║   │
+ │  ╚═╝═╩╝═╩╝  ╚═╝╚═╝╚═╝╚═╝╝╚╝ ╩    │
+ └──────────────────────────────────────┘</div>
+    </div>
+
   </nav>
+
   <div class="loading" id="loading">Loading OddEssentials...</div>
+
+  <!-- Nav interaction script (vanilla, no dependencies) -->
+  <script>
+    (function () {
+      const trigger = document.getElementById('navTrigger');
+      const panel = document.getElementById('navPanel');
+      const icon = document.getElementById('navTriggerIcon');
+      let isOpen = false;
+
+      function toggleNav() {
+        isOpen = !isOpen;
+        panel.classList.toggle('open', isOpen);
+        trigger.classList.toggle('open', isOpen);
+        trigger.setAttribute('aria-expanded', isOpen);
+
+        // Morph icon: hamburger <-> X
+        icon.innerHTML = isOpen ? '&#10005;' : '&#9776;';
+
+        // Haptic feedback on mobile
+        if (isOpen && navigator.vibrate) navigator.vibrate(15);
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleNav();
+      });
+
+      // Close on outside click
+      document.addEventListener('click', function (e) {
+        if (isOpen && !panel.contains(e.target) && e.target !== trigger) {
+          toggleNav();
+        }
+      });
+
+      // Close on Escape
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen) {
+          toggleNav();
+          trigger.focus();
+        }
+      });
+
+      // Prevent nav clicks from closing panel (let them navigate)
+      panel.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+    })();
+  </script>
 
   <!-- Vite entry -->
   <script type="module" src="/src/main.js"></script>
