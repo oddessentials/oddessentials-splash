@@ -301,13 +301,19 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       }
     };
 
+    // Guard: ignore events originating from nav elements
+    const navPanel = document.getElementById('navPanel');
+    const navTrigger = document.getElementById('navTrigger');
+    const isNavEvent = (e) =>
+      (navPanel && navPanel.contains(e.target)) || (navTrigger && navTrigger.contains(e.target));
+
     const add = (t, h) => document.addEventListener(t, h, { passive: false });
-    add("mousedown", e => handleDown(e.clientX, e.clientY));
-    add("mousemove", e => updatePointer(e.clientX, e.clientY));
+    add("mousedown", e => { if (!isNavEvent(e)) handleDown(e.clientX, e.clientY); });
+    add("mousemove", e => { if (!isNavEvent(e)) updatePointer(e.clientX, e.clientY); });
     add("mouseup", handleUp);
     add("mouseleave", handleUp);
-    add("touchstart", e => { if (e.touches.length) handleDown(e.touches[0].clientX, e.touches[0].clientY); });
-    add("touchmove", e => { e.preventDefault(); if (e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
+    add("touchstart", e => { if (!isNavEvent(e) && e.touches.length) handleDown(e.touches[0].clientX, e.touches[0].clientY); });
+    add("touchmove", e => { e.preventDefault(); if (!isNavEvent(e) && e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
     add("touchend", handleUp);
     add("touchcancel", handleUp);
 
