@@ -1,3 +1,15 @@
+# [1.4.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.3.1...v1.4.0) (2026-03-02)
+
+
+### Bug Fixes
+
+* resolve nav-event guard regression and clean up terminal nav ([4662caa](https://github.com/oddessentials/oddessentials-splash/commit/4662caa868d884550eebee618ffd461a25e93e22)), closes [#000000](https://github.com/oddessentials/oddessentials-splash/issues/000000)
+
+
+### Features
+
+* add terminal-style expandable navigation panel ([10ea0cb](https://github.com/oddessentials/oddessentials-splash/commit/10ea0cb1ec29dbd83d9c7dacf434854fcdcf3ae9)), closes [#11](https://github.com/oddessentials/oddessentials-splash/issues/11) [#11](https://github.com/oddessentials/oddessentials-splash/issues/11)
+
 ## [1.3.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.3.0...v1.3.1) (2026-01-06)
 
 
