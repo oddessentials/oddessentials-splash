@@ -1,3 +1,10 @@
+## [1.4.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.4.0...v1.4.1) (2026-03-02)
+
+
+### Performance Improvements
+
+* remove backdrop-filter, fix memory leaks, and optimize event handling ([7fb6114](https://github.com/oddessentials/oddessentials-splash/commit/7fb611430ab8e17a4df4c0d868c4ca83bad090cb))
+
 # [1.4.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.3.1...v1.4.0) (2026-03-02)
 
 
