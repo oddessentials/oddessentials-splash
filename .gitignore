@@ -64,6 +64,13 @@ out/
 build/
 
 # -----------------------------
+# Playwright
+# -----------------------------
+playwright-report/
+test-results/
+playwright/.cache/
+
+# -----------------------------
 # Misc
 # -----------------------------
 *.tgz
