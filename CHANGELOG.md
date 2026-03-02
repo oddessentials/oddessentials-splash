@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.4.1...v1.5.0) (2026-03-02)
+
+
+### Features
+
+* add speckit infrastructure and ratify project constitution v1.0.0 ([dfa66af](https://github.com/oddessentials/oddessentials-splash/commit/dfa66af4b675089bfde2204a316ed94dce25ec79))
+
 ## [1.4.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.4.0...v1.4.1) (2026-03-02)
 
 
