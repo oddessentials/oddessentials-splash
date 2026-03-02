@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 
 /**
  * HMR scripted check (FR-013).
@@ -14,6 +15,8 @@ import * as path from 'path';
  * Original src/styles.css is restored in afterEach/finally.
  */
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 const STYLES_CSS = path.resolve(__dirname, '../../src/styles.css');
 const TEST_BORDER_COLOR = 'rgb(255, 0, 128)';
 const NAV_TRIGGER_SELECTOR = '#navTrigger';
