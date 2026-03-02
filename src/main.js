@@ -286,6 +286,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
     const handleDown = (x, y) => {
       if (isExploding) return;
+      if (navPanel && navPanel.classList.contains('open')) return;
       isPointerDown = true;
       updatePointer(x, y);
       startHold();
@@ -307,19 +308,21 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const isNavEvent = (e) =>
       (navPanel && navPanel.contains(e.target)) || (navTrigger && navTrigger.contains(e.target));
 
-    const add = (t, h) => document.addEventListener(t, h, { passive: false });
+    const ac = new AbortController();
+    const add = (t, h) => document.addEventListener(t, h, { signal: ac.signal });
+    const addNP = (t, h) => document.addEventListener(t, h, { passive: false, signal: ac.signal });
     add("mousedown", e => { if (!isNavEvent(e)) handleDown(e.clientX, e.clientY); });
     add("mousemove", e => { if (!isNavEvent(e)) updatePointer(e.clientX, e.clientY); });
     add("mouseup", handleUp);
     add("mouseleave", handleUp);
     add("touchstart", e => { if (!isNavEvent(e) && e.touches.length) handleDown(e.touches[0].clientX, e.touches[0].clientY); });
-    add("touchmove", e => { e.preventDefault(); if (!isNavEvent(e) && e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
+    addNP("touchmove", e => { e.preventDefault(); if (!isNavEvent(e) && e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
     add("touchend", handleUp);
     add("touchcancel", handleUp);
 
-    document.addEventListener("contextmenu", e => e.preventDefault());
-    document.addEventListener("selectstart", e => e.preventDefault());
-    document.addEventListener("dragstart", e => e.preventDefault());
+    addNP("contextmenu", e => e.preventDefault());
+    addNP("selectstart", e => e.preventDefault());
+    addNP("dragstart", e => e.preventDefault());
 
     // ———————————————————————— ANIMATION LOOP ————————————————————————
     let currentFrame = 0, transitionStart = 0, isTransitioning = false;
@@ -338,7 +341,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
-    });
+    }, { signal: ac.signal });
 
     const clock = new THREE.Clock();
 
@@ -434,6 +437,18 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const cleanup = () => {
       cancelAnimationFrame(rafId);
       clearInterval(cycleIntervalId);
+      ac.abort();
+
+      cube.geometry.dispose();
+      material.dispose();
+      digit0Tex.dispose();
+      digit1Tex.dispose();
+      sharedMat0.dispose();
+      sharedMat1.dispose();
+      goldenMats.forEach(m => { m.map.dispose(); m.dispose(); });
+      textures.forEach(t => { if (t) t.dispose(); });
+      composer.passes.forEach(p => { if (p.dispose) p.dispose(); });
+
       renderer.dispose();
       composer.dispose();
       scene.clear();
