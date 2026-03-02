@@ -1,3 +1,10 @@
+## [1.5.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.5.0...v1.5.1) (2026-03-02)
+
+
+### Bug Fixes
+
+* add deterministic seed to javascript-obfuscator config ([697b301](https://github.com/oddessentials/oddessentials-splash/commit/697b3014a67acc3d87401554af8d913b5972b147))
+
 # [1.5.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.4.1...v1.5.0) (2026-03-02)
 
 
