@@ -82,7 +82,7 @@ A keyboard-only user navigates to the traffic light buttons using Tab. Each butt
 
 ### Edge Cases
 
-- What happens when the user rapidly clicks green then yellow during the 0.3s transition? A transition guard prevents state changes while a transition is in progress.
+- What happens when the user rapidly clicks green then yellow during an in-progress transition? A transition guard (using `transitionend` events) prevents state changes while a transition is in progress.
 - What happens when the panel is maximized and the user clicks outside? The maximized panel covers the entire viewport, so there is no "outside" to click. The user must use red dot, Escape, or toggle button to close.
 - What happens on landscape phones with very short viewports (320px height)? The maximized panel fills the viewport. All links may not fit without scrolling, but the scrollable nav body handles this.
 - What happens if the version placeholder is not replaced at build time? The build pipeline runs the replacement during every Vite build. If package.json is missing or malformed, the Vite build itself would fail before reaching this point.
@@ -159,41 +159,132 @@ This specification was informed by a 5-specialist review panel:
 
 | Role | Key Finding | Mandatory Action |
 |------|------------|-----------------|
-| **WebGL Expert** | Render loop wastes GPU behind fullscreen panel | Throttle to ~4 FPS when maximized |
-| **Performance Expert** | Instant-resize + opacity-dip is the only compositor-safe approach | No banned property animations |
-| **Architect** | String enum state machine with CustomEvent for WebGL communication | ~80 line IIFE, approaching extraction trigger |
-| **UX Lead** | macOS group-hover pattern with 600px content containment on ultrawide | Dim yellow when not applicable |
-| **Devil's Advocate** | CSS will breach 600-line constitution limit (~605 lines) | Plan CSS extraction as follow-up |
+| **WebGL Expert** | Render loop wastes GPU behind fullscreen panel | Throttle to ~4 FPS when maximized via timestamp-gating in rAF loop |
+| **Performance Expert** | Instant-resize + opacity-dip is the only compositor-safe approach | No banned property animations; scanline `::after` must use `border-radius: inherit` |
+| **Architect** | String enum state machine with CustomEvent for WebGL communication | ~85 line ES module (nav.js), approaching extraction trigger |
+| **UX Lead** | macOS group-hover pattern with 600px content containment on ultrawide | Dim yellow when not applicable; hidden spacer dots must stay inert |
+| **Devil's Advocate** | CSS line count risk is resolved (412+130=542, under 800-line limit) | All 6 blockers resolved in Implementation Readiness Addendum |
 
 ## Risk Assessment
 
 | # | Risk | Severity | Mitigation |
 |---|------|----------|------------|
-| 1 | CSS line count exceeds 600-line constitution trigger (~605 projected) | HIGH | Plan CSS extraction to separate stylesheet as follow-up task |
+| 1 | ~~CSS line count exceeds 600-line constitution trigger~~ | ~~HIGH~~ RESOLVED | CSS already extracted to src/styles.css (PR #20). 412+130=542, well under 800-line source file limit |
 | 2 | Touch targets below WCAG AAA (44px) for individual dots | HIGH | Meet WCAG AA (24px) with 28px hit areas; dots are grouped supplementary controls |
 | 3 | Yellow button mental model differs from macOS (restore vs minimize) | MEDIUM | Hover icons communicate intent; dim when not applicable |
 | 4 | Focus trap required in maximized state | MEDIUM | Implement focus cycling with role=dialog and aria-modal=true |
-| 5 | Inline JS approaching extraction threshold (~80 lines) | MEDIUM | Flag: next feature touching nav MUST extract to separate JS file |
-| 6 | State transition jank from rapid clicks | LOW | Transition guard prevents state changes during 0.3s transitions |
+| 5 | Inline JS approaching extraction threshold (~85 lines) | MEDIUM | Flag: next feature touching nav MUST extract to separate JS file |
+| 6 | State transition jank from rapid clicks | LOW | Transition guard MUST match longest CSS transition duration (0.5s, not 0.3s) or use transitionend events |
 | 7 | CI double-build failure after version bump | LOW | Benign failure mode: site stays on previous version |
-| 8 | Scanline overlay at full viewport | NEGLIGIBLE | Static GPU texture, rasterized once, sub-0.1ms |
+| 8 | Scanline overlay at full viewport | LOW | `::after` pseudo must use `border-radius: inherit` (not hardcoded 14px) to track panel state |
+| 9 | Hidden spacer dots become tabbable/announced when first group gets buttons | MEDIUM | Spacer group must retain `<span>` elements (not `<button>`); add `aria-hidden="true"` to spacer container |
+| 10 | ARIA role conflict: `<nav>` swapping between navigation and dialog | MEDIUM | Dynamically set `role`/`aria-modal`/`aria-label` via JS on state change; valid per WAI-ARIA 1.2 |
 
 ## Assumptions
 
 - The project constitution v1.0.0 is the governing document (sections II, III, VIII, X, XI)
-- The existing nav panel IIFE script pattern (DOM init + event binding) is acceptable for ~80 lines of state management
+- The existing nav.js ES module pattern (DOM init + event binding + null guard) is acceptable for ~85 lines of state management
 - WCAG 2.2 AA (not AAA) is the compliance target for traffic light dot touch targets as grouped controls
-- The version/slogan footer from SPEC-version-slogan-footer.md is fully incorporated; that file will be deleted after this spec is approved
-- The 600-line CSS breach is acknowledged and a follow-up extraction task will be created during implementation planning
+- The version/slogan footer from SPEC-version-slogan-footer.md is fully incorporated; that file will be deleted after implementation is complete (not before — it contains implementation-level CSS/HTML details needed during development)
+- CSS extraction to src/styles.css is already complete (PR #20); the original 600-line inline CSS risk is resolved
 
 ## Files Changed
 
+> **Note**: Updated post-modularization (PR #20). CSS and nav JS are now in external files, not inline in index.html.
+
 | File | Changes | Estimated Lines |
 |------|---------|----------------|
-| index.html (CSS) | Dot interactivity, maximized panel layout, responsive overrides, footer styles | +130 |
-| index.html (HTML) | Dots span to button, footer slogan/version with version placeholder | +8 |
-| index.html (IIFE) | Three-state management, dot handlers, WebGL throttle event, focus trap | +35 |
-| vite.config.mts | HTML version transform plugin | +12 |
-| .github/workflows/release.yml | Rebuild step after semantic-release | +5 |
-| src/main.js | Nav-state event listener for render throttle | +8 |
-| SPEC-version-slogan-footer.md | DELETE (folded into this spec) | -453 |
+| src/styles.css | Dot button reset, hit areas, hover icons, maximized panel layout, 600px column, responsive overrides, scanline inherit fix, footer slogan/version styles, reduced-motion extensions, focus-visible for dots | +130 (412→~542) |
+| index.html (HTML) | First dot group: span→button with ARIA labels; footer: slogan div + version link with %APP_VERSION% placeholder; spacer group: add aria-hidden | +10 |
+| src/nav.js | Three-state machine (closed/normal/maximized), dot click handlers, transition guard, CustomEvent dispatch, focus trap, dynamic role/aria-modal toggle, outside-click + Escape updates | +45 (50→~95) |
+| vite.config.mts | readFileSync import, htmlVersionPlugin with transformIndexHtml, plugins array | +12 |
+| .github/workflows/release.yml | Rebuild step after semantic-release (gated on new_release_published) | +5 |
+| src/main.js | CustomEvent listener for nav-state-change, timestamp-gated render throttle (~4fps), resume on de-maximize | +15 |
+| SPEC-version-slogan-footer.md | DELETE after implementation complete (contains reference CSS/HTML values) | -453 |
+
+---
+
+## Implementation Readiness Addendum
+
+> Added 2026-03-02 after pre-implementation review by 5-specialist panel against the post-modularization codebase (commit 9dc8802, branch 001-nav-traffic-lights).
+
+### Codebase State Summary
+
+The codebase has been modularized since the original spec draft. Key current state:
+
+| File | Lines | Key Facts |
+|------|-------|-----------|
+| src/styles.css | 412 | All nav CSS extracted from index.html. Panel transitions use transform+opacity+visibility only (no banned properties). Scanline `::after` has hardcoded `border-radius: 14px` (must change to `inherit`). |
+| src/nav.js | 50 | Binary toggle (`isOpen` boolean). Must be refactored to 3-state enum — this is a structural rewrite, not additive. No CustomEvents, no ARIA role management. |
+| src/main.js | 466 | rAF render loop at line 350. Interaction guard at line 291 uses `.open` class check. THREE.Clock at line 348 accumulates wall-clock time continuously. Texture cycling setInterval at line 332 (4.3s). |
+| index.html | 310 | Two `.nav-header-dots` groups (lines 127-137): first is visible dots, second is hidden spacer for title centering. Nav element has `role="navigation"`. Inline CSS is only critical-path (~65 lines). |
+| vite.config.mts | 28 | No plugins array. ESM-native (.mts). |
+| release.yml | 388 | 14-step pipeline. No rebuild after semantic-release. Determinism check runs before semantic-release (unaffected by version plugin). |
+
+### Resolved Blockers (from Devil's Advocate Review)
+
+**DB-1: ARIA role conflict** (`<nav>` swapping `role="navigation"` ↔ `role="dialog"`)
+- Resolution: WAI-ARIA 1.2 permits overriding native semantics via explicit `role` attribute. Implementation MUST dynamically set `role="dialog"`, `aria-modal="true"`, and update `aria-label` to "Navigation panel — maximized" when entering maximized state. MUST restore `role="navigation"`, remove `aria-modal`, and restore `aria-label="Main navigation"` when exiting.
+
+**DB-2: Outside-click handler state desync in maximized state**
+- Resolution: The `toggleNav()` function must be replaced with explicit state transitions. The trigger click handler must call a `closePanel()` function (not toggle) that cleans up both `.open` and `.maximized` classes. The outside-click handler must be aware of all three states. In maximized state, the panel covers the viewport so outside clicks cannot reach the document — but the trigger button (z-index 200, above panel z-index 190) can still be clicked and must cleanly close from maximized.
+
+**DB-3: Binary state model incompatible with three-state requirements**
+- Resolution: nav.js requires structural refactoring from `let isOpen = false` to `let panelState = 'closed'` with explicit transition functions. The `toggleNav()` function is replaced by `openPanel()`, `maximizePanel()`, `restorePanel()`, and `closePanel()`. All existing handlers (outside-click, Escape, trigger click, panel click stopPropagation) must be updated. This is a rewrite of the module's core logic (~50 lines replaced with ~85 lines), not a +35 line addition. Estimate corrected to +45 net lines.
+
+**DB-4: Transition guard duration (0.3s) shorter than CSS transitions (0.5s)**
+- Resolution: The guard MUST use `transitionend` events on the `opacity` property (not a fixed timeout). The `transitionend` approach is more robust, automatically adapts to reduced-motion overrides (where `transition-duration: 0.01ms`), and requires no manual sync with CSS values. Spec edge case wording updated: "transition guard prevents state changes while a transition is in progress" (duration-agnostic).
+
+**DB-5: main.js interaction guard and line estimate**
+- Resolution: The `.open` class MUST be retained on the panel for both normal and maximized states (`.maximized` is added alongside `.open`, not instead of it). This preserves the existing guard at main.js line 291 without modification. The CustomEvent listener + throttle logic estimate is corrected from +8 to +15 lines.
+
+**DB-6: No CI rebuild step after semantic-release**
+- Resolution: FR-020 explicitly requires this. The rebuild step is added as a gated step (`if: steps.semantic.outputs.new_release_published == 'true'`) between semantic-release and Discord notification. Existing assertions (chunk structure, headers, determinism, lints) run only on the validation build and are NOT re-run after rebuild. The rebuild only changes the HTML version string.
+
+### Implementation Guidance (from Expert Consensus)
+
+**WebGL throttle (WebGL Expert)**:
+- Use timestamp-gating inside the rAF loop: keep `requestAnimationFrame` firing at native rate, skip the render body when `performance.now() - lastRenderTime < 250`. Do NOT switch to `setTimeout` — it complicates cleanup and adds up to 250ms resume latency.
+- `THREE.Clock.getElapsedTime()` accumulates wall-clock time continuously (no time-jump on resume). All time-dependent shader expressions are continuous/periodic/clamped — safe during throttle.
+- EffectComposer's `UnrealBloomPass` is spatial (not temporal) — no stale-state risk from skipped frames.
+- Texture cycling `setInterval` continues during throttle. Cross-fade appears stepped at 4fps but the scene is invisible behind the maximized panel. Acceptable; optionally pause the interval as a micro-optimization.
+
+**CSS transitions (Performance Expert)**:
+- Existing transition list on `.nav-panel` animates only `transform`, `opacity`, `visibility` — already safe. No banned properties need removal.
+- Maximized state must override `max-height` to `none` or `100vh` (current `min(75vh, 640px)` would cap the panel at 640px, breaking FR-007).
+- Scanline `::after` at line 338: change `border-radius: 14px` to `border-radius: inherit` — one-line fix that tracks parent state automatically.
+- `@media (prefers-reduced-motion: reduce)` rule (lines 390-400) must be extended to include new selectors: `.nav-header-dot` buttons, version link, and any new transition targets.
+- Content column: apply `max-width: 600px; margin-left: auto; margin-right: auto` to `.nav-body` and `.nav-footer` inside `@media (min-width: 1025px)` when `.maximized`. Header spans full width for immersive terminal feel.
+- Mobile specificity: `.nav-panel.maximized` (0,2,0) beats `@media .nav-panel` (0,1,0). No `!important` needed.
+
+**Module architecture (Architect)**:
+- CustomEvent name: `nav-state-change` with payload `{ detail: { state: 'closed' | 'normal' | 'maximized' } }`. Zero existing custom events in codebase — no naming conflicts.
+- Register listener in main.js using existing AbortController `add()` helper (line 314) for automatic cleanup.
+- `.open` class MUST be present in both normal and maximized states. `.maximized` is additive. This preserves main.js line 291 guard and all existing CSS transitions.
+- Version: `readFileSync('./package.json', 'utf-8')` in vite.config.mts is ESM-compatible. CWD is project root where package.json lives. Determinism check unaffected (both builds read same version pre-bump).
+
+**UX/Accessibility (UX Lead)**:
+- Only the first `.nav-header-dots` group becomes interactive buttons. The hidden spacer group (line 133, `visibility:hidden`) MUST remain `<span>` elements. Add `aria-hidden="true"` to the spacer container div.
+- Button reset styles needed: `border: none; background: none; padding: 0; cursor: pointer` on `.nav-header-dot` buttons.
+- Icon font-size: 9-11px for ASCII icons in 10px circles. Test across font stack (Courier New, Fira Code, Cascadia Code, Consolas).
+- Hit areas: make each `<button>` 28x28px with `display: flex; align-items: center; justify-content: center`. Visual 10px dot is a pseudo-element or inner element. Container gap adjusts to compensate.
+- Yellow dimmed: use `.nav-panel:not(.maximized) .nav-header-dot:nth-child(2) { opacity: 0.35; cursor: default; }` with `aria-disabled="true"` (not `disabled` — keeps it in tab order).
+- Green when already maximized: no-op (no visual dim specified, but click handler returns early).
+- Focus trap: standard Tab-wrapping keydown handler. Query focusables dynamically: `panel.querySelectorAll('button:not([disabled]), a[href]')`.
+- `aria-label` on `<nav>` updates on role change: "Main navigation" (normal) → "Navigation panel — maximized" (dialog).
+
+**Opacity-dip choreography (FR-012 clarification)**:
+1. JS sets a `transitioning` flag (transition guard)
+2. Add `.dip-out` class → opacity fades to 0 (~150ms via CSS transition)
+3. Listen for `transitionend` on opacity
+4. On end: swap `.maximized` class (instant layout change at opacity 0), swap to `.dip-in` → opacity fades to 1
+5. Listen for second `transitionend` → clear `transitioning` flag
+6. Under `prefers-reduced-motion`: both phases complete at 0.01ms each → effectively instant
+
+### Trigger Button in Maximized State
+
+The trigger button (z-index 200) renders above the maximized panel (z-index 190). It remains functional for FR-009 compliance (close from any state). No visual treatment change is specified — the terminal aesthetic accepts a floating control button. On mobile, the trigger position (bottom: 16px, right: 16px) may overlap the footer; the maximized panel's z-index stacking ensures the trigger is clickable without conflict.
+
+### Haptic Feedback
+
+Traffic light button presses do NOT include haptic feedback. The existing panel-open vibration (15ms) in nav.js line 20 remains for the normal state open transition. Maximizing and restoring are silent operations.

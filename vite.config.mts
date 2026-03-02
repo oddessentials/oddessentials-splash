@@ -1,6 +1,19 @@
 import { defineConfig } from "vite";
+import { readFileSync } from "fs";
+
+const pkg = JSON.parse(readFileSync("./package.json", "utf-8"));
+
+function htmlVersionPlugin(version: string) {
+  return {
+    name: "html-version",
+    transformIndexHtml(html: string) {
+      return html.replace(/%APP_VERSION%/g, version);
+    }
+  };
+}
 
 export default defineConfig({
+  plugins: [htmlVersionPlugin(pkg.version)],
   build: {
     sourcemap: false,
     minify: "terser",
