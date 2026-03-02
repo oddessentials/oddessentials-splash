@@ -19,8 +19,7 @@ body { ... }                   | Black bg, overflow, touch-action | 40-51
 canvas { ... }                 | Display block                    | 53-55
 .loading { ... }               | Loading overlay                  | 57-69
 .nav-panel { visibility:hidden; opacity:0; pointer-events:none; }  | NEW: Safety default
-.nav-trigger { pointer-events:none; }                              | NEW: Safety default
-.nav-trigger[disabled] { opacity:1; cursor:default; color:inherit; } | NEW: Prevent browser disabled dimming
+.nav-trigger[disabled] { pointer-events:none; opacity:1; cursor:default; color:inherit; } | NEW: Disabled safety + prevent browser dimming
 ```
 
 **Total**: ~68 lines
@@ -29,8 +28,7 @@ canvas { ... }                 | Display block                    | 53-55
 
 1. `html, body` MUST have `background: #000` — prevents white flash through root element
 2. `.nav-panel` MUST start hidden with `visibility:hidden; opacity:0; pointer-events:none`
-3. `.nav-trigger` MUST start with `pointer-events:none` (disabled attribute handles click/focus, CSS handles visual)
-4. `.nav-trigger[disabled]` MUST override browser-default disabled styling with `opacity:1; cursor:default; color:inherit` — prevents visible dimming/graying of trigger during module load window
+3. `.nav-trigger[disabled]` MUST have `pointer-events:none; opacity:1; cursor:default; color:inherit` — blocks interaction until module init and prevents browser-default disabled dimming. When `disabled` is removed by nav.js, the selector stops matching and pointer-events/opacity revert to defaults naturally
 5. No `backdrop-filter` anywhere
 6. No `@font-face` anywhere
 7. No selectors that depend on `.nav-panel.open` or `.nav-trigger.open` (those are in extracted CSS)

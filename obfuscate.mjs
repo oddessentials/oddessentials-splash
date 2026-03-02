@@ -7,6 +7,77 @@ const { obfuscate } = JavaScriptObfuscator;
 
 const assetsDir = "./dist/assets";
 
+// FR-014: Build-time assertion — verify obfuscator input set matches app chunk from dist/index.html
+(function assertObfuscatorInput() {
+  const htmlPath = "./dist/index.html";
+  if (!fs.existsSync(htmlPath)) {
+    console.error("ASSERTION FAILED (FR-014): dist/index.html not found — run build first");
+    process.exit(1);
+  }
+  const html = fs.readFileSync(htmlPath, "utf8");
+
+  // Extract src attributes from <script> tags referencing /assets/*.js
+  const scriptSrcRe = /<script\b[^>]*\bsrc="([^"]*)"[^>]*>/gi;
+  const allJsRefs = [];
+  let m;
+  while ((m = scriptSrcRe.exec(html)) !== null) {
+    const src = m[1];
+    if (src.startsWith("/assets/") && src.endsWith(".js")) {
+      allJsRefs.push(src);
+    }
+  }
+
+  // Also match src before other attributes (attribute-order-independent)
+  const scriptSrcRe2 = /<script\b[^>]*\bsrc='([^']*)'[^>]*>/gi;
+  while ((m = scriptSrcRe2.exec(html)) !== null) {
+    const src = m[1];
+    if (src.startsWith("/assets/") && src.endsWith(".js") && !allJsRefs.includes(src)) {
+      allJsRefs.push(src);
+    }
+  }
+
+  if (allJsRefs.length === 0) {
+    console.error("ASSERTION FAILED (FR-014): No /assets/*.js <script> tags found in dist/index.html");
+    process.exit(1);
+  }
+
+  // Identify app chunk: the non-vendor-* script
+  const appChunks = allJsRefs.filter(src => {
+    const basename = src.split("/").pop();
+    return !basename.startsWith("vendor-");
+  });
+
+  if (appChunks.length !== 1) {
+    console.error(
+      `ASSERTION FAILED (FR-014): Expected exactly 1 app chunk script, found ${appChunks.length}: ${appChunks.join(", ")}`
+    );
+    process.exit(1);
+  }
+
+  const appChunkBasename = appChunks[0].split("/").pop();
+
+  // Assert the startsWith("index") logic matches only this file
+  const filesMatchedByObfuscator = fs.readdirSync(assetsDir).filter(
+    f => f.startsWith("index") && f.endsWith(".js")
+  );
+
+  if (filesMatchedByObfuscator.length !== 1) {
+    console.error(
+      `ASSERTION FAILED (FR-014): obfuscator glob matched ${filesMatchedByObfuscator.length} files (expected 1): ${filesMatchedByObfuscator.join(", ")}`
+    );
+    process.exit(1);
+  }
+
+  if (filesMatchedByObfuscator[0] !== appChunkBasename) {
+    console.error(
+      `ASSERTION FAILED (FR-014): obfuscator would process "${filesMatchedByObfuscator[0]}" but app chunk from index.html is "${appChunkBasename}"`
+    );
+    process.exit(1);
+  }
+
+  console.log(`Obfuscator assertion passed (FR-014): app chunk = ${appChunkBasename}`);
+})();
+
 for (const file of fs.readdirSync(assetsDir)) {
   // Only obfuscate your main app chunk, not vendor/three
   if (file.startsWith("index") && file.endsWith(".js")) {

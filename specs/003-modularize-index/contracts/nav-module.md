@@ -67,14 +67,12 @@ After all event listeners are registered, the module MUST enable the trigger:
 
 ```javascript
 trigger.disabled = false;
-trigger.style.pointerEvents = '';
 ```
 
 This is the last action in the module. It ensures:
 - The trigger was non-interactive until init completed
 - All event handlers are registered before the first possible user interaction
-- `disabled = false` restores Tab focus order
-- `pointerEvents = ''` removes the inline override (CSS takes over)
+- `disabled = false` restores Tab focus order and pointer-events (the inline CSS safety default `.nav-trigger[disabled] { pointer-events: none; }` stops matching when `disabled` is removed, so pointer-events naturally reverts to the default)
 
 ### Focus Behavior
 
@@ -98,6 +96,6 @@ This guard prevents WebGL pointer interactions when the nav panel is open. It re
 The module produces these side effects on import:
 1. Reads 3 DOM elements by ID
 2. Registers 4 event listeners (trigger click, document click, document keydown, panel click)
-3. Enables the trigger button (removes `disabled`, clears `pointer-events`)
+3. Enables the trigger button (removes `disabled` — CSS `[disabled]` selector un-matches, restoring pointer-events)
 
 No global variables are created. No `window` properties are set. No exports.
