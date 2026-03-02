@@ -32,14 +32,56 @@ jobs:
       - name: Build project
         run: npm run build
 
-      # 2) SEMANTIC-RELEASE — decides if there is a new release
+      # 2) VERIFY BUILD DETERMINISM — build again and diff
+      - name: Verify build determinism
+        run: |
+          rm -rf dist-first
+          mv dist dist-first
+          npm run build
+
+          # Compare only determinism-relevant artifacts (FR-006)
+          DIFF_FOUND=0
+          if ! diff -q "dist-first/index.html" "dist/index.html" > /dev/null 2>&1; then
+            echo "DETERMINISM FAILURE: index.html differs between builds"
+            DIFF_FOUND=1
+          fi
+
+          for f in dist/assets/*.js; do
+            basename=$(basename "$f")
+            if [ ! -f "dist-first/assets/$basename" ]; then
+              echo "DETERMINISM FAILURE: $basename exists in second build but not first"
+              DIFF_FOUND=1
+            elif ! diff -q "dist-first/assets/$basename" "$f" > /dev/null 2>&1; then
+              echo "DETERMINISM FAILURE: assets/$basename differs between builds"
+              DIFF_FOUND=1
+            fi
+          done
+
+          # Check for files only in first build
+          for f in dist-first/assets/*.js; do
+            basename=$(basename "$f")
+            if [ ! -f "dist/assets/$basename" ]; then
+              echo "DETERMINISM FAILURE: $basename exists in first build but not second"
+              DIFF_FOUND=1
+            fi
+          done
+
+          if [ "$DIFF_FOUND" -ne 0 ]; then
+            echo "Build determinism check FAILED. See above for differing files."
+            exit 1
+          fi
+
+          echo "Build determinism check PASSED — all compared files are identical."
+          rm -rf dist-first
+
+      # 3) SEMANTIC-RELEASE — decides if there is a new release
       - name: Run semantic-release
         id: semantic
         uses: cycjimmy/semantic-release-action@v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 3) DISCORD NOTIFICATION (only when a new release is published)
+      # 4) DISCORD NOTIFICATION (only when a new release is published)
       - name: Notify Discord of new release
         if: steps.semantic.outputs.new_release_published == 'true'
         env:
@@ -53,7 +95,7 @@ jobs:
           )
           curl -X POST -H "Content-Type: application/json" --data "$payload" "$DISCORD_WEBHOOK_URL"
 
-      # 4) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
+      # 5) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
       - name: Deploy to Cloudflare Pages
         if: steps.semantic.outputs.new_release_published == 'true'
         uses: cloudflare/wrangler-action@v3

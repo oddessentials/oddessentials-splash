@@ -76,3 +76,4 @@ build/
 # -----------------------------
 .claude/*
 SPEC-*
+CLAUDE.md
