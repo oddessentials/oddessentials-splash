@@ -1,3 +1,15 @@
+# [1.7.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.6.1...v1.7.0) (2026-03-03)
+
+
+### Bug Fixes
+
+* **keyboard:** defer nav focus index until link is actually focused ([2d4f484](https://github.com/oddessentials/oddessentials-splash/commit/2d4f484a869274e5f97a381608c46a8751e1d6d9))
+
+
+### Features
+
+* **keyboard:** add keyboard navigation with WCAG 2.2 AA compliance ([e6e9c6b](https://github.com/oddessentials/oddessentials-splash/commit/e6e9c6b5996105cb43915847ea1c0a3ca09f19ad))
+
 ## [1.6.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.6.0...v1.6.1) (2026-03-03)
 
 
