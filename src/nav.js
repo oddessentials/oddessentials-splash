@@ -44,7 +44,7 @@ if (trigger && panel) {
 
   function initNavLinks() {
     navLinks = Array.from(panel.querySelectorAll('.nav-link'));
-    activeNavIndex = 0;
+    activeNavIndex = -1;
     navLinks.forEach((link, i) => {
       link.setAttribute('tabindex', i === 0 ? '0' : '-1');
     });
@@ -215,6 +215,12 @@ if (trigger && panel) {
     e.stopPropagation();
   });
 
+  // Sync activeNavIndex when a link receives focus via Tab or mouse click
+  panel.addEventListener('focusin', (e) => {
+    const index = navLinks.indexOf(e.target);
+    if (index !== -1) activeNavIndex = index;
+  }, { signal: kbAc.signal });
+
   // ———————————————————————— KEYBOARD ACTION HANDLER (T006) ————————————————————————
   document.addEventListener('keyboard-action', (e) => {
     const { action, direction } = e.detail;
@@ -222,8 +228,7 @@ if (trigger && panel) {
     if (action === 'nav-toggle') {
       trigger.click();
       requestAnimationFrame(() => {
-        const firstLink = panel.querySelector('.nav-link');
-        if (firstLink) firstLink.focus();
+        if (navLinks.length > 0) setActiveLink(0);
       });
       return;
     }
