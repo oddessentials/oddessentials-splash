@@ -1,3 +1,11 @@
+## [1.7.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.7.0...v1.7.1) (2026-03-03)
+
+
+### Bug Fixes
+
+* **keyboard:** add null guard for panel in Space handler ([45b6b8f](https://github.com/oddessentials/oddessentials-splash/commit/45b6b8f033eb22e0df257a606d40447ef1cadcda))
+* **keyboard:** optimize spacebar guard and deterministic first-link focus ([f8c18b0](https://github.com/oddessentials/oddessentials-splash/commit/f8c18b04c05c921977c6b94603d90448a5331ffa))
+
 # [1.7.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.6.1...v1.7.0) (2026-03-03)
 
 
