@@ -1,3 +1,10 @@
+## [1.6.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.6.0...v1.6.1) (2026-03-03)
+
+
+### Bug Fixes
+
+* **deploy:** move _headers into public/ so Vite copies it to dist/ ([af0c92d](https://github.com/oddessentials/oddessentials-splash/commit/af0c92d19d80d8c823c7043e04344041021ca512))
+
 # [1.6.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.5.1...v1.6.0) (2026-03-03)
 
 
