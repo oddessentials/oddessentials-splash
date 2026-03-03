@@ -1,3 +1,16 @@
+# [1.6.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.5.1...v1.6.0) (2026-03-03)
+
+
+### Bug Fixes
+
+* **ci:** remove broken Playwright tests blocking release pipeline ([f651058](https://github.com/oddessentials/oddessentials-splash/commit/f651058bf5700e318f5fb10fb22e6a503eb33c31)), closes [#20](https://github.com/oddessentials/oddessentials-splash/issues/20)
+* **ci:** resolve Playwright ESM __dirname error and add PR validation workflow ([ad313d4](https://github.com/oddessentials/oddessentials-splash/commit/ad313d4f586887eff24b44c3b636a1a4d22e1f06)), closes [#20](https://github.com/oddessentials/oddessentials-splash/issues/20) [#21](https://github.com/oddessentials/oddessentials-splash/issues/21)
+
+
+### Features
+
+* **nav:** add interactive traffic light buttons, maximized panel, and version footer ([4893732](https://github.com/oddessentials/oddessentials-splash/commit/4893732654baa4766b8a79bce241fcf534ab3db8))
+
 ## [1.5.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.5.0...v1.5.1) (2026-03-02)
 
 
