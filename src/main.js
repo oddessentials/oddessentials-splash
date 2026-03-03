@@ -1,5 +1,6 @@
 import './styles.css';
 import './nav.js';
+import './keyboard.js';
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -59,6 +60,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   document.body.appendChild(renderer.domElement);
+  renderer.domElement.setAttribute('role', 'img');
+  renderer.domElement.setAttribute('aria-label', 'Interactive rotating 3D ASCII cube');
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
@@ -264,6 +267,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     let hasNavigated = false, rapidSpinActivated = false;
     let targetRotX = 0, targetRotY = 0, velX = 0, velY = 0;
     const spring = 0.2, damping = 0.85;
+    const liveRegion = document.querySelector('[aria-live="polite"]');
 
     const updatePointer = (x, y) => {
       pointerX = (x / window.innerWidth) * 2 - 1;
@@ -282,6 +286,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           material.uniforms.globalGreen.value = 1.0;
           holdProgress = 1.0;
           if (canVibrate) haptic.success();
+          if (liveRegion) liveRegion.textContent = 'Hold complete. Opening navigation.';
         }
       }, HOLD_DURATION);
     };
@@ -326,11 +331,27 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     addNP("selectstart", e => e.preventDefault());
     addNP("dragstart", e => e.preventDefault());
 
+    // ———————————————————————— KEYBOARD ACTION HANDLER ————————————————————————
+    add('keyboard-action', (e) => {
+      const { action } = e.detail;
+      if (action === 'space-hold-start') {
+        if (isExploding) return;
+        isPointerDown = true;
+        pointerX = 0;
+        pointerY = 0;
+        startHold();
+        if (liveRegion) liveRegion.textContent = 'Cube centered';
+      } else if (action === 'space-hold-end') {
+        handleUp();
+        if (liveRegion) liveRegion.textContent = '';
+      }
+    });
+
     // ———————————————————————— NAV STATE THROTTLE (FR-014/015/016) ————————————————————————
     let throttleInterval = 0;
     let lastRenderTime = 0;
     add("nav-state-change", function (e) {
-      throttleInterval = e.detail.state === "maximized" ? 250 : 0;
+      throttleInterval = e.detail.state === "maximized" ? 66 : 0;
     });
 
     // ———————————————————————— ANIMATION LOOP ————————————————————————
