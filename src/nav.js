@@ -84,6 +84,8 @@ if (trigger && panel) {
       if (activeNavIndex === -1) setActiveLink(0);
     };
     panel.addEventListener('transitionend', openTransitionHandler);
+    // Safety timeout: 400ms exceeds the 350ms opacity transition, ensuring
+    // auto-focus fires even if transitionend is lost (e.g., interrupted transition)
     openSafetyTimer = setTimeout(() => {
       if (openTransitionHandler) {
         panel.removeEventListener('transitionend', openTransitionHandler);
