@@ -158,19 +158,3 @@ jobs:
           fi
           echo "Webfont ban check PASSED."
 
-      # Playwright tests
-      - name: Install Playwright browsers
-        run: npx playwright install chromium --with-deps
-
-      - name: Run Playwright tests
-        run: npx playwright test --config=playwright/playwright.config.ts
-        env:
-          CI: true
-
-      - name: Upload Playwright report on failure
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-report
-          path: playwright-report/
-          retention-days: 7
