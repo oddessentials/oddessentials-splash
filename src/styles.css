@@ -456,7 +456,7 @@
 }
 
 .nav-footer-version a:focus-visible {
-  outline: 1px solid var(--green);
+  outline: 2px solid var(--green);
   outline-offset: 2px;
 }
 
@@ -532,7 +532,7 @@
 
 /* ——— Keyboard focus styles ——— */
 .nav-link:focus-visible {
-  outline: 1px solid var(--green);
+  outline: 2px solid var(--green);
   outline-offset: -1px;
   background: var(--green-subtle);
 }
@@ -545,4 +545,67 @@
 .nav-header-dot:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
+}
+
+/* ——————————————————————————————————————————
+   SCREEN READER ONLY (sr-only)
+—————————————————————————————————————————— */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ——————————————————————————————————————————
+   KEYBOARD LEGEND
+—————————————————————————————————————————— */
+.keyboard-legend {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-mono);
+  pointer-events: none;
+  transition: opacity 0.8s var(--smooth-ease);
+  opacity: 0;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  color: rgba(0, 255, 0, 0.25);
+}
+
+.legend-item kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid rgba(0, 255, 0, 0.12);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 9px;
+  color: rgba(0, 255, 0, 0.35);
+  background: rgba(0, 255, 0, 0.03);
+}
+
+@media (max-width: 767px) {
+  .keyboard-legend { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keyboard-legend { transition-duration: 0.01ms !important; }
 }

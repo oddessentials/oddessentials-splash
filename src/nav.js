@@ -8,6 +8,11 @@ if (trigger && panel) {
   let panelState = 'closed'; // 'closed' | 'normal' | 'maximized'
   let transitioning = false;
 
+  const kbAc = new AbortController();
+  let navLinks = [];
+  let activeNavIndex = -1;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
   const dots = panel.querySelectorAll('.nav-header-dot');
 
   function dispatchNavState() {
@@ -37,6 +42,35 @@ if (trigger && panel) {
     }
   }
 
+  function initNavLinks() {
+    navLinks = Array.from(panel.querySelectorAll('.nav-link'));
+    activeNavIndex = 0;
+    navLinks.forEach((link, i) => {
+      link.setAttribute('tabindex', i === 0 ? '0' : '-1');
+    });
+  }
+
+  function resetNavLinks() {
+    navLinks.forEach(link => link.removeAttribute('tabindex'));
+    activeNavIndex = -1;
+    navLinks = [];
+  }
+
+  function setActiveLink(index) {
+    if (navLinks.length === 0) return;
+    index = Math.max(0, Math.min(index, navLinks.length - 1));
+    if (activeNavIndex >= 0 && activeNavIndex < navLinks.length) {
+      navLinks[activeNavIndex].setAttribute('tabindex', '-1');
+    }
+    activeNavIndex = index;
+    navLinks[activeNavIndex].setAttribute('tabindex', '0');
+    navLinks[activeNavIndex].focus();
+    navLinks[activeNavIndex].scrollIntoView({
+      block: 'nearest',
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    });
+  }
+
   function openPanel() {
     if (transitioning || panelState !== 'closed') return;
     transitioning = true;
@@ -46,6 +80,7 @@ if (trigger && panel) {
     if (icon) icon.innerHTML = '&#10005;';
     updateAria();
     dispatchNavState();
+    initNavLinks();
     // Haptic feedback on mobile
     if (navigator.vibrate) navigator.vibrate(15);
   }
@@ -60,11 +95,15 @@ if (trigger && panel) {
     if (icon) icon.innerHTML = '&#9776;';
     updateAria();
     dispatchNavState();
+    resetNavLinks();
   }
 
   function maximizePanel() {
     if (transitioning || panelState !== 'normal') return;
     transitioning = true;
+    // Safety timeout: prevent transitioning from getting permanently stuck if
+    // transitionend never fires (e.g., prefers-reduced-motion with near-zero duration)
+    const safetyTimer = setTimeout(() => { transitioning = false; }, 600);
     // Phase 1: dip out
     panel.classList.add('dip-out');
     panel.addEventListener('transitionend', function onDipOut(e) {
@@ -82,6 +121,7 @@ if (trigger && panel) {
         if (e2.propertyName !== 'opacity') return;
         panel.removeEventListener('transitionend', onDipIn);
         panel.classList.remove('dip-in');
+        clearTimeout(safetyTimer);
         transitioning = false;
       });
     });
@@ -90,6 +130,8 @@ if (trigger && panel) {
   function restorePanel() {
     if (transitioning || panelState !== 'maximized') return;
     transitioning = true;
+    // Safety timeout: prevent transitioning from getting permanently stuck
+    const safetyTimer = setTimeout(() => { transitioning = false; }, 600);
     // Phase 1: dip out
     panel.classList.add('dip-out');
     panel.addEventListener('transitionend', function onDipOut(e) {
@@ -107,6 +149,7 @@ if (trigger && panel) {
         if (e2.propertyName !== 'opacity') return;
         panel.removeEventListener('transitionend', onDipIn);
         panel.classList.remove('dip-in');
+        clearTimeout(safetyTimer);
         transitioning = false;
       });
     });
@@ -171,6 +214,44 @@ if (trigger && panel) {
   panel.addEventListener('click', function (e) {
     e.stopPropagation();
   });
+
+  // ———————————————————————— KEYBOARD ACTION HANDLER (T006) ————————————————————————
+  document.addEventListener('keyboard-action', (e) => {
+    const { action, direction } = e.detail;
+
+    if (action === 'nav-toggle') {
+      trigger.click();
+      requestAnimationFrame(() => {
+        const firstLink = panel.querySelector('.nav-link');
+        if (firstLink) firstLink.focus();
+      });
+      return;
+    }
+
+    if (action === 'nav-focus') {
+      if (navLinks.length === 0) return;
+      if (activeNavIndex === -1) {
+        setActiveLink(direction === 'up' || direction === 'last' ? navLinks.length - 1 : 0);
+        return;
+      }
+      switch (direction) {
+        case 'down':
+          setActiveLink((activeNavIndex + 1) % navLinks.length);
+          break;
+        case 'up':
+          setActiveLink((activeNavIndex - 1 + navLinks.length) % navLinks.length);
+          break;
+        case 'first':
+          setActiveLink(0);
+          break;
+        case 'last':
+          setActiveLink(navLinks.length - 1);
+          break;
+      }
+    }
+  }, { signal: kbAc.signal });
+
+  window.addEventListener('pagehide', () => kbAc.abort(), { signal: kbAc.signal });
 
   trigger.disabled = false;
 }
