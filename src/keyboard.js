@@ -108,7 +108,7 @@ if (trigger) {
     // Space: hold cube to center (REQ-1, T028 modifier guard)
     // e.repeat blocked: hold is a single press, not repeatable
     if (e.code === 'Space' && !e.repeat && navState === 'closed'
-        && !panel.contains(document.activeElement)
+        && !(panel && panel.contains(document.activeElement))
         && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey) {
       e.preventDefault();
       isSpaceHeld = true;
