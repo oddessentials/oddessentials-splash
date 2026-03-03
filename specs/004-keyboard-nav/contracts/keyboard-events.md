@@ -23,9 +23,9 @@ CustomEvent('keyboard-action', {
 
 | action | direction | Dispatcher Condition | Consumer | Consumer Behavior |
 |--------|-----------|---------------------|----------|-------------------|
-| `space-hold-start` | — | `e.code === 'Space'`, `!e.repeat`, `navState === 'closed'`, `activeElement === document.body` | main.js | Set `isPointerDown=true`, `pointerX=0`, `pointerY=0`, call `startHold()` |
+| `space-hold-start` | — | `e.code === 'Space'`, `!e.repeat`, `navState === 'closed'`, `!panel.contains(document.activeElement)`, no modifier keys | main.js | Set `isPointerDown=true`, `pointerX=0`, `pointerY=0`, call `startHold()` |
 | `space-hold-end` | — | `e.code === 'Space'` keyup OR window blur OR navState changes to non-closed | main.js | Call `handleUp()` |
-| `nav-toggle` | — | `e.key === 'Enter'`, `navState === 'closed'`, `activeElement === document.body` | nav.js | Call `trigger.click()`, then focus first `.nav-link` after transition |
+| `nav-toggle` | — | `e.key === 'Enter'`, `!e.repeat`, `navState === 'closed'`, `activeElement === document.body`, `!trigger.disabled`, no modifier keys | nav.js | Call `openPanel()` directly; set up `transitionend` listener + 400ms safety timeout to call `setActiveLink(0)` if `activeNavIndex === -1` |
 | `nav-focus` | `'down'` | `e.key === 'ArrowDown'`, `navState !== 'closed'` | nav.js | Move `activeNavIndex` forward with wrap, call `setActiveLink()` |
 | `nav-focus` | `'up'` | `e.key === 'ArrowUp'`, `navState !== 'closed'` | nav.js | Move `activeNavIndex` backward with wrap, call `setActiveLink()` |
 | `nav-focus` | `'first'` | `e.key === 'Home'`, `navState !== 'closed'` | nav.js | Set `activeNavIndex = 0`, call `setActiveLink()` |

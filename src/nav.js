@@ -12,6 +12,8 @@ if (trigger && panel) {
   let navLinks = [];
   let activeNavIndex = -1;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let openTransitionHandler = null;
+  let openSafetyTimer = null;
 
   const dots = panel.querySelectorAll('.nav-header-dot');
 
@@ -71,6 +73,29 @@ if (trigger && panel) {
     });
   }
 
+  // Schedule auto-focus on first link after panel open transition (FR-006, FR-011)
+  function scheduleAutoFocus() {
+    openTransitionHandler = (te) => {
+      if (te.propertyName !== 'opacity') return;
+      panel.removeEventListener('transitionend', openTransitionHandler);
+      openTransitionHandler = null;
+      clearTimeout(openSafetyTimer);
+      openSafetyTimer = null;
+      if (activeNavIndex === -1) setActiveLink(0);
+    };
+    panel.addEventListener('transitionend', openTransitionHandler);
+    // Safety timeout: 400ms exceeds the 350ms opacity transition, ensuring
+    // auto-focus fires even if transitionend is lost (e.g., interrupted transition)
+    openSafetyTimer = setTimeout(() => {
+      if (openTransitionHandler) {
+        panel.removeEventListener('transitionend', openTransitionHandler);
+        openTransitionHandler = null;
+      }
+      openSafetyTimer = null;
+      if (activeNavIndex === -1) setActiveLink(0);
+    }, 400);
+  }
+
   function openPanel() {
     if (transitioning || panelState !== 'closed') return;
     transitioning = true;
@@ -81,6 +106,8 @@ if (trigger && panel) {
     updateAria();
     dispatchNavState();
     initNavLinks();
+    // Auto-focus first link for keyboard-initiated opens (FR-006, FR-007, FR-008)
+    if (trigger.matches(':focus-visible')) scheduleAutoFocus();
     // Haptic feedback on mobile
     if (navigator.vibrate) navigator.vibrate(15);
   }
@@ -95,6 +122,15 @@ if (trigger && panel) {
     if (icon) icon.innerHTML = '&#9776;';
     updateAria();
     dispatchNavState();
+    // Clean up auto-focus listener and safety timeout (FR-010)
+    if (openTransitionHandler) {
+      panel.removeEventListener('transitionend', openTransitionHandler);
+      openTransitionHandler = null;
+    }
+    if (openSafetyTimer) {
+      clearTimeout(openSafetyTimer);
+      openSafetyTimer = null;
+    }
     resetNavLinks();
   }
 
@@ -226,10 +262,9 @@ if (trigger && panel) {
     const { action, direction } = e.detail;
 
     if (action === 'nav-toggle') {
-      trigger.click();
-      requestAnimationFrame(() => {
-        if (navLinks.length > 0) setActiveLink(0);
-      });
+      openPanel();
+      // Auto-focus first link for keyboard-initiated open (FR-011)
+      if (panelState !== 'closed') scheduleAutoFocus();
       return;
     }
 
