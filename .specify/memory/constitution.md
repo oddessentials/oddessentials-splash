@@ -2,47 +2,69 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: N/A (initial) -> 1.0.0
-  Bump rationale: MAJOR — Initial constitution ratification
-                  with 12 principle sections derived from
-                  multi-expert panel review.
+  Version change: 1.0.0 -> 1.1.0
+  Bump rationale: MINOR — Materially expanded guidance across
+                  multiple sections with new subsections for
+                  canonical design tokens, naming conventions,
+                  interaction choreography constants, and
+                  governance gap tracking. No principles removed
+                  or redefined.
 
-  Modified principles: N/A (initial creation)
+  Modified principles:
+    - II.  Terminal Aesthetic Design Language
+           -> Added: Easing Tokens, Z-Index Scale, Color
+              Hierarchy Rule, CSS Architecture subsections
+    - III. Animation & Performance Excellence
+           -> Added: Interaction Choreography Constants,
+              Render Throttling, Reduced Motion subsections
+    - IV.  WebGL Rendering Standards
+           -> Added: Scene Graph Reference, Shader Uniforms
+              Reference subsections
+    - V.   Resource Lifecycle & Memory Management
+           -> Added: Known Gap note (forceContextLoss)
+    - VIII.Code Organization & Architecture
+           -> Added: Inter-Module Communication, Naming
+              Conventions subsections
+    - IX.  CI/CD & Version Control
+           -> Added: CI Enforcement Gates subsection
+    - XII. Security
+           -> Added: External Link Policy rule
 
   Added sections:
-    - I.   Deterministic Pipeline Integrity
-    - II.  Terminal Aesthetic Design Language
-    - III. Animation & Performance Excellence
-    - IV.  WebGL Rendering Standards
-    - V.   Resource Lifecycle & Memory Management
-    - VI.  Bundle & Asset Budgets
-    - VII. Device-Adaptive Rendering
-    - VIII.Code Organization & Architecture
-    - IX.  CI/CD & Version Control
-    - X.   Accessibility & Responsiveness
-    - XI.  Feature Governance
-    - XII. Security
-    - Additional: Expert Panel Record
-    - Additional: Governance
+    - Known Governance Gaps (new section before Governance)
 
-  Removed sections: N/A (initial creation)
+  Removed sections: None
 
   Templates requiring updates:
-    - .specify/templates/plan-template.md        ✅ reviewed (no update needed;
-      Constitution Check section is already generic and will be
-      populated per-feature from these principles)
-    - .specify/templates/spec-template.md         ✅ reviewed (no update needed;
-      user stories and requirements format is compatible)
-    - .specify/templates/tasks-template.md        ✅ reviewed (no update needed;
-      phase structure accommodates constitution-driven tasks)
-    - .specify/templates/checklist-template.md    ✅ reviewed (no update needed;
-      checklist categories are generated per-feature)
-    - .specify/templates/agent-file-template.md   ✅ reviewed (no update needed;
-      agent context references constitution generically)
-    - README.md                                   ⚠ pending — consider adding
-      a "Constitution" section linking to this file
+    - .specify/templates/plan-template.md        ✅ reviewed
+      (no update needed; Constitution Check section is
+      generic and populated per-feature from principles)
+    - .specify/templates/spec-template.md         ✅ reviewed
+      (no update needed; user stories and requirements
+      format is compatible)
+    - .specify/templates/tasks-template.md        ✅ reviewed
+      (no update needed; phase structure accommodates
+      constitution-driven tasks)
+    - .specify/templates/checklist-template.md    ✅ reviewed
+      (no update needed; categories are per-feature)
+    - .specify/templates/agent-file-template.md   ✅ reviewed
+      (no update needed; references constitution
+      generically)
+    - CLAUDE.md                                   ✅ reviewed
+      (no update needed; project structure is accurate)
+    - README.md                                   ⚠ pending
+      — Consider adding a "Constitution" section linking
+      to this file.
 
-  Follow-up TODOs: None. All placeholders resolved.
+  Follow-up TODOs:
+    - SVGO not chained into main build script (Gap §4)
+    - renderer.forceContextLoss() missing from cleanup
+      (Gap §1)
+    - Bundle size CI enforcement not implemented (Gap §3)
+    - Particle rotation is frame-based (Gap §6)
+    - Mobile anisotropy not capped at 4x (Gap §7)
+    - Golden ratio canvas font uses serif (Gap §8)
+    - Spring physics values exceed ranges (Gap §2)
   ============================================================
 -->
 
@@ -55,15 +77,18 @@
 - Build pipelines MUST be fully deterministic. Identical source
   inputs MUST produce byte-for-byte identical build outputs.
 - `javascript-obfuscator` MUST use a fixed `seed` parameter
-  (commit-SHA-derived or a project constant) to eliminate
-  randomized transforms in control-flow flattening, dead-code
-  injection, and string-array encoding.
+  (commit-SHA-derived or a project constant; currently `0x0DD`)
+  to eliminate randomized transforms in control-flow flattening,
+  dead-code injection, and string-array encoding.
 - Every build stage MUST be independently verifiable for
   determinism:
   - **SVGO**: Deterministic (multipass, fixed plugin set).
   - **Vite / Terser**: Deterministic (fixed config, no
-    timestamp injection).
+    timestamp injection, 3-pass compression, `drop_console:
+    true`, `drop_debugger: true`).
   - **Obfuscation**: Requires the `seed` parameter fix above.
+    `deadCodeInjectionThreshold` MUST NOT exceed 0.2.
+    `selfDefending: true`, `disableConsoleOutput: true`.
 - CI MUST use `npm ci` (not `npm install`) for deterministic
   dependency resolution from the lockfile.
 - CI SHOULD include a determinism verification gate: build
@@ -71,30 +96,96 @@
 - Build stages MUST execute in strict sequential order with
   fail-fast behavior: `svgo` -> `vite build` -> `obfuscate`.
 - Obfuscation MUST target only the application chunk, never
-  vendor dependencies.
+  vendor dependencies. The vendor chunk contains Three.js core
+  and approved post-processing passes only.
+- Manual chunks: `vendor` (Three.js core + EffectComposer +
+  RenderPass + UnrealBloomPass) and `app` (index). Output MUST
+  be exactly 2 JS chunks + >=1 CSS file.
+- `sourcemap: false` in production builds.
 
 ### II. Terminal Aesthetic Design Language
 
 - ALL UI elements MUST conform to the terminal design
   language. Every element MUST look like it belongs in a
   hardware terminal or console. No exceptions.
-- The color palette is strictly limited to these CSS variables:
-  - `--green` (#00ff00) — primary accent
-  - `--green-dim` (#00cc00) — secondary accent
-  - `--green-glow` rgba(0, 255, 0, 0.6) — glow effects
-  - `--green-subtle` rgba(0, 255, 0, 0.08) — subtle backgrounds
-  - `--white` (#e0e0e0) — primary text
-  - `--white-bright` (#ffffff) — emphasis text
-  - `--bg-panel` rgba(0, 0, 0, 0.88) — panel backgrounds
-  - `--border` rgba(0, 255, 0, 0.25) — borders
-  - `--border-hover` rgba(0, 255, 0, 0.7) — active borders
-  - Background: #000000 (pure black)
-- Accent colors (cyan, magenta) are allowed ONLY in WebGL
-  lighting. They MUST NOT appear in DOM UI elements.
+
+#### Color Palette
+
+The color palette is strictly limited to these CSS variables.
+No additions without constitutional amendment:
+
+| Token | Value | Role |
+|-------|-------|------|
+| `--green` | `#00ff00` | Primary accent |
+| `--green-dim` | `#00cc00` | Secondary accent |
+| `--green-glow` | `rgba(0, 255, 0, 0.6)` | Glow effects |
+| `--green-subtle` | `rgba(0, 255, 0, 0.08)` | Subtle backgrounds |
+| `--white` | `#e0e0e0` | Primary text |
+| `--white-bright` | `#ffffff` | Emphasis text |
+| `--bg-panel` | `rgba(0, 0, 0, 0.88)` | Panel backgrounds |
+| `--border` | `rgba(0, 255, 0, 0.25)` | Default borders |
+| `--border-hover` | `rgba(0, 255, 0, 0.7)` | Active borders |
+| Background | `#000000` | Pure black base |
+
+- **Color hierarchy rule**: Text and element visibility MUST
+  use opacity variations on `--white` and `--green` base
+  colors. NO new hues in DOM UI elements.
+- Accent colors (cyan `0x00ffff`, magenta `0xff00ff`) are
+  allowed ONLY in WebGL lighting. They MUST NOT appear in DOM
+  UI elements.
+
+#### Typography
+
+- `--font-mono`: `'Courier New', 'Fira Code', 'Cascadia Code',
+  Consolas, monospace`
 - Monospace is the ONLY allowed font family across all UI
-  surfaces: `--font-mono` (Courier New, Fira Code, Cascadia
-  Code, Consolas, monospace). No proportional or decorative
-  fonts.
+  surfaces. No proportional or decorative fonts.
+- No `@font-face` declarations, no external webfonts. Enforced
+  in CI via grep for `@font-face`, `fonts.googleapis.com`,
+  `fonts.gstatic.com`.
+- Typography scale:
+  - **XS**: 9-10px (labels, captions, ASCII art)
+  - **SM**: 11-12px (secondary text, mobile body)
+  - **MD**: 13-14px (body text, links)
+  - **LG**: 16-18px (headings, prominent text)
+  - **XL**: 20-24px (hero text, large icons)
+- Section labels MUST be uppercase with wide letter-spacing
+  (2px) to evoke terminal header aesthetics.
+
+#### Easing Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--elastic-ease-out` | `linear(0, 0.2178 4.15%, 0.4487 8.52%, 0.7111 13.36%, 0.8557 16.42%, 0.9705 19.93%, 1.0294 22.42%, 1.0722 25.34%, 1.0936 27.46%, 1.1 30.08%, 1.0918 32.52%, 1.0676 36.18%, 1.0188 43.34%, 0.998 50.28%, 1.0042 59.04%, 1.0052 68.7%, 1.0014 83.82%, 1)` | Entry animations (overshoots to 1.1 at ~30%, settles by ~84%) |
+| `--smooth-ease` | `cubic-bezier(.32, .72, 0, 1)` | State changes (aggressive ease-out) |
+
+#### Z-Index Scale
+
+| Value | Element | Role |
+|-------|---------|------|
+| `1` | `.nav-link-text` | Text above hover gradient |
+| `10` | `.nav-panel::after` | Scanline overlay |
+| `100` | `.loading` | Loading overlay |
+| `150` | `.keyboard-legend` | Keyboard shortcuts legend |
+| `190` | `.nav-panel` | Navigation panel |
+| `200` | `.nav-trigger` | Trigger button (highest) |
+
+#### CSS Architecture
+
+- Plain CSS only. No preprocessors (SCSS, PostCSS, etc.), no
+  CSS Modules, no Tailwind, no CSS-in-JS.
+- Two-tier architecture:
+  1. **Critical inline CSS** in `index.html <style>`: custom
+     properties, reset, body, canvas, loading screen, FOUC
+     guards.
+  2. **Extracted CSS** in `src/styles.css`: nav panel, keyboard
+     legend, focus indicators, responsive breakpoints, reduced
+     motion overrides, `.sr-only` utility.
+- CSS imported via `import './styles.css'` in `main.js` (Vite
+  CSS injection).
+
+#### UI Element Rules
+
 - Buttons MUST be styled as `[ LABEL ]` or bordered ASCII
   blocks. Lists MUST use monospace bullets (>, -, *).
   Dividers MUST use box-drawing characters
@@ -121,6 +212,7 @@
   elements), `border-width`.
 - `backdrop-filter` is PERMANENTLY BANNED from all CSS rules.
   (Removed in v1.4.1 for causing GPU overdraw on every frame.)
+  Enforced in CI via grep across `src/*.css` and `index.html`.
 - All animations MUST be time-based (`THREE.Clock`,
   `performance.now()`), never frame-count-based. This ensures
   consistent speed regardless of refresh rate.
@@ -142,6 +234,36 @@
 - Spring-damped physics MUST be used for all user-driven
   interactive motion (damping 0.95-0.99, stiffness 0.05-0.15).
   Linear interpolation is forbidden for direct manipulation.
+
+#### Interaction Choreography Constants
+
+| Constant | Value | Purpose |
+|----------|-------|---------|
+| `CYCLE_DURATION` | 4300ms | Time between texture rotations |
+| `TRANSITION_DURATION` | 1500ms | Crossfade blend duration |
+| `TYPE_DURATION` | 3000ms | Typewriter reveal total |
+| `HOLD_DURATION` | 3000ms | Hold-to-explode threshold |
+| `RAPID_SPIN_THRESHOLD` | 0.7 (70%) | Hold progress triggering rapid spin |
+| Nav link stagger | 30ms increments | Starting 40ms, max ~490ms |
+| Trigger pulse cycle | 3000ms | Infinite `trigger-pulse` keyframe |
+| Loading overlay fade | 1200ms | `ease-out` opacity transition |
+| Keyboard legend fade | 800ms | `--smooth-ease` opacity |
+| Keyboard legend auto-show | 3000ms idle | Desktop only |
+| Keyboard legend auto-hide | 8000ms (initial), 5000ms (keypress) | Desktop only |
+
+#### Render Throttling
+
+- When the nav panel is maximized (scene occluded),
+  `throttleInterval` MUST be set to 66ms (~15 FPS) to reduce
+  GPU load. Reset to 0 (uncapped) when nav closes.
+
+#### Reduced Motion
+
+- When `prefers-reduced-motion: reduce` is active, ALL
+  non-essential animations MUST be disabled. CSS transitions
+  MUST be reduced to `0.01ms` duration (effectively instant).
+  `trigger-pulse` animation MUST be disabled.
+  `scrollIntoView` MUST use `behavior: 'instant'`.
 
 ### IV. WebGL Rendering Standards
 
@@ -177,6 +299,42 @@
   or neutralize the complementary pair.
 - Ambient light intensity MUST NOT exceed 0.8 to preserve the
   dark terminal mood.
+
+#### Scene Graph Reference
+
+```
+Scene (background: 0x000000)
+├── AmbientLight (0x404040, intensity: 0.6)
+├── DirectionalLight (cyan 0x00ffff, intensity: 1.2)
+├── DirectionalLight (magenta 0xff00ff, intensity: 1.0)
+├── DirectionalLight (white 0xffffff, intensity: 0.4)
+├── Mesh (cube) — BoxGeometry + custom ShaderMaterial
+└── Group (particles) — 300-800 Sprites
+```
+
+Camera: `PerspectiveCamera(fov: 40, near: 0.1, far: 100)`
+at position `(0, 0, 6.5)`.
+
+#### Shader Uniforms Reference
+
+| Uniform | Type | Purpose |
+|---------|------|---------|
+| `tex1` | sampler2D | Current texture (crossfade source) |
+| `tex2` | sampler2D | Next texture (crossfade target) |
+| `mixRatio` | float | Crossfade progress 0.0-1.0 |
+| `time` | float | Elapsed time from THREE.Clock |
+| `reveal` | float | Typewriter reveal progress 0.0-1.0 |
+| `holdProgress` | float | Hold-to-explode sweep 0.0-1.0 |
+| `globalGreen` | float | Full-green override 0.0 or 1.0 |
+| `opacity` | float | Cube opacity for explosion fade |
+
+#### UnrealBloomPass Parameters
+
+| Parameter | Desktop | Mobile |
+|-----------|---------|--------|
+| strength | 0.9 | 0.6 |
+| radius | 0.4 | 0.4 |
+| threshold | 0.6 | 0.85 |
 
 ### V. Resource Lifecycle & Memory Management
 
@@ -234,9 +392,11 @@
   SHOULD be preferred where browser support allows.
 - Haptic feedback (`navigator.vibrate()`) MUST accompany
   significant state transitions on supported devices with
-  graceful fallback on unsupported platforms:
+  graceful fallback (`navigator.vibrate?.()`) on unsupported
+  platforms:
   - Nav open: short pulse (15-25ms)
   - Explosion trigger: strong pulse (50-100ms)
+  - Hold complete: success pattern `[60, 50, 100]ms`
 
 ### VIII. Code Organization & Architecture
 
@@ -266,6 +426,52 @@
   management libraries SHOULD be added unless the application
   gains user input, routing, or data persistence requirements
   that justify the complexity.
+- ES Modules (`"type": "module"`) is the module format. Each
+  source file is a side-effect-only script with no exports.
+  Third-party imports are exclusively from `three` and
+  `three/examples/jsm/postprocessing/*`.
+
+#### Inter-Module Communication
+
+- Modules communicate exclusively through `CustomEvent`
+  dispatch on `document`. No shared state objects.
+- Defined events:
+  - `keyboard-action`: dispatched by `keyboard.js`, consumed
+    by `main.js` and `nav.js`.
+  - `nav-state-change`: dispatched by `nav.js`, consumed by
+    `main.js` and `keyboard.js`.
+- Adding new cross-module events requires documenting the
+  event name, payload shape, dispatcher, and consumers in
+  this section.
+
+#### Naming Conventions
+
+| Context | Convention | Examples |
+|---------|-----------|----------|
+| Source files | kebab-case | `main.js`, `nav.js`, `styles.css` |
+| CSS classes | BEM-like kebab-case | `.nav-trigger`, `.nav-panel`, `.nav-link-prefix` |
+| HTML IDs | camelCase | `navTrigger`, `navPanel` |
+| JS functions | camelCase | `openPanel`, `closePanel`, `dispatchNavState` |
+| JS constants | UPPER_SNAKE_CASE | `CYCLE_DURATION`, `HOLD_DURATION` |
+| CSS custom properties | `--kebab-case` | `--green`, `--font-mono`, `--elastic-ease-out` |
+| Boolean variables | `is`/`has`/`can` prefix | `isMobile`, `isExploding`, `hasNavigated` |
+| Spec directories | `###-feature-name` | `001-nav-traffic-lights` |
+| Config files | kebab-case or dot-notation | `vite.config.mts`, `release.config.cjs` |
+| State CSS classes | descriptive | `.open`, `.maximized`, `.dip-out`, `.dip-in` |
+
+#### Structural Invariants
+
+These patterns MUST be maintained across all source files:
+1. `AbortController` for event cleanup with `{ signal }` on
+   all listeners, aborted on `pagehide`.
+2. Null guards on all DOM queries (`if (el)` before use).
+3. Haptic feedback via `navigator.vibrate?.()` with graceful
+   fallback.
+4. Transition safety timeouts to prevent stuck state flags.
+5. GPU resource disposal with 1:1 allocation-to-dispose ratio.
+6. Device-adaptive rendering parameters via presets.
+7. Staggered animation delays via inline `transition-delay`.
+8. Reduced-motion support on all animated elements.
 
 ### IX. CI/CD & Version Control
 
@@ -290,6 +496,22 @@
 - Production builds MUST disable all console output via
   Terser (`drop_console: true`) and the obfuscator
   (`disableConsoleOutput: true`).
+- Node.js version: `.nvmrc` specifies Node 20. `engines`
+  field requires `>=18.0.0` and `npm >=9.0.0`.
+- Deployment target: Cloudflare Pages (Direct Upload mode).
+
+#### CI Enforcement Gates
+
+These automated checks MUST pass in CI:
+
+| Gate | Workflow | Description |
+|------|----------|-------------|
+| Chunk structure | ci.yml, release.yml | Exactly 2 JS chunks (vendor + app) and >=1 CSS |
+| Caching headers | ci.yml, release.yml | `_headers` contains immutable for `/assets/*` |
+| `backdrop-filter` ban | ci.yml, release.yml | Grep across `src/*.css` and `index.html` |
+| Webfont ban | ci.yml, release.yml | Grep for `@font-face`, font CDN URLs |
+| Build determinism | release.yml | Dual-build diff of all referenced assets |
+| Post-deploy headers | release.yml | Curl CSS asset to verify immutable caching |
 
 ### X. Accessibility & Responsiveness
 
@@ -297,8 +519,8 @@
   standard for all interactive elements.
 - All interactive elements MUST have ARIA labels. Keyboard
   navigation MUST reach all interactive elements.
-- Focus indicators MUST be visible: green outline, minimum
-  2px width.
+- Focus indicators MUST be visible: `2px solid var(--green)`,
+  offset `2px` (or `-1px` for inline links).
 - When `prefers-reduced-motion: reduce` is active, ALL
   non-essential animations MUST be disabled: elastic entries,
   staggered animations, pulsing glows, auto-rotation,
@@ -308,7 +530,11 @@
   - `Tab` / `Shift+Tab`: move between interactive elements
   - `Escape`: close any open panel or modal
   - `Enter` / `Space`: activate focused element
-  - Arrow keys: navigate within lists
+  - Arrow keys: navigate within lists (roving tabindex)
+  - `Home` / `End`: jump to first/last in list
+- Modifier guard (`!e.ctrlKey && !e.shiftKey && !e.altKey &&
+  !e.metaKey`) MUST prevent keyboard handlers from interfering
+  with browser shortcuts.
 - Three responsive tiers MUST be maintained:
   - **Compact**: <=480px (phones, portrait)
   - **Standard**: 481-1024px (tablets, landscape phones)
@@ -318,16 +544,17 @@
 - Panel elements MUST use viewport-relative sizing with
   min/max constraints (e.g.,
   `min(MAX_WIDTH, calc(100vw - MARGIN))`).
-- Typography MUST follow a strict monospace scale:
-  - XS: 9-10px (labels, captions, ASCII art)
-  - SM: 11-12px (secondary text, mobile body)
-  - MD: 13-14px (body text, links)
-  - LG: 16-18px (headings, prominent text)
-  - XL: 20-24px (hero text, large icons)
+- Typography MUST follow the strict monospace scale defined
+  in Section II.
 - Text color hierarchy MUST use opacity variations on
   `--white` and `--green`, not different hues.
-- Section labels MUST be uppercase with wide letter-spacing
-  (2px) to evoke terminal header aesthetics.
+- Screen reader support:
+  - `.sr-only` utility class for visually hidden content.
+  - `aria-live="polite"` + `aria-atomic="true"` regions for
+    dynamic announcements.
+  - `role` transitions: `navigation` (normal) / `dialog` +
+    `aria-modal` (maximized).
+- Focus trap MUST be active when panel is in maximized state.
 
 ### XI. Feature Governance
 
@@ -350,6 +577,9 @@
   all JavaScript fails. Navigation links MUST be accessible
   without JavaScript. WebGL failure MUST NOT prevent access
   to DOM-based content.
+- Each completed feature MUST have a numbered spec directory
+  under `specs/` containing: `spec.md`, `plan.md`, `tasks.md`,
+  `checklists/requirements.md`, and `contracts/*.md`.
 
 ### XII. Security
 
@@ -357,6 +587,8 @@
   a security boundary. The threat model is anti-casual-copying,
   not defense against determined attackers. This distinction
   MUST be documented.
+- Domain lock targets: `oddessentials.com` and
+  `www.oddessentials.com`.
 - No external runtime scripts. Zero supply-chain attack
   surface at runtime. All JavaScript MUST be self-hosted.
 - Code MUST be CSP-friendly. No inline scripts except the
@@ -367,11 +599,18 @@
 - `selfDefending` may be enabled but the team MUST acknowledge
   it prevents production debugging. If error monitoring is
   added in the future, this setting MUST be reconsidered.
+- All external links MUST use `target="_blank"` with
+  `rel="noopener noreferrer"`.
+- Environment secrets (API tokens, webhook URLs) MUST be
+  managed via GitHub Actions secrets, never committed to the
+  repository. `.gitignore` MUST exclude `.env*` files.
 
 ## Expert Review Panel
 
-This constitution was derived from a comprehensive codebase
-review conducted by five specialist agents:
+This constitution was derived from comprehensive codebase
+reviews conducted by specialist agent panels.
+
+### Initial Review (v1.0.0, 2026-03-02)
 
 | Role | Scope |
 |------|-------|
@@ -381,12 +620,43 @@ review conducted by five specialist agents:
 | **UX Lead** | Terminal aesthetic, interaction design, animation choreography, typography, responsive design, accessibility |
 | **Devil's Advocate Reviewer** | Risk identification, assumption challenging, contradiction finding, guardrail stress-testing |
 
-All five reviewed the full codebase (`src/main.js`,
+### Deep Analysis Review (v1.1.0, 2026-03-03)
+
+| Role | Scope |
+|------|-------|
+| **Frontend Systems Architect** | Architecture patterns, structural invariants, module boundaries, build pipeline, inter-module communication |
+| **Design Systems Engineer** | Canonical design tokens, color palette extraction, typography scale, easing tokens, z-index scale, CSS architecture |
+| **WebGL Graphics Engineer** | Scene graph, shader uniforms, animation constants, particle system, interaction choreography, performance constraints |
+| **Codebase Standards Auditor** | Naming conventions, CI enforcement, accessibility patterns, error handling, dependency management, security practices |
+| **Specification Governance Lead** | Constitution compliance audit, governance gap identification, specification framework analysis, template system review |
+
+All reviewers analyzed the full codebase (`src/main.js`,
+`src/nav.js`, `src/keyboard.js`, `src/styles.css`,
 `index.html`, `vite.config.mts`, `obfuscate.mjs`,
 `svgo.config.cjs`, `release.config.cjs`, `package.json`,
-`.github/workflows/release.yml`, `_headers`,
-`.specify/templates/*`) and reached consensus on all
-principles above.
+`.github/workflows/*`, `public/_headers`,
+`.specify/templates/*`, `.specify/memory/*`, `CLAUDE.md`)
+and reached consensus on all principles above.
+
+## Known Governance Gaps
+
+The following gaps between constitutional rules and actual
+codebase implementation were identified during the v1.1.0
+deep analysis review. Each gap MUST be addressed through a
+dedicated feature spec or documented as an intentional
+deviation in Complexity Tracking.
+
+| # | Gap | Constitution Ref | Severity | Status |
+|---|-----|-----------------|----------|--------|
+| 1 | `renderer.forceContextLoss()` missing from cleanup | §V | HIGH | Open |
+| 2 | Spring physics values (stiffness: 0.2, damping: 0.85) exceed constitution ranges (0.05-0.15, 0.95-0.99) | §III | MEDIUM | Open |
+| 3 | Bundle size budgets not CI-enforced | §VI (SHOULD) | LOW | Open |
+| 4 | SVGO not chained into main `build` script; requires manual `npm run build:svgo` | §I | MEDIUM | Open |
+| 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
+| 6 | Particle individual rotation is frame-based (`+= 0.01/frame`), not time-based | §III | LOW | Open |
+| 7 | Mobile anisotropy not capped at 4x for SVG textures | §IV | LOW | Open |
+| 8 | Golden ratio canvas font uses Times New Roman serif instead of monospace | §II | LOW | Open — may be intentionally exempt (WebGL texture, not DOM) |
+| ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved — CLAUDE.md structure is accurate |
 
 ## Governance
 
@@ -421,4 +691,4 @@ principles above.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.0.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-03-02
+**Version**: 1.1.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-03-03

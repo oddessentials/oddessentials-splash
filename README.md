@@ -241,6 +241,16 @@ No manual versioning or deployment needed.
 
 ---
 
+# 📜 Constitution
+
+This project is governed by a formal constitution at [`.specify/memory/constitution.md`](.specify/memory/constitution.md) (v1.1.0).
+
+The constitution defines **non-negotiable** rules across 12 domains: deterministic builds, terminal aesthetic design language, animation performance, WebGL rendering standards, resource lifecycle, bundle budgets, device-adaptive rendering, code organization, CI/CD, accessibility, feature governance, and security.
+
+All features follow the **specify lifecycle**: Constitution Check -> Spec -> Clarify -> Plan -> Tasks -> Implementation -> Checklist. No phase may be skipped.
+
+---
+
 # ⭐ Future Enhancements
 
 * Deep shader optimizations
