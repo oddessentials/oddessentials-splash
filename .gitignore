@@ -84,3 +84,4 @@ playwright/.cache/
 .claude/*
 SPEC-*
 CLAUDE.md
+examples/
