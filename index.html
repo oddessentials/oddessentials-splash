@@ -70,6 +70,51 @@
 
     .nav-panel { visibility: hidden; opacity: 0; pointer-events: none; }
     .nav-trigger[disabled] { pointer-events: none; opacity: 1; cursor: default; color: inherit; }
+
+    /* Post-cleanup fallback — hidden until WebGL scene is disposed */
+    .post-cleanup-fallback {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      background: radial-gradient(ellipse at center, rgba(0, 40, 0, 0.25) 0%, #000 70%);
+      cursor: pointer;
+    }
+
+    .post-cleanup-fallback.visible {
+      display: flex;
+    }
+
+    .fallback-ascii {
+      font-family: 'Courier New', monospace;
+      font-size: clamp(8px, 1.8vw, 14px);
+      line-height: 1.3;
+      color: rgba(0, 255, 0, 0.18);
+      white-space: pre;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+
+    .fallback-prompt {
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      color: rgba(0, 255, 0, 0.35);
+      letter-spacing: 1px;
+      animation: fallback-blink 1.2s step-end infinite;
+    }
+
+    @keyframes fallback-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fallback-prompt { animation: none; }
+    }
   </style>
   <link rel="preload" as="image" href="/img/ascii-01.svg" />
   <link rel="preload" as="image" href="/img/ascii-02.svg" />
@@ -305,6 +350,15 @@
     </div>
 
   </nav>
+
+  <!-- Fallback shown when WebGL scene is cleaned up (e.g. bfcache restore) -->
+  <div class="post-cleanup-fallback" id="postCleanupFallback" role="button" tabindex="0" aria-label="Reload page">
+    <div class="fallback-ascii">
+ ╔═╗╔╦╗╔╦╗  ╔═╗╔═╗╔═╗╔═╗╔╗╔╔╦╗╦╔═╗╦  ╔═╗
+ ║ ║ ║║ ║║  ║╣ ╚═╗╚═╗║╣ ║║║ ║ ║╠═╣║  ╚═╗
+ ╚═╝═╩╝═╩╝  ╚═╝╚═╝╚═╝╚═╝╝╚╝ ╩ ╩╩ ╩╩═╝╚═╝</div>
+    <div class="fallback-prompt">> click to reload_</div>
+  </div>
 
   <div class="loading" id="loading">Loading OddEssentials...</div>
 

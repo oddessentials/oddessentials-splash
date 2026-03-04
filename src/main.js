@@ -520,9 +520,27 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         document.body.removeChild(renderer.domElement);
       }
       window[GLOBAL_FLAG] = false;
+
+      // Show branded fallback instead of black screen
+      const fb = document.getElementById('postCleanupFallback');
+      if (fb) fb.classList.add('visible');
     };
 
     window.addEventListener("pagehide", cleanup);
     window.addEventListener("beforeunload", cleanup);
+
+    // Handle bfcache restore — show fallback and allow click-to-reload
+    window.addEventListener("pageshow", (e) => {
+      if (e.persisted) {
+        const fb = document.getElementById('postCleanupFallback');
+        if (fb) {
+          fb.classList.add('visible');
+          fb.addEventListener('click', () => location.reload(), { once: true });
+          fb.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') location.reload();
+          }, { once: true });
+        }
+      }
+    });
   })();
 }
