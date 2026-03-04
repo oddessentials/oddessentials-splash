@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.7.1...v1.8.0) (2026-03-04)
+
+
+### Features
+
+* **glitch:** add chromatic glitch module with asymmetric pixel corruption ([4694356](https://github.com/oddessentials/oddessentials-splash/commit/46943561605b8f5b0883c98a9b82de70ece4c820))
+
 ## [1.7.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.7.0...v1.7.1) (2026-03-03)
 
 
