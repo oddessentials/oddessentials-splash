@@ -609,3 +609,102 @@
 @media (prefers-reduced-motion: reduce) {
   .keyboard-legend { transition-duration: 0.01ms !important; }
 }
+
+/* ——————————————————————————————————————————
+   GLITCH CORRUPTION ELEMENT
+—————————————————————————————————————————— */
+.glitch-container {
+  position: fixed;
+  top: 48px;
+  right: 64px;
+  z-index: 120;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.glitch-pixel {
+  display: block;
+  width: 7px;
+  height: 7px;
+  background: var(--white-bright);
+  opacity: 0.85;
+  animation: glitch-flicker 4s steps(8, end) infinite;
+}
+
+.glitch-pixel:nth-child(1) {
+  transform: translate(-3px, 0);
+}
+
+.glitch-pixel:nth-child(2) {
+  transform: translate(4px, -2px);
+}
+
+.glitch-pixel:nth-child(3) {
+  transform: translate(-4px, 4px);
+}
+
+.glitch-pixel:nth-child(4) {
+  transform: translate(2px, 2px);
+  width: 5px;
+  height: 5px;
+}
+
+/* Dual-cycle flicker: slow primary (~4s) with rapid sub-flicker bursts.
+   Total rate stays below 3 flashes/second per WCAG 2.3.1.
+   Opacity range 0.6-1.0 avoids full on/off flash. */
+@keyframes glitch-flicker {
+  0%, 100% { opacity: 0.85; background: var(--white-bright); }
+  12% { opacity: 0.65; background: var(--green); }
+  13% { opacity: 0.9; background: var(--white-bright); }
+  25% { opacity: 0.85; background: var(--white-bright); }
+  37% { opacity: 0.7; background: var(--green); }
+  38% { opacity: 0.95; background: var(--white-bright); }
+  39% { opacity: 0.7; background: var(--green-dim); }
+  50% { opacity: 0.85; background: var(--white-bright); }
+  62% { opacity: 0.6; background: var(--green); }
+  63% { opacity: 0.85; background: var(--white-bright); }
+  75% { opacity: 0.9; background: var(--white-bright); }
+  87% { opacity: 0.75; background: var(--green); }
+  88% { opacity: 1.0; background: var(--white-bright); }
+  89% { opacity: 0.8; background: var(--white-bright); }
+}
+
+.glitch-canvas {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s var(--smooth-ease);
+}
+
+.glitch-canvas.active {
+  opacity: 1;
+}
+
+/* ——— Glitch: Reduced motion ——— */
+@media (prefers-reduced-motion: reduce) {
+  .glitch-pixel {
+    animation: none !important;
+    opacity: 0.85;
+  }
+  .glitch-canvas {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ——— Glitch: Mobile adjustments ——— */
+@media (max-width: 480px) {
+  .glitch-container {
+    top: 32px;
+    right: 48px;
+  }
+}

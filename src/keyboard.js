@@ -9,6 +9,8 @@ const panel = document.getElementById('navPanel');
 if (trigger) {
   let navState = 'closed';
   let isSpaceHeld = false;
+  let isBacktickHeld = false;
+  let isGlitchExploding = false;
 
   const ac = new AbortController();
   const { signal } = ac;
@@ -22,6 +24,7 @@ if (trigger) {
 
   const LEGEND_CUBE = [
     { key: 'Space', label: 'Hold cube' },
+    { key: '`', label: 'Hold glitch' },
     { key: 'Enter', label: 'Menu' }
   ];
   const LEGEND_NAV = [
@@ -85,6 +88,11 @@ if (trigger) {
     }));
   };
 
+  // ———————————————————————— GLITCH STATE SYNC ————————————————————————
+  document.addEventListener('glitch-state-change', (e) => {
+    isGlitchExploding = e.detail.state === 'exploding';
+  }, { signal });
+
   // ———————————————————————— NAV STATE SYNC (T007) ————————————————————————
   document.addEventListener('nav-state-change', (e) => {
     navState = e.detail.state;
@@ -93,6 +101,12 @@ if (trigger) {
     if (navState !== 'closed' && isSpaceHeld) {
       isSpaceHeld = false;
       dispatch('space-hold-end');
+    }
+
+    // Force-release backtick if nav opens while backtick is held
+    if (navState !== 'closed' && isBacktickHeld) {
+      isBacktickHeld = false;
+      dispatch('backtick-hold-end');
     }
 
     updateLegendContent();
@@ -116,10 +130,21 @@ if (trigger) {
       return;
     }
 
+    // Backtick: hold glitch (mirrors Space pattern)
+    if (e.code === 'Backquote' && !e.repeat && navState === 'closed'
+        && !isSpaceHeld && !isGlitchExploding
+        && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey) {
+      e.preventDefault();
+      isBacktickHeld = true;
+      dispatch('backtick-hold-start');
+      return;
+    }
+
     // Enter: open nav panel (REQ-2, H-01: modifier guard)
     // e.repeat blocked: panel toggle is not repeatable
     if (e.key === 'Enter' && !e.repeat && navState === 'closed'
-        && document.activeElement === document.body
+        && document.activeElement !== trigger
+        && !(panel && panel.contains(document.activeElement))
         && !trigger.disabled
         && !e.ctrlKey && !e.shiftKey && !e.altKey && !e.metaKey) {
       e.preventDefault();
@@ -159,6 +184,10 @@ if (trigger) {
       isSpaceHeld = false;
       dispatch('space-hold-end');
     }
+    if (e.code === 'Backquote' && isBacktickHeld) {
+      isBacktickHeld = false;
+      dispatch('backtick-hold-end');
+    }
   }, { signal });
 
   // ———————————————————————— WINDOW BLUR (T010) ————————————————————————
@@ -166,6 +195,18 @@ if (trigger) {
     if (isSpaceHeld) {
       isSpaceHeld = false;
       dispatch('space-hold-end');
+    }
+    if (isBacktickHeld) {
+      isBacktickHeld = false;
+      dispatch('backtick-hold-end');
+    }
+  }, { signal });
+
+  // Force-release backtick when Space hold starts (cube takes precedence)
+  document.addEventListener('keyboard-action', (e) => {
+    if (e.detail.action === 'space-hold-start' && isBacktickHeld) {
+      isBacktickHeld = false;
+      dispatch('backtick-hold-end');
     }
   }, { signal });
 

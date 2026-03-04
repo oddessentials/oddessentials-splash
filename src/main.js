@@ -1,6 +1,7 @@
 import './styles.css';
 import './nav.js';
 import './keyboard.js';
+import './glitch.js';
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -73,6 +74,24 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       isMobile ? 0.85 : 0.6
     )
   );
+
+  // ———————————————————————— GLITCH PASS REGISTRATION ————————————————————————
+  // Two-event handshake: composer-ready (signal only) + glitch-pass-register (pass handoff)
+  // EffectComposer ownership stays exclusively in main.js per §VIII
+  document.addEventListener('glitch-pass-register', (e) => {
+    const { pass } = e.detail;
+    const targetIndex = composer.passes.findIndex(p =>
+      p instanceof UnrealBloomPass
+    );
+    if (targetIndex !== -1) {
+      composer.insertPass(pass, targetIndex + 1);
+    } else {
+      composer.addPass(pass);
+    }
+  }, { once: true });
+
+  // Signal that EffectComposer is ready for pass registration
+  document.dispatchEvent(new CustomEvent('composer-ready', { detail: {} }));
 
   scene.add(new THREE.AmbientLight(0x404040, 0.6));
   scene.add(((l) => (l.position.set(-5, 3, 5), l.color.setHex(0x00ffff), l.intensity = 1.2, l))(new THREE.DirectionalLight()));
@@ -265,6 +284,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     let holdTimeout = null, holdStartTime = 0;
     let holdProgress = 0, isExploding = false, explodeStart = 0;
     let hasNavigated = false, rapidSpinActivated = false;
+    let isGlitchExploding = false;
     let targetRotX = 0, targetRotY = 0, velX = 0, velY = 0;
     const spring = 0.2, damping = 0.85;
     const liveRegion = document.querySelector('[aria-live="polite"]');
@@ -282,6 +302,9 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       holdTimeout = setTimeout(() => {
         if (!isExploding) {
           isExploding = true;
+          document.dispatchEvent(new CustomEvent('cube-state-change', {
+            detail: { state: 'exploding' }
+          }));
           explodeStart = performance.now();
           material.uniforms.globalGreen.value = 1.0;
           holdProgress = 1.0;
@@ -292,7 +315,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     };
 
     const handleDown = (x, y) => {
-      if (isExploding) return;
+      if (isExploding || isGlitchExploding) return;
       if (navPanel && navPanel.classList.contains('open')) return;
       isPointerDown = true;
       updatePointer(x, y);
@@ -318,6 +341,12 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const ac = new AbortController();
     const add = (t, h) => document.addEventListener(t, h, { signal: ac.signal });
     const addNP = (t, h) => document.addEventListener(t, h, { passive: false, signal: ac.signal });
+
+    // Suppress cube hold during glitch explosion (bidirectional suppression)
+    add('glitch-state-change', (e) => {
+      isGlitchExploding = e.detail.state === 'exploding';
+    });
+
     add("mousedown", e => { if (!isNavEvent(e)) handleDown(e.clientX, e.clientY); });
     add("mousemove", e => { if (!isNavEvent(e)) updatePointer(e.clientX, e.clientY); });
     add("mouseup", handleUp);
@@ -335,7 +364,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     add('keyboard-action', (e) => {
       const { action } = e.detail;
       if (action === 'space-hold-start') {
-        if (isExploding) return;
+        if (isExploding || isGlitchExploding) return;
         isPointerDown = true;
         pointerX = 0;
         pointerY = 0;
@@ -469,6 +498,9 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const cleanup = () => {
       cancelAnimationFrame(rafId);
       clearInterval(cycleIntervalId);
+      document.dispatchEvent(new CustomEvent('cube-state-change', {
+        detail: { state: 'idle' }
+      }));
       ac.abort();
 
       cube.geometry.dispose();
