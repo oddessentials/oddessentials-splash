@@ -1,3 +1,10 @@
+# [1.9.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.8.0...v1.9.0) (2026-03-06)
+
+
+### Features
+
+* enable portfolio link ([65897b6](https://github.com/oddessentials/oddessentials-splash/commit/65897b6311b5552a78a5d7501e7bcb7766154748))
+
 # [1.8.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.7.1...v1.8.0) (2026-03-04)
 
 
