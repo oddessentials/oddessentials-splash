@@ -1,6 +1,6 @@
 # **OddEssentials — ASCII Cube Splash**
 
-An immersive ASCII-driven splash experience for **oddessentials.com**, built with **Three.js**, custom shaders, and high-resolution ASCII SVG textures.
+An immersive ASCII-driven splash experience for **oddessentials.ai**, built with **Three.js**, custom shaders, and high-resolution ASCII SVG textures.
 
 Production workflow includes:
 
@@ -25,7 +25,7 @@ git push → GitHub Actions →
    - semantic-release (version bump + changelog + tag)
    - Discord notification
    - Cloudflare Pages deploy (via API)
-→ Live at oddessentials.com
+→ Live at oddessentials.ai
 ```
 
 Cloudflare Pages never builds from your repo — it receives **prebuilt artifacts** from CI.
@@ -100,7 +100,7 @@ From `package.json`:
 2. Build with Vite
 3. Hash assets for cache-busting
 4. Obfuscate app chunk
-5. Apply domain lock (only runs on oddessentials.com)
+5. Apply domain lock (only runs on oddessentials.ai)
 
 Output: `dist/`
 
@@ -119,7 +119,7 @@ Local preview of production build.
 * Locks execution to:
 
 ```json
-["oddessentials.com", "www.oddessentials.com"]
+["oddessentials.ai", "www.oddessentials.ai"]
 ```
 
 ### Effect
