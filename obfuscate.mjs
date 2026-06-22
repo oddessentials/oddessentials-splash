@@ -99,7 +99,7 @@ for (const file of fs.readdirSync(assetsDir)) {
       disableConsoleOutput: true,
       numbersToExpressions: true,
       simplify: true,
-      domainLock: ["oddessentials.com", "www.oddessentials.com"]
+      domainLock: ["oddessentials.ai", "www.oddessentials.ai"]
     });
 
     fs.writeFileSync(full, result.getObfuscatedCode(), "utf8");

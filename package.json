@@ -1,14 +1,14 @@
 {
   "name": "oddessentials-splash",
   "version": "1.9.1",
-  "description": "ASCII cube for OddEssentials.com built with Vite and Three.js.",
+  "description": "ASCII cube for OddEssentials.ai built with Vite and Three.js.",
   "author": "Odd Essentials LLC",
   "license": "SEE LICENSE IN LICENSE.txt",
   "repository": {
     "type": "git",
     "url": "https://github.com/oddessentials/oddessentials-splash.git"
   },
-  "homepage": "https://oddessentials.com/",
+  "homepage": "https://oddessentials.ai/",
   "private": true,
   "type": "module",
   "engines": {

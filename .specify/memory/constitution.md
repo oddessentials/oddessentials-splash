@@ -592,8 +592,8 @@ These automated checks MUST pass in CI:
   a security boundary. The threat model is anti-casual-copying,
   not defense against determined attackers. This distinction
   MUST be documented.
-- Domain lock targets: `oddessentials.com` and
-  `www.oddessentials.com`.
+- Domain lock targets: `oddessentials.ai` and
+  `www.oddessentials.ai`.
 - No external runtime scripts. Zero supply-chain attack
   surface at runtime. All JavaScript MUST be self-hosted.
 - Code MUST be CSP-friendly. No inline scripts except the
