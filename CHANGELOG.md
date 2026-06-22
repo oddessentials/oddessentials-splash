@@ -1,3 +1,10 @@
+## [1.9.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.9.0...v1.9.1) (2026-06-22)
+
+
+### Bug Fixes
+
+* show branded fallback instead of black screen on back-navigation ([9f79118](https://github.com/oddessentials/oddessentials-splash/commit/9f791180ee7aff5aa796104fb6d29ffd2ccb29b0))
+
 # [1.9.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.8.0...v1.9.0) (2026-03-06)
 
 
