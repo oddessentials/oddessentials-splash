@@ -1,3 +1,10 @@
+# [1.11.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.10.0...v1.11.0) (2026-06-27)
+
+
+### Features
+
+* **seo:** add metadata, analytics, and crawler files ([0a592db](https://github.com/oddessentials/oddessentials-splash/commit/0a592db95bf6b1a14d6c894c8986d76e65b8fe6d))
+
 # [1.10.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.9.1...v1.10.0) (2026-06-27)
 
 
