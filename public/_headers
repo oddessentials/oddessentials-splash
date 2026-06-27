@@ -6,6 +6,10 @@
 /img/ascii-*.svg
   Cache-Control: public, max-age=31536000, immutable
 
+# Social share image
+/img/og-image.jpg
+  Cache-Control: public, max-age=31536000, immutable
+
 # HTML should NOT be long-cached
 /*
   Cache-Control: public, max-age=0, must-revalidate
