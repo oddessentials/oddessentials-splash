@@ -594,10 +594,18 @@ These automated checks MUST pass in CI:
   MUST be documented.
 - Domain lock targets: `oddessentials.ai` and
   `www.oddessentials.ai`.
-- No external runtime scripts. Zero supply-chain attack
-  surface at runtime. All JavaScript MUST be self-hosted.
-- Code MUST be CSP-friendly. No inline scripts except the
-  minimal DOM-initialization IIFE in `index.html`.
+- No external runtime scripts by default. All application
+  JavaScript MUST be self-hosted. The only permitted external
+  runtime script is Google Analytics 4 via `googletagmanager.com`
+  (`gtag.js`), using measurement ID `G-P3YPFPDG49`, loaded
+  async from `index.html`. No other third-party analytics,
+  trackers, or tag managers are permitted without a constitution
+  amendment.
+- Code MUST be CSP-friendly. No inline scripts except:
+  (1) the minimal DOM-initialization IIFE in `index.html`,
+  (2) the GA4 `gtag('config', …)` bootstrap in `index.html`,
+  (3) JSON-LD structured data (`<script type="application/ld+json">`)
+  in `index.html` for SEO Organization schema.
 - Obfuscation settings MUST enforce these limits:
   - `deadCodeInjection` threshold: <=0.2
   - Total obfuscation size overhead: <=500% of minified size
@@ -696,4 +704,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.2.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-03-04
+**Version**: 1.2.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-06-27
