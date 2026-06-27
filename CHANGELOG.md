@@ -1,3 +1,10 @@
+# [1.10.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.9.1...v1.10.0) (2026-06-27)
+
+
+### Features
+
+* **nav:** add incubatees section and point cube to Odd Essentials ([a601192](https://github.com/oddessentials/oddessentials-splash/commit/a60119202813d7128bb83a7f5e35b2682a8b01b4))
+
 ## [1.9.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.9.0...v1.9.1) (2026-06-22)
 
 
