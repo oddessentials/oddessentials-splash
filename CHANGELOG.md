@@ -1,3 +1,10 @@
+# [1.12.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.11.0...v1.12.0) (2026-06-27)
+
+
+### Features
+
+* **nav:** add The Agent Brief to incubatees section ([7e0facb](https://github.com/oddessentials/oddessentials-splash/commit/7e0facb8a8d85376a7c073f0ee129e8ed26fb313))
+
 # [1.11.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.10.0...v1.11.0) (2026-06-27)
 
 
