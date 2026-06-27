@@ -40,6 +40,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   const TYPE_DURATION = 3.0;
   const HOLD_DURATION = 3000;
   const RAPID_SPIN_THRESHOLD = 0.7;
+  const CUBE_DESTINATION_URL = "https://oddessentials.com";
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
@@ -309,7 +310,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           material.uniforms.globalGreen.value = 1.0;
           holdProgress = 1.0;
           if (canVibrate) haptic.success();
-          if (liveRegion) liveRegion.textContent = 'Hold complete. Opening navigation.';
+          if (liveRegion) liveRegion.textContent = 'Hold complete. Navigating to Odd Essentials.';
         }
       }, HOLD_DURATION);
     };
@@ -481,7 +482,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         material.uniforms.opacity.value = 1 - p;
         if (!hasNavigated && t > 1.6) {
           hasNavigated = true;
-          window.location.href = "https://github.com/oddessentials/odd-demonstration";
+          if (liveRegion) liveRegion.textContent = 'Navigating to Odd Essentials.';
+          window.location.href = CUBE_DESTINATION_URL;
         }
       }
 
