@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.12.0...v1.13.0) (2026-06-28)
+
+
+### Features
+
+* **nav:** add brand icons for incubatees and Yo Coney Bot ([e263863](https://github.com/oddessentials/oddessentials-splash/commit/e2638632e4dac54e3c56d99d51477500b53dce3d))
+
 # [1.12.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.11.0...v1.12.0) (2026-06-27)
 
 
