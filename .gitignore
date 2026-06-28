@@ -71,6 +71,11 @@ test-results/
 playwright/.cache/
 
 # -----------------------------
+# Local scratch / staging assets (not for commit)
+# -----------------------------
+tmp/
+
+# -----------------------------
 # Misc
 # -----------------------------
 *.tgz
