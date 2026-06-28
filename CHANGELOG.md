@@ -1,3 +1,11 @@
+# [1.14.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.13.0...v1.14.0) (2026-06-28)
+
+
+### Features
+
+* **nav:** reorder developer section and add Live Training link ([5be17a4](https://github.com/oddessentials/oddessentials-splash/commit/5be17a400b7d721ec555c9e79c3e9d47bf883de9))
+* **nav:** replace Gravatar with YouTube in connect section ([e98601a](https://github.com/oddessentials/oddessentials-splash/commit/e98601af8648177bccced4f3d3c2bb24b6c5bbf6))
+
 # [1.13.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.12.0...v1.13.0) (2026-06-28)
 
 
