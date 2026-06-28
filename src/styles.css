@@ -304,12 +304,21 @@
 }
 
 .nav-link-icon {
-  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 22px;
-  text-align: center;
+  height: 22px;
   flex-shrink: 0;
   opacity: 0.7;
   transition: opacity 0.25s ease;
+}
+
+.nav-link-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  display: block;
 }
 
 .nav-link:hover .nav-link-icon {
