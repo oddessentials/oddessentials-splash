@@ -125,11 +125,20 @@
       color: #0f0;
       font-family: 'Courier New', monospace;
       font-size: 1.2rem;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 100;
       transition: opacity 1.2s ease-out;
+    }
+
+    .loading-prompt {
+      color: rgba(0, 255, 0, 0.55);
+    }
+
+    .loading-cursor {
+      animation: fallback-blink 1.2s step-end infinite;
     }
 
     .nav-panel { visibility: hidden; opacity: 0; pointer-events: none; }
@@ -177,7 +186,8 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fallback-prompt { animation: none; }
+      .fallback-prompt,
+      .loading-cursor { animation: none; }
     }
 
     .sr-only {
@@ -465,7 +475,9 @@
     <div class="fallback-prompt">> click to reload_</div>
   </div>
 
-  <div class="loading" id="loading">Loading OddEssentials...</div>
+  <div class="loading" id="loading">
+    <span aria-hidden="true" class="loading-prompt">&gt;&nbsp;</span>initializing oddessentials<span class="loading-cursor" aria-hidden="true">_</span>
+  </div>
 
   <!-- Screen reader live region for keyboard interaction announcements -->
   <div aria-live="polite" aria-atomic="true" class="sr-only"></div>

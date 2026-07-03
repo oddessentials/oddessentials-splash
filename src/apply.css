@@ -19,6 +19,18 @@
   --error: #ff6450;
   --error-soft: #ff9a9a;
   --font-mono: 'Courier New', 'Fira Code', 'Cascadia Code', Consolas, monospace;
+
+  /* Motion tokens — duplicated from index.html :root (FR-009 forbids shared
+     modules between the two entries; keep values in sync by hand) */
+  --elastic-ease-out: linear(
+    0, 0.2178 4.15%, 0.4487 8.52%, 0.7111 13.36%,
+    0.8557 16.42%, 0.9705 19.93%, 1.0294 22.42%,
+    1.0722 25.34%, 1.0936 27.46%, 1.1 30.08%,
+    1.0918 32.52%, 1.0676 36.18%, 1.0188 43.34%,
+    0.998 50.28%, 1.0042 59.04%, 1.0052 68.7%,
+    1.0014 83.82%, 1
+  );
+  --smooth-ease: cubic-bezier(.32, .72, 0, 1);
 }
 
 * {
@@ -103,6 +115,8 @@ body.apply-page {
   gap: 8px;
   font-size: 12px;
   color: var(--green-dim);
+  white-space: nowrap; /* "step 1 of 6" must never wrap in the sticky header */
+  flex-shrink: 0;
 }
 .progress-bar {
   width: 72px;
@@ -114,7 +128,14 @@ body.apply-page {
   height: 100%;
   background: var(--green);
   width: 0%;
-  transition: width 220ms linear;
+  transition: width 350ms var(--smooth-ease);
+  box-shadow: 0 0 6px rgba(0, 255, 0, 0.4);
+}
+
+@media (max-width: 420px) {
+  .brand { font-size: 13px; }
+  .wizard-progress { gap: 6px; font-size: 11px; }
+  .progress-bar { width: 56px; }
 }
 
 /* ── Layout ─────────────────────────────────────────────────── */
@@ -165,7 +186,15 @@ body.apply-page {
 
 /* Enhanced (JS wizard) mode: one step at a time */
 form.enhanced .step { display: none; border-top: none; margin-top: 12px; }
-form.enhanced .step.active { display: block; }
+form.enhanced .step.active {
+  display: block;
+  animation: step-in 0.35s var(--smooth-ease);
+}
+
+@keyframes step-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 /* ── Fields ─────────────────────────────────────────────────── */
 .field {
@@ -179,6 +208,7 @@ form.enhanced .step.active { display: block; }
   color: var(--green-dim);
   margin-bottom: 6px;
   letter-spacing: 0.3px;
+  transition: color 0.25s var(--smooth-ease);
 }
 .req { color: var(--error-soft); }
 .opt { opacity: 0.6; font-size: 12px; }
@@ -194,11 +224,14 @@ form.enhanced .step.active { display: block; }
   border: 1px solid var(--border);
   border-radius: 4px;
   color: var(--green);
+  caret-color: var(--green);
   font-family: var(--font-mono);
   font-size: 16px; /* iOS: never below 16px or Safari zooms on focus */
   padding: 10px 12px;
   -webkit-appearance: none;
   appearance: none;
+  transition: border-color 0.25s var(--smooth-ease),
+              box-shadow 0.25s var(--smooth-ease);
 }
 .field textarea { resize: vertical; min-height: 66px; }
 .field select {
@@ -217,12 +250,28 @@ form.enhanced .step.active { display: block; }
   outline: 2px solid var(--green);
   outline-offset: 1px;
   border-color: var(--border-hover);
+  box-shadow: 0 0 14px rgba(0, 255, 0, 0.14), 0 0 3px rgba(0, 255, 0, 0.3);
+}
+
+/* Active field lights its own label — terminal prompt behavior */
+.field:focus-within > label,
+.field:focus-within > legend {
+  color: var(--green);
 }
 
 .field input[aria-invalid="true"],
 .field select[aria-invalid="true"],
 .field textarea[aria-invalid="true"] {
   border-color: var(--error);
+  animation: field-shake 0.28s var(--smooth-ease);
+}
+
+@keyframes field-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
 }
 
 .field-error {
@@ -284,12 +333,24 @@ form.enhanced .step.active { display: block; }
 }
 
 /* ── Branches ───────────────────────────────────────────────── */
+/* Scanline texture — same treatment as the splash nav panel, unifies the pages */
+.branch,
+.review-block {
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 255, 0, 0.015) 2px,
+    rgba(0, 255, 0, 0.015) 4px
+  );
+}
+
 .branch {
   margin: 24px 0;
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 4px;
-  background: rgba(0, 255, 0, 0.02);
+  background-color: rgba(0, 255, 0, 0.02);
 }
 .branch-title {
   font-size: 14px;
@@ -311,6 +372,9 @@ form.enhanced .branch[hidden] { display: none; }
   border-radius: 4px;
   font-size: 14px;
 }
+.error-summary:not([hidden]) {
+  animation: field-shake 0.28s var(--smooth-ease);
+}
 .error-summary h3 {
   font-size: 14px;
   font-weight: normal;
@@ -330,7 +394,7 @@ form.enhanced .branch[hidden] { display: none; }
   border: 1px solid var(--border);
   border-radius: 4px;
   margin-bottom: 14px;
-  background: rgba(0, 255, 0, 0.02);
+  background-color: rgba(0, 255, 0, 0.02);
 }
 .review-block-head {
   display: flex;
@@ -423,14 +487,21 @@ form.enhanced .branch[hidden] { display: none; }
   border-radius: 4px;
   cursor: pointer;
   letter-spacing: 0.3px;
+  transition: transform 0.3s var(--elastic-ease-out),
+              border-color 0.25s var(--smooth-ease),
+              box-shadow 0.25s var(--smooth-ease);
 }
 .btn:hover { border-color: var(--border-hover); }
+.btn:active:not(:disabled) { transform: scale(0.96); }
 .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .btn:disabled { opacity: 0.4; cursor: default; }
 .btn.primary {
   background: var(--green-subtle);
   color: var(--white-bright);
   border-color: var(--green);
+}
+.btn.primary:hover:not(:disabled) {
+  box-shadow: 0 0 16px rgba(0, 255, 0, 0.2);
 }
 .btn.secondary { color: var(--green-dim); }
 
@@ -475,6 +546,19 @@ form.enhanced .branch[hidden] { display: none; }
 .success-state {
   text-align: center;
   padding: 40px 12px;
+}
+.success-state > * {
+  animation: rise-in 0.5s var(--elastic-ease-out) backwards;
+}
+.success-state > *:nth-child(2) { animation-delay: 0.08s; }
+.success-state > *:nth-child(3) { animation-delay: 0.16s; }
+.success-state > *:nth-child(4) { animation-delay: 0.24s; }
+.success-state > *:nth-child(5) { animation-delay: 0.3s; }
+.success-state > *:nth-child(n+6) { animation-delay: 0.36s; }
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .success-ascii {
   font-size: 12px;
