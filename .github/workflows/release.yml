@@ -32,101 +32,16 @@ jobs:
       - name: Build project
         run: npm run build
 
-      # 2) CHUNK STRUCTURE ASSERTION — verify dist/index.html references exactly 2 JS + ≥1 CSS (FR-009, T012)
-      - name: Assert chunk structure
-        run: |
-          node -e "
-            const fs = require('fs');
-            const html = fs.readFileSync('dist/index.html', 'utf8');
+      # 2) VALIDATION SUITE — FR-009 chunk structure, SC-008 headers, CSS lint bans.
+      # Same script as the CI validate job and the local git hooks, so the
+      # release gate can never drift from what CI and pre-push already enforce.
+      # (Inline copies of these checks lived here until the duplicated blanket
+      # backdrop-filter grep wrongly blocked a release on usage that the
+      # GLASS_ALLOWLIST in scripts/validate.mjs had already approved.)
+      - name: Run validation suite (FR-009, SC-008, lint bans)
+        run: node scripts/validate.mjs
 
-            const jsRefs = [];
-            // Match <script src="/assets/*.js"> tags
-            const scriptRe = /<script\b[^>]*>/gi;
-            let sm;
-            while ((sm = scriptRe.exec(html)) !== null) {
-              const tag = sm[0];
-              const srcM = /\bsrc=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-              if (srcM) {
-                const src = srcM[1] !== undefined ? srcM[1] : srcM[2];
-                if (src && src.startsWith('/assets/') && src.endsWith('.js')) jsRefs.push(src);
-              }
-            }
-            // Match <link rel="modulepreload" href="/assets/*.js"> tags (Vite uses these for vendor chunks)
-            const preloadRe = /<link\b[^>]*>/gi;
-            let pm;
-            while ((pm = preloadRe.exec(html)) !== null) {
-              const tag = pm[0];
-              if (!/\brel=(?:\"modulepreload\"|'modulepreload')/i.test(tag)) continue;
-              const hrefM = /\bhref=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-              if (hrefM) {
-                const href = hrefM[1] !== undefined ? hrefM[1] : hrefM[2];
-                if (href && href.startsWith('/assets/') && href.endsWith('.js')) jsRefs.push(href);
-              }
-            }
-
-            const cssRefs = [];
-            const linkRe = /<link\b[^>]*>/gi;
-            let lm;
-            while ((lm = linkRe.exec(html)) !== null) {
-              const tag = lm[0];
-              if (!/\brel=(?:\"stylesheet\"|'stylesheet')/i.test(tag)) continue;
-              const hrefM = /\bhref=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-              if (hrefM) {
-                const href = hrefM[1] !== undefined ? hrefM[1] : hrefM[2];
-                if (href && href.startsWith('/assets/') && href.endsWith('.css')) cssRefs.push(href);
-              }
-            }
-
-            let failed = false;
-            if (jsRefs.length !== 2) {
-              console.error('CHUNK ASSERTION FAILED (FR-009): expected exactly 2 /assets/*.js script tags, found ' + jsRefs.length + ': ' + jsRefs.join(', '));
-              failed = true;
-            }
-            if (cssRefs.length < 1) {
-              console.error('CHUNK ASSERTION FAILED (FR-009): expected at least 1 /assets/*.css link tag, found 0');
-              failed = true;
-            }
-            if (failed) process.exit(1);
-
-            // Secondary check: naming convention vendor-* + index-*
-            const vendorChunks = jsRefs.filter(s => s.split('/').pop().startsWith('vendor-'));
-            const appChunks = jsRefs.filter(s => !s.split('/').pop().startsWith('vendor-'));
-            if (vendorChunks.length !== 1 || appChunks.length !== 1) {
-              console.error('CHUNK ASSERTION FAILED (FR-009): expected 1 vendor-* and 1 non-vendor script, got vendor=' + vendorChunks.join(',') + ' app=' + appChunks.join(','));
-              process.exit(1);
-            }
-
-            console.log('Chunk structure assertion PASSED: JS=' + jsRefs.join(', ') + ' CSS=' + cssRefs.join(', '));
-          "
-
-      # 3) _HEADERS PRE-DEPLOY ASSERTION — verify immutable caching rule exists (SC-008 tier 1, T013)
-      - name: Assert _headers caching rules
-        run: |
-          if ! grep -q "max-age=31536000" dist/_headers 2>/dev/null && ! grep -q "max-age=31536000" _headers 2>/dev/null; then
-            echo "HEADERS ASSERTION FAILED (SC-008): _headers file not found or missing max-age=31536000"
-            exit 1
-          fi
-          if ! grep -q "immutable" dist/_headers 2>/dev/null && ! grep -q "immutable" _headers 2>/dev/null; then
-            echo "HEADERS ASSERTION FAILED (SC-008): _headers file missing 'immutable' directive"
-            exit 1
-          fi
-          # Verify the /assets/* path pattern is present with both directives in the same stanza
-          node -e "
-            const fs = require('fs');
-            let content = '';
-            try { content = fs.readFileSync('dist/_headers', 'utf8'); } catch {}
-            if (!content) try { content = fs.readFileSync('_headers', 'utf8'); } catch {}
-            if (!content) { console.error('HEADERS ASSERTION FAILED (SC-008): _headers not found'); process.exit(1); }
-            // Split into stanzas (blank-line separated) and find /assets/* stanza
-            const stanzas = content.split(/\n\s*\n/);
-            const assetsStanza = stanzas.find(s => /^\/assets\/\*/m.test(s.trim()));
-            if (!assetsStanza) { console.error('HEADERS ASSERTION FAILED (SC-008): no /assets/* path pattern found in _headers'); process.exit(1); }
-            if (!assetsStanza.includes('max-age=31536000')) { console.error('HEADERS ASSERTION FAILED (SC-008): /assets/* stanza missing max-age=31536000'); process.exit(1); }
-            if (!assetsStanza.includes('immutable')) { console.error('HEADERS ASSERTION FAILED (SC-008): /assets/* stanza missing immutable directive'); process.exit(1); }
-            console.log('_headers caching assertion PASSED (SC-008 tier 1)');
-          "
-
-      # 4) VERIFY BUILD DETERMINISM — build again and diff (FR-015, FR-016, T011)
+      # 3) VERIFY BUILD DETERMINISM — build again and diff (FR-015, FR-016, T011)
       - name: Verify build determinism
         run: |
           rm -rf dist-first
@@ -212,83 +127,20 @@ jobs:
 
           rm -rf dist-first
 
-      # 5) LINT: BANNED CSS PROPERTIES (FR-005) — fail if backdrop-filter found in src/ CSS or index.html
-      - name: Lint — backdrop-filter ban (T021)
-        run: |
-          FOUND=0
-
-          # Check all .css files under src/
-          if find src/ -name "*.css" | xargs grep -l "backdrop-filter" 2>/dev/null | grep -q .; then
-            echo "LINT FAILURE (backdrop-filter): found in src/*.css files:"
-            find src/ -name "*.css" | xargs grep -n "backdrop-filter"
-            FOUND=1
-          fi
-
-          # Check inline <style> block in index.html
-          # Extract content between <style> tags and grep for backdrop-filter
-          if node -e "
-            const fs = require('fs');
-            const html = fs.readFileSync('index.html', 'utf8');
-            const styleMatches = html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || [];
-            const styleContent = styleMatches.join('\n');
-            if (styleContent.includes('backdrop-filter')) {
-              console.error('LINT FAILURE (backdrop-filter): found in index.html inline <style> block');
-              process.exit(1);
-            }
-          "; then
-            :
-          else
-            FOUND=1
-          fi
-
-          if [ "$FOUND" -ne 0 ]; then
-            echo "backdrop-filter ban check FAILED. Remove all backdrop-filter usage (FR-005)."
-            exit 1
-          fi
-
-          echo "backdrop-filter ban check PASSED — no backdrop-filter found."
-
-      # 6) LINT: BANNED WEBFONTS (FR-006) — fail if @font-face or external font URLs found
-      - name: Lint — webfont ban (T022)
-        run: |
-          FOUND=0
-          PATTERNS="@font-face|fonts\.googleapis\.com|fonts\.gstatic\.com|font-kit"
-
-          # Check all .css files under src/
-          if find src/ -name "*.css" | xargs grep -lE "$PATTERNS" 2>/dev/null | grep -q .; then
-            echo "LINT FAILURE (webfont ban): found in src/*.css files:"
-            find src/ -name "*.css" | xargs grep -nE "$PATTERNS"
-            FOUND=1
-          fi
-
-          # Check index.html (covers inline <style>, <link> tags, and any script content)
-          if grep -qE "$PATTERNS" index.html; then
-            echo "LINT FAILURE (webfont ban): found in index.html:"
-            grep -nE "$PATTERNS" index.html
-            FOUND=1
-          fi
-
-          if [ "$FOUND" -ne 0 ]; then
-            echo "Webfont ban check FAILED. Remove all @font-face and external font URL references (FR-006)."
-            exit 1
-          fi
-
-          echo "Webfont ban check PASSED — no @font-face or external font URLs found."
-
-      # 7) SEMANTIC-RELEASE — decides if there is a new release
+      # 4) SEMANTIC-RELEASE — decides if there is a new release
       - name: Run semantic-release
         id: semantic
         uses: cycjimmy/semantic-release-action@v4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 9) REBUILD WITH CORRECT VERSION (only when a new release is published)
+      # 5) REBUILD WITH CORRECT VERSION (only when a new release is published)
       # semantic-release bumps package.json locally; this rebuild reads the correct version
       - name: Rebuild with correct version
         if: steps.semantic.outputs.new_release_published == 'true'
         run: npm run build
 
-      # 10) DISCORD NOTIFICATION (only when a new release is published)
+      # 6) DISCORD NOTIFICATION (only when a new release is published)
       - name: Notify Discord of new release
         if: steps.semantic.outputs.new_release_published == 'true'
         env:
@@ -302,7 +154,7 @@ jobs:
           )
           curl -X POST -H "Content-Type: application/json" --data "$payload" "$DISCORD_WEBHOOK_URL"
 
-      # 10) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
+      # 7) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
       - name: Deploy to Cloudflare Pages
         if: steps.semantic.outputs.new_release_published == 'true'
         id: deploy
@@ -312,7 +164,7 @@ jobs:
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: pages deploy dist --project-name=oddessentials-splash
 
-      # 11) POST-DEPLOY HEADER CHECK — verify CSS asset has immutable caching headers (SC-008 tier 2, T014)
+      # 8) POST-DEPLOY HEADER CHECK — verify CSS asset has immutable caching headers (SC-008 tier 2, T014)
       # Production releases only (new_release_published == 'true')
       - name: Post-deploy header check
         if: steps.semantic.outputs.new_release_published == 'true'
