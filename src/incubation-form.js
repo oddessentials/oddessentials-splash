@@ -77,7 +77,7 @@ function createOverlay() {
           <button class="incubation-dot" aria-disabled="true" disabled></button>
           <button class="incubation-dot" aria-disabled="true" disabled></button>
         </div>
-        <div class="incubation-header-title">oddessentials ~ incubation-application</div>
+        <div class="incubation-header-title">oddessentials ~ incubation-application v1</div>
         <div class="incubation-progress">
           <span id="progressText">step 1 of 5</span>
           <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>

@@ -333,6 +333,26 @@ Because this is a **pure static site** (Vite → Cloudflare Pages direct upload,
 
 Resend gives you excellent deliverability, templates, and logs. Free tier is generous.
 
+**Example of what you receive in email** (via Resend or fallback):
+
+```
+Incubation Application from Jane Doe <jane@example.com>
+Lane: ai-agent-workflow
+Summary: Automate lead qualification and routing for our local service business.
+
+--- Full details ---
+name: Jane Doe
+email: jane@example.com
+org: Acme Local Services
+summary: ...
+lane: ai-agent-workflow
+...
+Submitted: 2026-...
+Source: oddessentials.ai incubation form
+```
+
+The Worker also includes a clean HTML version for easier reading.
+
 **Fallbacks**:
 - Primary fails → `mailto:hello@oddessentials.ai` with full payload.
 - localhost → only console.log + success UI (perfect for testing the wizard).

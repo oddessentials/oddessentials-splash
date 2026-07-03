@@ -47,6 +47,25 @@ export async function onRequestPost(context) {
       });
     }
 
+    // Basic required validation (hardening)
+    const requiredFields = ['name', 'email', 'summary', 'lane'];
+    for (const field of requiredFields) {
+      const val = data[field];
+      if (!val || String(val).trim() === '') {
+        return new Response(JSON.stringify({ ok: false, error: `Missing required field: ${field}` }), {
+          status: 400,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    }
+    // Basic email format check
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email))) {
+      return new Response(JSON.stringify({ ok: false, error: 'Invalid email format' }), {
+        status: 400,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+
     const name = data.name || 'Unknown';
     const email = data.email || '';
     const lane = data.lane || data['Which best describes...'] || 'unspecified';
