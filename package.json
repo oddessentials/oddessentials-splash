@@ -18,6 +18,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node obfuscate.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:lint": "node scripts/validate.mjs --lint-only",
+    "prepare": "git config core.hooksPath .githooks",
     "build:svgo": "svgo -f public/img --config=svgo.config.cjs",
     "preview": "vite preview",
     "clean": "rm -rf dist node_modules",

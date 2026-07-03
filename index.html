@@ -4,8 +4,8 @@
 <head>
   <meta charset="UTF-8" />
   <title>Odd Essentials, LLC.</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-  <meta name="description" content="Force multipliers for small businesses. Interactive ASCII splash for Odd Essentials — open source tools, apps, and incubatees." />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Odd Essentials AI lab &amp; incubator. Force multipliers for small businesses. Interactive ASCII splash with live outputs and Incubation Application." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://oddessentials.ai/" />
 
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://oddessentials.ai/" />
   <meta property="og:title" content="Odd Essentials, LLC." />
-  <meta property="og:description" content="Force multipliers for small businesses. Interactive ASCII splash for Odd Essentials — open source tools, apps, and incubatees." />
+  <meta property="og:description" content="Odd Essentials AI lab &amp; incubator. Force multipliers for small businesses. Live outputs + Incubation Application for AI-ready, AI-native, and agentic projects." />
   <meta property="og:image" content="https://oddessentials.ai/img/og-image.jpg" />
   <meta property="og:image:alt" content="Odd Essentials terminal ASCII splash" />
   <meta property="og:site_name" content="Odd Essentials" />
@@ -23,7 +23,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@odd_essentials" />
   <meta name="twitter:title" content="Odd Essentials, LLC." />
-  <meta name="twitter:description" content="Force multipliers for small businesses. Interactive ASCII splash for Odd Essentials — open source tools, apps, and incubatees." />
+  <meta name="twitter:description" content="Odd Essentials AI lab &amp; incubator. Force multipliers for small businesses. Live outputs + Incubation Application for AI-ready, AI-native, and agentic projects." />
   <meta name="twitter:image" content="https://oddessentials.ai/img/og-image.jpg" />
   <meta name="twitter:image:alt" content="Odd Essentials terminal ASCII splash" />
 
@@ -40,20 +40,32 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "Odd Essentials, LLC",
-    "alternateName": "OddEssentials",
-    "url": "https://oddessentials.com",
-    "logo": "https://oddessentials.ai/img/favicons/android-icon-192x192.png",
-    "description": "Force multipliers for small businesses.",
-    "slogan": "Force multipliers for small businesses.",
-    "sameAs": [
-      "https://github.com/oddessentials",
-      "https://www.linkedin.com/in/petepalles/",
-      "https://x.com/odd_essentials",
-      "https://www.facebook.com/oddessentials",
-      "https://oddessentials.com",
-      "https://schuylkillhub.com"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://oddessentials.ai/#organization",
+        "name": "Odd Essentials, LLC",
+        "alternateName": "OddEssentials",
+        "url": "https://oddessentials.ai/",
+        "logo": "https://oddessentials.ai/img/favicons/android-icon-192x192.png",
+        "description": "AI lab and incubator. Force multipliers for small businesses: AI-ready public presence, AI-native products, and AI-agent workflows.",
+        "slogan": "Force multipliers for small businesses.",
+        "sameAs": [
+          "https://github.com/oddessentials",
+          "https://www.linkedin.com/in/petepalles/",
+          "https://x.com/odd_essentials",
+          "https://www.facebook.com/oddessentials",
+          "https://oddessentials.com",
+          "https://schuylkillhub.com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://oddessentials.ai/#website",
+        "name": "Odd Essentials",
+        "url": "https://oddessentials.ai/",
+        "publisher": { "@id": "https://oddessentials.ai/#organization" }
+      }
     ]
   }
   </script>
@@ -256,8 +268,19 @@
       <div class="nav-section">
         <div class="nav-section-label">incubatees</div>
 
+        <a href="/apply" class="nav-link"
+          style="transition-delay: 0.01s" aria-label="Incubation Application">
+          <span class="nav-link-prefix">&gt;</span>
+          <span class="nav-link-icon" aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24"><rect width="20" height="18" x="2" y="3" rx="2" ry="2"/><path d="M6 8h12M6 12h8m-8 4h10"/><path stroke="currentColor" stroke-width="2" d="m17 15 2 2 3-3"/></svg>
+          </span>
+          <span class="nav-link-text">Incubation Application</span>
+          <span class="nav-link-badge">apply</span>
+          <span class="nav-link-arrow">-></span>
+        </a>
+
         <a href="https://schuylkillhub.com" target="_blank" rel="noopener noreferrer" class="nav-link"
-          style="transition-delay: 0.04s" aria-label="Schuylkill Hub">
+          style="transition-delay: 0.07s" aria-label="Schuylkill Hub">
           <span class="nav-link-prefix">+</span>
           <span class="nav-link-icon" aria-hidden="true">
             <picture>
@@ -270,7 +293,7 @@
         </a>
 
         <a href="https://oddessentials.com" target="_blank" rel="noopener noreferrer" class="nav-link"
-          style="transition-delay: 0.07s" aria-label="Odd Essentials">
+          style="transition-delay: 0.10s" aria-label="Odd Essentials">
           <span class="nav-link-prefix">+</span>
           <span class="nav-link-icon" aria-hidden="true">
             <picture>
@@ -283,7 +306,7 @@
         </a>
 
         <a href="https://agentbrief.net" target="_blank" rel="noopener noreferrer" class="nav-link"
-          style="transition-delay: 0.10s" aria-label="The Agent Brief">
+          style="transition-delay: 0.13s" aria-label="The Agent Brief">
           <span class="nav-link-prefix">+</span>
           <span class="nav-link-icon" aria-hidden="true">
             <picture>
@@ -301,7 +324,7 @@
         <div class="nav-section-label">apps</div>
 
         <a href="https://chat.coneyislandpottsville.com" target="_blank" rel="noopener noreferrer" class="nav-link"
-          style="transition-delay: 0.13s" aria-label="Yo Coney Bot">
+          style="transition-delay: 0.16s" aria-label="Yo Coney Bot">
           <span class="nav-link-prefix">~</span>
           <span class="nav-link-icon" aria-hidden="true">
             <picture>

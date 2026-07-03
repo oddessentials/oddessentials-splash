@@ -1,0 +1,13 @@
+#!/bin/sh
+# Full CI-equivalent validation before push: build + all assertions.
+# Mirrors the CI validate job exactly (same script: scripts/validate.mjs).
+echo "[pre-push] building + validating (mirrors CI validate job)..."
+npm run build || {
+  echo "[pre-push] BUILD FAILED — push aborted."
+  exit 1
+}
+node scripts/validate.mjs || {
+  echo "[pre-push] VALIDATION FAILED — push aborted (CI would reject this too)."
+  exit 1
+}
+echo "[pre-push] all checks passed."

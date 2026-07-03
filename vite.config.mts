@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "fs";
+import { resolve } from "path";
 
 const pkg = JSON.parse(readFileSync("./package.json", "utf-8"));
 
@@ -15,6 +16,10 @@ function htmlVersionPlugin(version: string) {
 export default defineConfig({
   plugins: [htmlVersionPlugin(pkg.version)],
   build: {
+    // No modulepreload polyfill: with two HTML entries Vite would emit it as a
+    // third shared chunk, breaking the FR-009 two-chunk assertion. Modern-only
+    // browsers are already required (WebGL + ES modules).
+    modulePreload: { polyfill: false },
     sourcemap: false,
     minify: "terser",
     terserOptions: {
@@ -26,6 +31,10 @@ export default defineConfig({
       mangle: true
     },
     rollupOptions: {
+      input: {
+        index: resolve(__dirname, "index.html"),
+        apply: resolve(__dirname, "apply/index.html")
+      },
       output: {
         manualChunks: {
           vendor: [

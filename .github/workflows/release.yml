@@ -310,7 +310,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages publish dist --project-name=oddessentials-splash
+          command: pages deploy dist --project-name=oddessentials-splash
 
       # 11) POST-DEPLOY HEADER CHECK — verify CSS asset has immutable caching headers (SC-008 tier 2, T014)
       # Production releases only (new_release_published == 'true')

@@ -264,3 +264,54 @@ All features follow the **specify lifecycle**: Constitution Check -> Spec -> Cla
 * Add shields/badges
 * Add an animated demo screenshot
 * Add full instructions for contributors
+
+---
+
+# 📥 Incubation Application (/apply)
+
+A staged, six-step application at **https://oddessentials.ai/apply** for operators, businesses, and founders. Filters for AI-ready public presence, AI-native products, agent workflows, and structured systems (research in `tmp/oddessentials-ai-intake-form.md`).
+
+## Architecture
+
+- **`apply/index.html`** — real static HTML (second Vite entry). Every question exists in markup, so the page is fully crawlable by Google and AI crawlers. No Three.js on this page.
+- **`src/apply.js` + `src/apply.css`** — progressive enhancement: 6-step wizard, lane-based branching, inline on-blur validation (`aria-invalid` + `role="alert"` summaries), localStorage drafts (14-day expiry), GA4 events, Turnstile, humanized review step with per-section edit.
+- **`functions/incubate-submit.js`** — Cloudflare Pages Function. **Persist-first**: validate → Turnstile → rate limit (5/IP/hr) → INSERT into D1 → then Resend emails. Email failure sets `status='notification_failed'`; the submission is never lost and the applicant still gets success + reference ID.
+- **`functions/schema.sql`** — D1 schema (`oe-incubation` database, binding `DB` in `wrangler.toml`).
+
+## Email
+
+Via Resend (`RESEND_API_KEY` Pages secret):
+1. **Internal notification** to `TO_EMAIL` (default hello@oddessentials.ai) with the full submission.
+2. **Applicant receipt** — reference ID + what happens next only. No payload echo (submissions may contain confidential ideas).
+
+## Abuse protection
+
+Honeypot (`company_url`), Cloudflare Turnstile (site key in `apply/index.html` meta `turnstile-sitekey`; localhost uses the always-pass test key), per-IP-hash rate limiting via D1, 64KB payload cap, per-field length caps, origin allowlist, server-side validation.
+
+## Operations
+
+```bash
+# Read submissions
+npx wrangler d1 execute oe-incubation --remote --command "SELECT id, created_at, name, email, lane, status FROM submissions ORDER BY created_at DESC LIMIT 20"
+
+# Full payload for one application
+npx wrangler d1 execute oe-incubation --remote --command "SELECT payload FROM submissions WHERE id='OE-XXXXX'"
+
+# Check for failed notifications (submission safe in D1, email did not send)
+npx wrangler d1 execute oe-incubation --remote --command "SELECT id, created_at, email FROM submissions WHERE status='notification_failed'"
+
+# Secrets
+npx wrangler pages secret put RESEND_API_KEY --project-name=oddessentials-splash
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=oddessentials-splash
+```
+
+## Local end-to-end test
+
+```bash
+npm run build
+npx wrangler pages dev dist
+# → http://127.0.0.1:8788/apply — submits against a LOCAL D1 copy; Turnstile uses test keys; no real email.
+npx wrangler d1 execute oe-incubation --local --command "SELECT * FROM submissions"
+```
+
+GA4 events (`G-P3YPFPDG49`): `incubation_form_opened`, `incubation_lane_selected`, `incubation_form_step_view`/`_completed`, `incubation_form_submit_attempt`/`_submitted`/`_error`.
