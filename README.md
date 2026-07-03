@@ -269,7 +269,7 @@ All features follow the **specify lifecycle**: Constitution Check -> Spec -> Cla
 
 # 📥 Incubation Application (/apply)
 
-A staged, six-step application at **https://oddessentials.ai/apply** for operators, businesses, and founders. Filters for AI-ready public presence, AI-native products, agent workflows, and structured systems (research in `tmp/oddessentials-ai-intake-form.md`).
+A staged, six-step application at **https://oddessentials.ai/apply/** for operators, businesses, and founders. Filters for AI-ready public presence, AI-native products, agent workflows, and structured systems (research in `tmp/oddessentials-ai-intake-form.md`).
 
 ## Architecture
 

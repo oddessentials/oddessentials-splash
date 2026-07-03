@@ -7,7 +7,7 @@
 ## Pages
 
 - [Home](https://oddessentials.ai/): Interactive terminal splash linking to incubatees and apps.
-- [Incubation Application](https://oddessentials.ai/apply): Staged application for operators, businesses, and founders seeking AI-ready presence, AI-native product MVPs, agent workflow automation, structured data systems, or research & strategy. Reviewed manually; outcomes are a scoped incubation conversation, a paid discovery sprint, a readiness-prep recommendation, or a polite pass.
+- [Incubation Application](https://oddessentials.ai/apply/): Staged application for operators, businesses, and founders seeking AI-ready presence, AI-native product MVPs, agent workflow automation, structured data systems, or research & strategy. Reviewed manually; outcomes are a scoped incubation conversation, a paid discovery sprint, a readiness-prep recommendation, or a polite pass.
 
 ## Incubatees & apps
 

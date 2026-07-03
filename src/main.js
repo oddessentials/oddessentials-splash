@@ -40,7 +40,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   const TYPE_DURATION = 3.0;
   const HOLD_DURATION = 3000;
   const RAPID_SPIN_THRESHOLD = 0.7;
-  const CUBE_DESTINATION_URL = "/apply";
+  const CUBE_DESTINATION_URL = "/apply/";
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x000000);
