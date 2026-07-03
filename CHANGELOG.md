@@ -1,3 +1,10 @@
+# [1.17.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.16.0...v1.17.0) (2026-07-03)
+
+
+### Features
+
+* **design:** premium social share cards — rebuilt OG images + full share metadata ([c0bc481](https://github.com/oddessentials/oddessentials-splash/commit/c0bc4817bd4d0cea1720d402eb06da3df47a72c6))
+
 # [1.16.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.15.1...v1.16.0) (2026-07-03)
 
 
