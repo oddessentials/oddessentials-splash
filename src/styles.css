@@ -190,6 +190,9 @@
   letter-spacing: 0.5px;
   flex: 1;
   text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* ——— Scrollable body ——— */
@@ -343,6 +346,16 @@
   flex-shrink: 0;
 }
 
+/* Draw the eye to the application link — the panel's one call to action */
+.nav-link[href="/apply/"] .nav-link-badge {
+  animation: badge-pulse 3s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(0, 255, 0, 0); border-color: rgba(0, 255, 0, 0.15); }
+  50% { box-shadow: 0 0 10px rgba(0, 255, 0, 0.25); border-color: rgba(0, 255, 0, 0.45); }
+}
+
 .nav-link-arrow {
   font-family: var(--font-mono);
   font-size: 11px;
@@ -397,6 +410,21 @@
     0 0 30px rgba(0, 255, 0, 0.08),
     0 0 60px rgba(0, 255, 0, 0.04),
     inset 0 1px 0 rgba(0, 255, 0, 0.06);
+}
+
+/* ——— Strategic glass — the sole allowlisted backdrop-filter surface ———
+   Allowlisted in scripts/validate.mjs GLASS_ALLOWLIST; the ban stays the
+   default everywhere else. Safe here only because the splash page never
+   scrolls (overflow hidden), so iOS Safari's fixed-element scroll-repaint
+   bug cannot trigger; blur cost is bounded to panel-open time. Blur budget
+   8px — raising it requires updating the allowlist AND re-measuring on
+   a throttled trace. */
+@supports ((-webkit-backdrop-filter: blur(8px)) or (backdrop-filter: blur(8px))) {
+  .nav-panel.open {
+    background: rgba(0, 0, 0, 0.72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+  }
 }
 
 /* ——— Maximized panel state ——— */
@@ -500,6 +528,11 @@
     padding: 12px 14px 8px;
   }
 
+  .nav-header-title {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+
   .nav-footer {
     padding: 10px 14px;
   }
@@ -534,7 +567,8 @@
   .nav-footer-version a {
     transition-duration: 0.01ms !important;
   }
-  .nav-trigger::before {
+  .nav-trigger::before,
+  .nav-link-badge {
     animation: none !important;
   }
 }

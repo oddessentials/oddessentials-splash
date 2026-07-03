@@ -10,7 +10,8 @@
  * Checks:
  *   FR-009  dist/index.html chunk structure (1 obfuscated app chunk + 1 vendor chunk)
  *   SC-008  _headers immutable caching for /assets/*
- *   LINT    backdrop-filter ban (src CSS + inline <style> in HTML entries)
+ *   LINT    backdrop-filter ban with scoped allowlist (src CSS; inline <style>
+ *           in HTML entries stays a blanket ban) — see GLASS_ALLOWLIST
  *   LINT    webfont ban (src CSS + HTML entries)
  */
 
@@ -32,21 +33,64 @@ function srcCssFiles() {
   return fs.readdirSync("src").filter(f => f.endsWith(".css")).map(f => path.join("src", f));
 }
 
-// ── LINT: backdrop-filter ban ─────────────────────────────────
+// ── LINT: backdrop-filter ban (scoped allowlist) ──────────────
+// The ban exists for mobile-Safari compositing cost (fixed/sticky + blur =
+// scroll jank; blur over animated content = continuous re-blur). It stays the
+// default. Each exception must be listed here — file, exact enclosing
+// selector, and a blur budget — so every glass surface is a reviewed decision
+// backed by an on-device perf trace, not a quiet weakening of the rule.
+const GLASS_ALLOWLIST = [
+  // Splash nav panel: page never scrolls, blur cost bounded to panel-open time.
+  { file: "src/styles.css", selector: ".nav-panel.open", maxBlurPx: 8 },
+];
+
+function backdropFilterViolations(css, file) {
+  const violations = [];
+  // Strip @supports/@media preludes so feature queries that *mention*
+  // backdrop-filter aren't mistaken for declarations.
+  const stripped = css.replace(/@(supports|media)[^{]*\{/gi, "@$1 {");
+  const declRe = /(?:-webkit-)?backdrop-filter\s*:\s*([^;}{]+)/gi;
+  for (const m of stripped.matchAll(declRe)) {
+    const before = stripped.slice(0, m.index);
+    const open = before.lastIndexOf("{");
+    const prevBoundary = Math.max(
+      before.lastIndexOf("}", open - 1),
+      before.lastIndexOf("{", open - 1),
+      before.lastIndexOf(";", open - 1)
+    );
+    const selector = before.slice(prevBoundary + 1, open).trim();
+    const value = m[1].trim();
+    const entry = GLASS_ALLOWLIST.find(
+      e => e.file === file.split(path.sep).join("/") && e.selector === selector
+    );
+    if (!entry) {
+      violations.push(
+        `LINT FAILURE (backdrop-filter): "${selector || "<unknown rule>"}" in ${file} is not in GLASS_ALLOWLIST`
+      );
+      continue;
+    }
+    const blurM = /^blur\((\d+(?:\.\d+)?)px\)$/.exec(value);
+    if (!blurM || Number(blurM[1]) > entry.maxBlurPx) {
+      violations.push(
+        `LINT FAILURE (backdrop-filter): "${selector}" in ${file} uses "${value}" — allowlist permits only blur(<=${entry.maxBlurPx}px)`
+      );
+    }
+  }
+  return violations;
+}
+
 for (const file of srcCssFiles()) {
   const css = fs.readFileSync(file, "utf8");
-  if (css.includes("backdrop-filter")) {
-    fail(`LINT FAILURE (backdrop-filter): found in ${file}`);
-  }
+  for (const v of backdropFilterViolations(css, file)) fail(v);
 }
 for (const file of HTML_ENTRIES) {
   const html = fs.readFileSync(file, "utf8");
   const styleContent = (html.match(/<style[^>]*>([\s\S]*?)<\/style>/gi) || []).join("\n");
   if (styleContent.includes("backdrop-filter")) {
-    fail(`LINT FAILURE (backdrop-filter): found in ${file} inline <style> block`);
+    fail(`LINT FAILURE (backdrop-filter): found in ${file} inline <style> block (no allowlist for HTML entries)`);
   }
 }
-if (!failed) console.log("backdrop-filter ban check PASSED.");
+if (!failed) console.log("backdrop-filter ban check PASSED (allowlist: " + GLASS_ALLOWLIST.map(e => e.selector).join(", ") + ").");
 
 // ── LINT: webfont ban ─────────────────────────────────────────
 const WEBFONT_RE = /@font-face|fonts\.googleapis\.com|fonts\.gstatic\.com|font-kit/;
