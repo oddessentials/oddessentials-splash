@@ -1,3 +1,16 @@
+# [1.15.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.14.0...v1.15.0) (2026-07-03)
+
+
+### Bug Fixes
+
+* satisfy FR-009 for two-entry build, obfuscate apply chunk, mirror CI in git hooks ([83615e0](https://github.com/oddessentials/oddessentials-splash/commit/83615e006651280ba43f188633625b4b450af0a3))
+
+
+### Features
+
+* add Incubation Application form to oddessentials.ai ([5f204ce](https://github.com/oddessentials/oddessentials-splash/commit/5f204cea39161958ab4ced225ed2534e886d4d51))
+* replace modal wizard with /apply page + persist-first submission pipeline ([03cc120](https://github.com/oddessentials/oddessentials-splash/commit/03cc120e8d1e52e4f4c011386345154455401fd6))
+
 # [1.14.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.13.0...v1.14.0) (2026-06-28)
 
 
