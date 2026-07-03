@@ -264,3 +264,108 @@ All features follow the **specify lifecycle**: Constitution Check -> Spec -> Cla
 * Add shields/badges
 * Add an animated demo screenshot
 * Add full instructions for contributors
+
+---
+
+# 📥 Incubation Application Form
+
+The site now includes a serious **Incubation Application** (accessible from the nav under "incubatees" → "Incubation Application").
+
+## Goals & design
+- Filters ambitious but unqualified ideas from operator-ready projects.
+- Strong emphasis on **AI-ready public presence**, **AI-native products**, and **AI-agent workflow enablement** (aligned with Schuylkill Hub services + Odd Essentials positioning).
+- Multi-step wizard with progressive disclosure and lane-based branching (AI-ready web, agent workflows, etc.).
+- Questions prioritize: clarity, ownership, evidence of pain, workflow details, data/system readiness, governance, budget/timeline realism.
+- Terminal aesthetic matching the rest of the splash. Keyboard-accessible.
+
+Research backing the questions/structure lives in `tmp/oddessentials-ai-intake-form.md`.
+
+## New features added (all requested)
+- **Save draft (localStorage)**: Auto-saves on step advance / close. On reopen shows "Draft restored (X min ago)" banner + clear button. 14-day expiry. "save draft" + "clear" buttons always visible in footer.
+- **Analytics events**: Uses the existing Google Analytics (G-P3YPFPDG49). Fires:
+  - `incubation_form_opened`
+  - `incubation_lane_selected`
+  - `incubation_form_step_view` / `incubation_form_step_completed`
+  - `incubation_form_submit_attempt` / `incubation_form_submitted` / `incubation_form_submit_error`
+  - `incubation_draft_saved`
+  View in GA4 → Events (or DebugView while testing).
+- **Refined + extra fields & branching**:
+  - Added: experience/advantage, team size, "worth doing in next 90 days?", market/users, competitors, research focus.
+  - Refined budget tiers (discovery sprint, clearer ranges).
+  - Lane-specific extra questions in the readiness step (AI-native product gets market/competitor questions; research gets focus prompt).
+- **Icon**: Custom terminal-style SVG icon in nav (public/img/nav/incubation-apply.svg).
+- **Worker scaffold**: Full production-ready `functions/incubate-submit.js` (see below).
+
+## Email / submission delivery (static site)
+Because this is a **pure static site** (Vite → Cloudflare Pages direct upload, no origin server):
+
+### Option 1 — Easiest (Formspree)
+1. Sign up at https://formspree.io
+2. Create form + whitelist `oddessentials.ai`
+3. Update `src/incubation-form.js`:
+   ```js
+   const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_ID';
+   ```
+4. Deploy. Done.
+
+### Option 2 — Recommended for control: Cloudflare Worker + Resend (scaffold provided)
+- Use the included `functions/incubate-submit.js`
+- It:
+  - Validates + honeypot
+  - Sends a beautifully formatted email via Resend
+  - Optionally pings your Discord webhook (same pattern as releases)
+- Setup:
+  1. `npx wrangler login`
+  2. Add secrets:
+     ```bash
+     wrangler secret put RESEND_API_KEY
+     wrangler secret put DISCORD_WEBHOOK_URL   # optional
+     ```
+  3. Update form endpoint to your Worker route, e.g.:
+     `https://oddessentials.ai/incubate-submit`
+  4. **Deploy change**: Your CI currently publishes only `dist`. For Functions you need to include the `functions/` folder.
+     - Quick local test: `npx wrangler pages dev .`
+     - Production: update the deploy step in `.github/workflows/release.yml` or run manually:
+       ```bash
+       wrangler pages deploy . --project-name=oddessentials-splash
+       ```
+     (or keep publishing `dist` and deploy functions separately via a second command / Pages Functions dashboard upload).
+
+Resend gives you excellent deliverability, templates, and logs. Free tier is generous.
+
+**Fallbacks**:
+- Primary fails → `mailto:hello@oddessentials.ai` with full payload.
+- localhost → only console.log + success UI (perfect for testing the wizard).
+
+**Spam**:
+- Honeypot + serious-question tone + required fields.
+- Worker can easily add rate limiting or captcha later.
+
+## Testing
+```powershell
+npm run dev
+# Nav → Incubation Application
+# Fill, change lanes (watch branching), advance steps
+# Submit (dev = console only)
+```
+
+To test Worker locally:
+```bash
+npx wrangler pages dev .
+# Then temporarily set FORM_ENDPOINT to http://127.0.0.1:8788/incubate-submit
+```
+
+The form now gives you extremely high-quality intake data so you can route quickly into:
+- Full incubation conversation
+- Paid discovery sprint
+- Public footprint / readiness prep work
+- Polite pass
+
+All implementation lives in:
+- `src/incubation-form.js`
+- `src/styles.css` (terminal form styles + draft banner)
+- `public/img/nav/incubation-apply.svg`
+- `functions/incubate-submit.js`
+- Updated `index.html` (nav entry) + `README.md`
+
+Rebuilds cleanly and preserves all existing keyboard nav, glitch, and canvas behavior.
