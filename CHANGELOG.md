@@ -1,3 +1,15 @@
+# [1.16.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.15.1...v1.16.0) (2026-07-03)
+
+
+### Bug Fixes
+
+* **ci:** release workflow uses scripts/validate.mjs instead of stale inline checks ([ba51d3a](https://github.com/oddessentials/oddessentials-splash/commit/ba51d3a44a501dc301359db3ee90c3d92031f9b1)), closes [#45](https://github.com/oddessentials/oddessentials-splash/issues/45)
+
+
+### Features
+
+* **design:** July 2026 polish pass — scoped glass, /apply micro-interactions, mobile fixes ([fadaa00](https://github.com/oddessentials/oddessentials-splash/commit/fadaa00a8c3e8c6b54796d1b2484f396b7d2c768))
+
 ## [1.15.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.15.0...v1.15.1) (2026-07-03)
 
 
