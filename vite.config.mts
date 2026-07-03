@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "fs";
+import { resolve } from "path";
 
 const pkg = JSON.parse(readFileSync("./package.json", "utf-8"));
 
@@ -26,6 +27,10 @@ export default defineConfig({
       mangle: true
     },
     rollupOptions: {
+      input: {
+        index: resolve(__dirname, "index.html"),
+        apply: resolve(__dirname, "apply/index.html")
+      },
       output: {
         manualChunks: {
           vendor: [

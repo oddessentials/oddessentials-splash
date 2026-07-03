@@ -90,3 +90,9 @@ tmp/
 SPEC-*
 CLAUDE.md
 examples/
+# -----------------------------
+# Local agent tooling (not part of the site)
+# -----------------------------
+mcps/
+terminals/
+.wrangler/

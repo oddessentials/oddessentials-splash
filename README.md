@@ -267,125 +267,51 @@ All features follow the **specify lifecycle**: Constitution Check -> Spec -> Cla
 
 ---
 
-# 📥 Incubation Application Form
+# 📥 Incubation Application (/apply)
 
-The site now includes a serious **Incubation Application** (accessible from the nav under "incubatees" → "Incubation Application").
+A staged, six-step application at **https://oddessentials.ai/apply** for operators, businesses, and founders. Filters for AI-ready public presence, AI-native products, agent workflows, and structured systems (research in `tmp/oddessentials-ai-intake-form.md`).
 
-## Goals & design
-- Filters ambitious but unqualified ideas from operator-ready projects.
-- Strong emphasis on **AI-ready public presence**, **AI-native products**, and **AI-agent workflow enablement** (aligned with Schuylkill Hub services + Odd Essentials positioning).
-- Multi-step wizard with progressive disclosure and lane-based branching (AI-ready web, agent workflows, etc.).
-- Questions prioritize: clarity, ownership, evidence of pain, workflow details, data/system readiness, governance, budget/timeline realism.
-- Terminal aesthetic matching the rest of the splash. Keyboard-accessible.
+## Architecture
 
-Research backing the questions/structure lives in `tmp/oddessentials-ai-intake-form.md`.
+- **`apply/index.html`** — real static HTML (second Vite entry). Every question exists in markup, so the page is fully crawlable by Google and AI crawlers. No Three.js on this page.
+- **`src/apply.js` + `src/apply.css`** — progressive enhancement: 6-step wizard, lane-based branching, inline on-blur validation (`aria-invalid` + `role="alert"` summaries), localStorage drafts (14-day expiry), GA4 events, Turnstile, humanized review step with per-section edit.
+- **`functions/incubate-submit.js`** — Cloudflare Pages Function. **Persist-first**: validate → Turnstile → rate limit (5/IP/hr) → INSERT into D1 → then Resend emails. Email failure sets `status='notification_failed'`; the submission is never lost and the applicant still gets success + reference ID.
+- **`functions/schema.sql`** — D1 schema (`oe-incubation` database, binding `DB` in `wrangler.toml`).
 
-## New features added (all requested)
-- **Save draft (localStorage)**: Auto-saves on step advance / close. On reopen shows "Draft restored (X min ago)" banner + clear button. 14-day expiry. "save draft" + "clear" buttons always visible in footer.
-- **Analytics events**: Uses the existing Google Analytics (G-P3YPFPDG49). Fires:
-  - `incubation_form_opened`
-  - `incubation_lane_selected`
-  - `incubation_form_step_view` / `incubation_form_step_completed`
-  - `incubation_form_submit_attempt` / `incubation_form_submitted` / `incubation_form_submit_error`
-  - `incubation_draft_saved`
-  View in GA4 → Events (or DebugView while testing).
-- **Refined + extra fields & branching**:
-  - Added: experience/advantage, team size, "worth doing in next 90 days?", market/users, competitors, research focus.
-  - Refined budget tiers (discovery sprint, clearer ranges).
-  - Lane-specific extra questions in the readiness step (AI-native product gets market/competitor questions; research gets focus prompt).
-- **Icon**: Custom terminal-style SVG icon in nav (public/img/nav/incubation-apply.svg).
-- **Worker scaffold**: Full production-ready `functions/incubate-submit.js` (see below).
+## Email
 
-## Email / submission delivery (static site)
-Because this is a **pure static site** (Vite → Cloudflare Pages direct upload, no origin server):
+Via Resend (`RESEND_API_KEY` Pages secret):
+1. **Internal notification** to `TO_EMAIL` (default hello@oddessentials.ai) with the full submission.
+2. **Applicant receipt** — reference ID + what happens next only. No payload echo (submissions may contain confidential ideas).
 
-### Option 1 — Easiest (Formspree)
-1. Sign up at https://formspree.io
-2. Create form + whitelist `oddessentials.ai`
-3. Update `src/incubation-form.js`:
-   ```js
-   const FORM_ENDPOINT = 'https://formspree.io/f/YOUR_ID';
-   ```
-4. Deploy. Done.
+## Abuse protection
 
-### Option 2 — Recommended for control: Cloudflare Worker + Resend (scaffold provided)
-- Use the included `functions/incubate-submit.js`
-- It:
-  - Validates + honeypot
-  - Sends a beautifully formatted email via Resend
-  - Optionally pings your Discord webhook (same pattern as releases)
-- Setup:
-  1. `npx wrangler login`
-  2. Add secrets:
-     ```bash
-     wrangler secret put RESEND_API_KEY
-     wrangler secret put DISCORD_WEBHOOK_URL   # optional
-     ```
-  3. Update form endpoint to your Worker route, e.g.:
-     `https://oddessentials.ai/incubate-submit`
-  4. **Deploy change**: Your CI currently publishes only `dist`. For Functions you need to include the `functions/` folder.
-     - Quick local test: `npx wrangler pages dev .`
-     - Production: update the deploy step in `.github/workflows/release.yml` or run manually:
-       ```bash
-       wrangler pages deploy . --project-name=oddessentials-splash
-       ```
-     (or keep publishing `dist` and deploy functions separately via a second command / Pages Functions dashboard upload).
+Honeypot (`company_url`), Cloudflare Turnstile (site key in `apply/index.html` meta `turnstile-sitekey`; localhost uses the always-pass test key), per-IP-hash rate limiting via D1, 64KB payload cap, per-field length caps, origin allowlist, server-side validation.
 
-Resend gives you excellent deliverability, templates, and logs. Free tier is generous.
+## Operations
 
-**Example of what you receive in email** (via Resend or fallback):
-
-```
-Incubation Application from Jane Doe <jane@example.com>
-Lane: ai-agent-workflow
-Summary: Automate lead qualification and routing for our local service business.
-
---- Full details ---
-name: Jane Doe
-email: jane@example.com
-org: Acme Local Services
-summary: ...
-lane: ai-agent-workflow
-...
-Submitted: 2026-...
-Source: oddessentials.ai incubation form
-```
-
-The Worker also includes a clean HTML version for easier reading.
-
-**Fallbacks**:
-- Primary fails → `mailto:hello@oddessentials.ai` with full payload.
-- localhost → only console.log + success UI (perfect for testing the wizard).
-
-**Spam**:
-- Honeypot + serious-question tone + required fields.
-- Worker can easily add rate limiting or captcha later.
-
-## Testing
-```powershell
-npm run dev
-# Nav → Incubation Application
-# Fill, change lanes (watch branching), advance steps
-# Submit (dev = console only)
-```
-
-To test Worker locally:
 ```bash
-npx wrangler pages dev .
-# Then temporarily set FORM_ENDPOINT to http://127.0.0.1:8788/incubate-submit
+# Read submissions
+npx wrangler d1 execute oe-incubation --remote --command "SELECT id, created_at, name, email, lane, status FROM submissions ORDER BY created_at DESC LIMIT 20"
+
+# Full payload for one application
+npx wrangler d1 execute oe-incubation --remote --command "SELECT payload FROM submissions WHERE id='OE-XXXXX'"
+
+# Check for failed notifications (submission safe in D1, email did not send)
+npx wrangler d1 execute oe-incubation --remote --command "SELECT id, created_at, email FROM submissions WHERE status='notification_failed'"
+
+# Secrets
+npx wrangler pages secret put RESEND_API_KEY --project-name=oddessentials-splash
+npx wrangler pages secret put TURNSTILE_SECRET_KEY --project-name=oddessentials-splash
 ```
 
-The form now gives you extremely high-quality intake data so you can route quickly into:
-- Full incubation conversation
-- Paid discovery sprint
-- Public footprint / readiness prep work
-- Polite pass
+## Local end-to-end test
 
-All implementation lives in:
-- `src/incubation-form.js`
-- `src/styles.css` (terminal form styles + draft banner)
-- `public/img/nav/incubation-apply.svg`
-- `functions/incubate-submit.js`
-- Updated `index.html` (nav entry) + `README.md`
+```bash
+npm run build
+npx wrangler pages dev dist
+# → http://127.0.0.1:8788/apply — submits against a LOCAL D1 copy; Turnstile uses test keys; no real email.
+npx wrangler d1 execute oe-incubation --local --command "SELECT * FROM submissions"
+```
 
-Rebuilds cleanly and preserves all existing keyboard nav, glitch, and canvas behavior.
+GA4 events (`G-P3YPFPDG49`): `incubation_form_opened`, `incubation_lane_selected`, `incubation_form_step_view`/`_completed`, `incubation_form_submit_attempt`/`_submitted`/`_error`.
