@@ -11,13 +11,24 @@
  */
 
 // === FORM SUBMISSION CONFIG ===
-// Easiest: Formspree (https://formspree.io) — replace with your form endpoint.
-// Full control: Cloudflare Pages Function (see functions/incubate-submit.js + README).
-//   Example worker URL after deploy: 'https://oddessentials.ai/incubate-submit'
-// The placeholder below will log to console on localhost for testing.
-const FORM_ENDPOINT = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
-  ? null
-  : 'https://formspree.io/f/YOUR_FORM_ID_HERE'; // or your Worker URL
+// Easiest: Formspree (https://formspree.io)
+// Full control: see functions/incubate-submit.js + README (Worker URL e.g. https://oddessentials.ai/incubate-submit)
+// Prefer setting data-form-endpoint="https://..." on the #incubateLink <a> in index.html
+// (no JS edit needed for prod). Localhost always uses dev mode (console only).
+let FORM_ENDPOINT = null; // resolved at runtime for safety (DOM + hostname)
+
+function resolveFormEndpoint() {
+  if (FORM_ENDPOINT !== null) return FORM_ENDPOINT;
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (isLocal) {
+    FORM_ENDPOINT = null;
+    return FORM_ENDPOINT;
+  }
+  const link = document.getElementById('incubateLink');
+  const fromData = link && link.dataset.formEndpoint ? link.dataset.formEndpoint.trim() : '';
+  FORM_ENDPOINT = fromData || 'https://formspree.io/f/YOUR_FORM_ID_HERE';
+  return FORM_ENDPOINT;
+}
 
 const HONEYPOT_NAME = 'company_url'; // trap field for bots
 
@@ -90,7 +101,8 @@ function createOverlay() {
       </div>
 
       <div class="incubation-hint">
-        plain answers only. this is a filter, not a suggestion box.
+        plain answers only. this is a filter, not a suggestion box.<br>
+        <span style="opacity:0.6">Submissions are reviewed manually and emailed privately.</span>
       </div>
     </div>
   `;
@@ -752,6 +764,11 @@ function validateStep(stepIdx) {
     if (!state.data.lane) return { ok: false, msg: 'Please select the type of work you need.' };
     if (!state.data.decision_maker) return { ok: false, msg: 'Please indicate decision-maker status.' };
     if (!state.data.stage) return { ok: false, msg: 'Please indicate current stage.' };
+    if (state.data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.data.email)) {
+      const el = document.getElementById('f_email');
+      if (el) el.focus();
+      return { ok: false, msg: 'Please enter a valid email address.' };
+    }
   }
 
   if (stepId === 'delivery') {
@@ -831,7 +848,11 @@ async function submitForm() {
 
   const submitBtn = document.getElementById('btnSubmit');
   const body = getStepContainer();
-  if (submitBtn) submitBtn.disabled = true;
+  const originalText = submitBtn ? submitBtn.textContent : '';
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'sending…';
+  }
 
   // Build payload
   const payload = { ...state.data };
@@ -853,7 +874,8 @@ async function submitForm() {
   }
 
   try {
-    if (!FORM_ENDPOINT) {
+    const endpoint = resolveFormEndpoint();
+    if (!endpoint) {
       // Dev / localhost mode: log payload so you can verify structure without network
       console.info('[Incubation] Dev mode — form payload (would be emailed):', payload);
       track('incubation_form_submitted', { lane: payload.lane, dev_mode: true });
@@ -874,7 +896,7 @@ async function submitForm() {
     formData.append('_replyto', payload.email || '');
     formData.append('_subject', `Incubation Application — ${payload.name || 'unknown'} (${payload.lane || 'unspecified'})`);
 
-    const res = await fetch(FORM_ENDPOINT, {
+    const res = await fetch(endpoint, {
       method: 'POST',
       body: formData,
       headers: { 'Accept': 'application/json' },
@@ -899,7 +921,10 @@ async function submitForm() {
       window.location.href = mailto;
     }, 900);
   } finally {
-    if (submitBtn) submitBtn.disabled = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText || 'submit application';
+    }
   }
 }
 

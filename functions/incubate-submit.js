@@ -83,9 +83,11 @@ export async function onRequestPost(context) {
 
     // === Send via Resend (preferred) ===
     if (env.RESEND_API_KEY) {
+      const fromAddr = env.FROM_EMAIL || 'incubation@oddessentials.ai';
+      const toAddr = env.TO_EMAIL || 'hello@oddessentials.ai';
       const resendPayload = {
-        from: 'Incubation <incubation@oddessentials.ai>', // verify domain in Resend or use onboarding@resend.dev for testing
-        to: 'hello@oddessentials.ai', // <-- change to your real inbox
+        from: `Incubation <${fromAddr}>`, // set FROM_EMAIL secret + verify domain in Resend (or use onboarding@resend.dev for testing)
+        to: toAddr,
         reply_to: email || undefined,
         subject: `Incubation Application — ${name} (${lane})`,
         text: textBody,
