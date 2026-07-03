@@ -1,3 +1,10 @@
+## [1.15.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.15.0...v1.15.1) (2026-07-03)
+
+
+### Bug Fixes
+
+* use trailing-slash /apply/ URLs to match Cloudflare Pages serving path ([34d328f](https://github.com/oddessentials/oddessentials-splash/commit/34d328fb1f5f15a9eec3392e1cc7db9f4fff4624))
+
 # [1.15.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.14.0...v1.15.0) (2026-07-03)
 
 
