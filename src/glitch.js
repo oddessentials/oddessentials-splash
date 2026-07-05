@@ -10,7 +10,7 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 // ———————————————————————— CONSTANTS ————————————————————————
 const GLITCH_HOLD_DURATION = 1800;
 const GLITCH_EXPLOSION_DURATION = 1500;
-const GLITCH_DESTINATION_URL = "https://oddessentials.com";
+const GLITCH_DESTINATION_URL = "/force-multiplier/";
 const MAX_ABERRATION = 0.05;
 const HOVER_CANVAS_SIZE = 200;
 const NOISE_TEX_SIZE = 64;

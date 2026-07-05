@@ -159,6 +159,8 @@ body{background:var(--coal-deep);}
 .mast{display:flex; align-items:center; justify-content:space-between;
   gap:20px; padding:20px 28px; background:var(--coal-deep); color:var(--bone);}
 .mast .lock{display:flex; align-items:center; gap:12px;}
+.mast a.lock{text-decoration:none; color:inherit;}
+.mast a.lock:focus-visible{outline:2px solid var(--brass-bright); outline-offset:4px;}
 .mast .keystone{width:30px; height:30px;}
 .mast .wm{font-family:var(--serif); font-weight:600; font-size:1.15rem; letter-spacing:-.01em;}
 .mast .wm b{color:var(--brass-bright); font-weight:600;}
@@ -347,10 +349,10 @@ body{background:var(--coal-deep);}
 <div class="forge">
 
   <header class="mast">
-    <div class="lock">
+    <a class="lock" href="https://schuylkillhub.com" target="_blank" rel="noopener noreferrer" aria-label="Schuylkill Hub — schuylkillhub.com">
       <img class="keystone" src="/forged/assets/keystone.png" alt="" width="30" height="30">
       <span class="wm">schuylkill<b>hub</b></span>
-    </div>
+    </a>
     <span class="tag"><span class="br">[</span> forged at <span style="color:var(--green)">odd essentials</span> · ai lab &amp; incubator <span class="br">]</span></span>
   </header>
   <hr class="mast-rule">
