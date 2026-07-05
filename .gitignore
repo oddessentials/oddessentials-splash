@@ -96,3 +96,9 @@ examples/
 mcps/
 terminals/
 .wrangler/
+
+# -----------------------------
+# Design-system reference kit (not consumed by the build; version
+# deliberately on its own if it should become a tracked SSOT)
+# -----------------------------
+designsystem/
