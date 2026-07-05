@@ -1,3 +1,10 @@
+## [1.17.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.0...v1.17.1) (2026-07-05)
+
+
+### Bug Fixes
+
+* **apply:** add favicon set to /apply + modernize favicon infrastructure ([8029f2c](https://github.com/oddessentials/oddessentials-splash/commit/8029f2c78c3712655c9807e925ed884cf2667671))
+
 # [1.17.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.16.0...v1.17.0) (2026-07-03)
 
 
