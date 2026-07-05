@@ -410,7 +410,7 @@ function showSuccess(ref) {
       <div class="success-ascii">┌───────────────────────────────┐
 │  RECEIVED                     │
 └───────────────────────────────┘</div>
-      <h2>Application received.</h2>
+      <h2 tabindex="-1">Application received.</h2>
       <div class="ref-id">${escapeHtml(ref)}</div>
       <p>Keep this reference ID. A receipt is on its way to your email.</p>
       <p>We review every serious application manually. You will hear back within
@@ -422,6 +422,10 @@ function showSuccess(ref) {
     </div>
   `;
   window.scrollTo({ top: 0, behavior: 'auto' });
+  // The focused submit button was just destroyed with the form; without this,
+  // keyboard/screen-reader focus silently drops to <body>.
+  const heading = main.querySelector('h2');
+  if (heading) heading.focus({ preventScroll: true });
 }
 
 async function submitForm() {

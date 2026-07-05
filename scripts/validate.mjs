@@ -13,6 +13,8 @@
  *   LINT    backdrop-filter ban with scoped allowlist (src CSS; inline <style>
  *           in HTML entries stays a blanket ban) — see GLASS_ALLOWLIST
  *   LINT    webfont ban (src CSS + HTML entries)
+ *   LINT    favicon references — every /img/favicons/* path referenced in the
+ *           HTML entries, manifest.json, or _redirects must exist in public/
  */
 
 import fs from "fs";
@@ -109,6 +111,65 @@ for (const file of HTML_ENTRIES) {
 }
 if (!webfontFailed) console.log("Webfont ban check PASSED.");
 
+// ── LINT: favicon references resolve ──────────────────────────
+// Icon regeneration must not leave dangling references: every
+// /img/favicons/<file> mentioned in an HTML entry, the PWA manifest, or
+// _redirects has to exist in public/. Catches both a deleted icon still
+// referenced and a renamed icon not re-linked.
+(function assertFaviconRefs() {
+  const FAVICON_DIR = "public/img/favicons";
+  const REF_PREFIX = "/img/favicons/";
+  // Sources that must exist — a silent skip here would quietly shrink the scan.
+  const REQUIRED_SOURCES = [`${FAVICON_DIR}/manifest.json`, "public/_redirects"];
+  let refFailed = false;
+  for (const f of REQUIRED_SOURCES) {
+    if (!fs.existsSync(f)) {
+      fail(`LINT FAILURE (favicon refs): required source ${f} is missing — if it moved, update REQUIRED_SOURCES`);
+      refFailed = true;
+    }
+  }
+
+  // Compare against the real directory listing, not existsSync: Windows
+  // resolves names case-insensitively, so a wrong-case reference would pass
+  // the local pre-commit hook and then 404 on (case-sensitive) Pages.
+  const actualFiles = new Set(fs.readdirSync(FAVICON_DIR));
+  const refRe = /\/img\/favicons\/[A-Za-z0-9._-]+/g;
+
+  function refsIn(file, content) {
+    if (file === "public/_redirects") {
+      // Redirect SOURCE paths intentionally name retired files; only the
+      // DESTINATION column must resolve.
+      return content.split("\n")
+        .map(l => l.trim())
+        .filter(l => l && !l.startsWith("#"))
+        .map(l => l.split(/\s+/)[1])
+        .filter(d => d && d.startsWith(REF_PREFIX));
+    }
+    return [...content.matchAll(refRe)].map(m => m[0]);
+  }
+
+  let refCount = 0;
+  const sources = [...HTML_ENTRIES, ...REQUIRED_SOURCES.filter(f => fs.existsSync(f))];
+  for (const file of sources) {
+    const content = fs.readFileSync(file, "utf8");
+    for (const ref of refsIn(file, content)) {
+      refCount++;
+      // Trailing dots are prose punctuation (e.g. a path ending a comment
+      // sentence), not filename characters.
+      const name = ref.slice(REF_PREFIX.length).replace(/\.+$/, "");
+      if (!actualFiles.has(name)) {
+        fail(`LINT FAILURE (favicon refs): ${file} references ${ref} but ${FAVICON_DIR}/${name} does not exist (case-sensitive)`);
+        refFailed = true;
+      }
+    }
+  }
+  if (refCount === 0) {
+    fail("LINT FAILURE (favicon refs): zero /img/favicons/ references found — the guard has gone vacuous (did the icon path scheme change?)");
+    refFailed = true;
+  }
+  if (!refFailed) console.log(`Favicon reference check PASSED (${refCount} references across ${sources.length} files).`);
+})();
+
 if (lintOnly) {
   process.exit(failed ? 1 : 0);
 }
@@ -195,7 +256,28 @@ if (lintOnly) {
     fail("HEADERS ASSERTION FAILED (SC-008): /assets/* stanza missing immutable directive");
     return;
   }
-  console.log("_headers caching assertion PASSED (SC-008)");
+
+  // Detach/ordering invariant: Pages appends Cache-Control from EVERY matching
+  // rule (comma-merged, with unpredictable duplicate-max-age handling observed
+  // in production), so the /* catch-all must be the FIRST rule and every later
+  // rule that sets Cache-Control must detach it first with "! Cache-Control".
+  const ruleStanzas = stanzas
+    .map(s => s.split("\n").map(l => l.trimEnd()).filter(l => l.trim() && !l.trim().startsWith("#")))
+    .filter(lines => lines.length && lines[0].trim().startsWith("/"));
+  if (!ruleStanzas.length || ruleStanzas[0][0].trim() !== "/*") {
+    fail("HEADERS ASSERTION FAILED (SC-008): the /* catch-all must be the first rule in _headers — later rules override it via detach");
+    return;
+  }
+  for (const lines of ruleStanzas.slice(1)) {
+    const setsCC = lines.some(l => /^\s*Cache-Control\s*:/i.test(l));
+    const detachesCC = lines.some(l => /^\s*!\s*Cache-Control\s*$/i.test(l));
+    if (setsCC && !detachesCC) {
+      fail(`HEADERS ASSERTION FAILED (SC-008): rule "${lines[0].trim()}" sets Cache-Control without "! Cache-Control" detach — Pages would comma-merge it with the /* value`);
+      return;
+    }
+  }
+
+  console.log("_headers caching assertion PASSED (SC-008, incl. detach ordering)");
 })();
 
 process.exit(failed ? 1 : 0);

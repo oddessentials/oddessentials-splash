@@ -573,6 +573,7 @@ form.enhanced .branch[hidden] { display: none; }
   font-weight: normal;
   color: var(--white-bright);
   margin-bottom: 10px;
+  outline: none; /* programmatically focused on submit, same as .step h2 */
 }
 .success-state .ref-id {
   display: inline-block;
