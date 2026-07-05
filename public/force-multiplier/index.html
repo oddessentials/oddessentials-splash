@@ -226,6 +226,11 @@ body { min-height: 100vh; position: relative; overflow-x: hidden; }
 .corner.bl { bottom: var(--sp-8); left: var(--sp-8); color: var(--green-dim); }
 .corner.br { bottom: var(--sp-8); right: var(--sp-8); color: var(--white-bright); }
 
+/* the top-left breadcrumb is a link back to the Odd Essentials home */
+a.corner.tl { text-decoration: none; padding: 8px; margin: -8px; transition: color var(--dur-small) var(--smooth-ease), text-shadow var(--dur-small) var(--smooth-ease); }
+a.corner.tl:hover { color: var(--white-bright); text-shadow: 0 0 8px var(--green-glow); }
+a.corner.tl:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
 .cursor { display: inline-block; animation: fm-blink 1.1s steps(1) infinite; }
 @keyframes fm-blink { 50% { opacity: 0; } }
 
@@ -421,7 +426,7 @@ body { min-height: 100vh; position: relative; overflow-x: hidden; }
   <div class="scanline"></div>
   <div class="frame"><i></i></div>
 
-  <div class="corner tl" aria-hidden="true">&lt; oddessentials ~/define</div>
+  <a class="corner tl" href="https://oddessentials.ai/" aria-label="Odd Essentials home">&lt; oddessentials ~/define</a>
   <div class="corner tr" aria-hidden="true">[ ai lab &amp; incubator ]</div>
   <div class="corner bl" aria-hidden="true">&gt; ready<span class="cursor">_</span></div>
   <div class="corner br" aria-hidden="true">oddessentials.ai</div>
