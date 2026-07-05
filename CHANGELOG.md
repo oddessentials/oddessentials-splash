@@ -1,3 +1,10 @@
+# [1.20.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.19.0...v1.20.0) (2026-07-05)
+
+
+### Features
+
+* **nav:** cross-link campaign pages and retarget navigation ([f974dd2](https://github.com/oddessentials/oddessentials-splash/commit/f974dd20f58acfc744ea0b7b37204072a06b72df))
+
 # [1.19.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.18.0...v1.19.0) (2026-07-05)
 
 
