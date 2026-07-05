@@ -1,3 +1,10 @@
+# [1.19.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.18.0...v1.19.0) (2026-07-05)
+
+
+### Features
+
+* **force-multiplier:** "Force Multiplier" campaign page ([47756b9](https://github.com/oddessentials/oddessentials-splash/commit/47756b95a79201ca0b9559e99656c415d409ef50))
+
 # [1.18.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.2...v1.18.0) (2026-07-05)
 
 
