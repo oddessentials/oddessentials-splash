@@ -2,69 +2,36 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: 1.0.0 -> 1.1.0
-  Bump rationale: MINOR — Materially expanded guidance across
-                  multiple sections with new subsections for
-                  canonical design tokens, naming conventions,
-                  interaction choreography constants, and
-                  governance gap tracking. No principles removed
-                  or redefined.
+  Version change: 1.2.1 -> 1.3.0
+  Bump rationale: MINOR — Added a scoped exemption subsection to
+                  Principle II (Campaign Page Exemption) permitting
+                  static, self-contained co-brand landing pages under
+                  public/<slug>/ to depart from the terminal-aesthetic
+                  and build-pipeline principles, while remaining bound
+                  to the accessibility, security, and SEO requirements.
+                  No principles removed or redefined.
 
   Modified principles:
-    - II.  Terminal Aesthetic Design Language
-           -> Added: Easing Tokens, Z-Index Scale, Color
-              Hierarchy Rule, CSS Architecture subsections
-    - III. Animation & Performance Excellence
-           -> Added: Interaction Choreography Constants,
-              Render Throttling, Reduced Motion subsections
-    - IV.  WebGL Rendering Standards
-           -> Added: Scene Graph Reference, Shader Uniforms
-              Reference subsections
-    - V.   Resource Lifecycle & Memory Management
-           -> Added: Known Gap note (forceContextLoss)
-    - VIII.Code Organization & Architecture
-           -> Added: Inter-Module Communication, Naming
-              Conventions subsections
-    - IX.  CI/CD & Version Control
-           -> Added: CI Enforcement Gates subsection
-    - XII. Security
-           -> Added: External Link Policy rule
+    - II. Terminal Aesthetic Design Language
+          -> Added: Campaign Page Exemption subsection (scoped
+             carve-out for static co-brand pages + a reviewed-page
+             registry, in the GLASS_ALLOWLIST discipline)
 
-  Added sections:
-    - Known Governance Gaps (new section before Governance)
+  Added sections: None (subsection within Principle II)
 
-  Removed sections: None
+  Migration: None required — the exemption is additive. No existing
+             page becomes non-compliant; the two Vite HTML entries
+             (index.html, apply/index.html) remain fully bound to all
+             principles. The exemption applies only to new static
+             campaign pages explicitly registered in the subsection.
 
   Templates requiring updates:
-    - .specify/templates/plan-template.md        ✅ reviewed
-      (no update needed; Constitution Check section is
-      generic and populated per-feature from principles)
-    - .specify/templates/spec-template.md         ✅ reviewed
-      (no update needed; user stories and requirements
-      format is compatible)
-    - .specify/templates/tasks-template.md        ✅ reviewed
-      (no update needed; phase structure accommodates
-      constitution-driven tasks)
-    - .specify/templates/checklist-template.md    ✅ reviewed
-      (no update needed; categories are per-feature)
-    - .specify/templates/agent-file-template.md   ✅ reviewed
-      (no update needed; references constitution
-      generically)
-    - CLAUDE.md                                   ✅ reviewed
-      (no update needed; project structure is accurate)
-    - README.md                                   ⚠ pending
-      — Consider adding a "Constitution" section linking
-      to this file.
+    - .specify/templates/*  ✅ no update needed (generic, per-feature)
+    - CLAUDE.md             ✅ no update needed (project structure accurate)
+    - README.md             ⚠ pending (carried) — consider a
+                            "Constitution" section linking to this file.
 
-  Follow-up TODOs:
-    - SVGO not chained into main build script (Gap §4)
-    - renderer.forceContextLoss() missing from cleanup
-      (Gap §1)
-    - Bundle size CI enforcement not implemented (Gap §3)
-    - Particle rotation is frame-based (Gap §6)
-    - Mobile anisotropy not capped at 4x (Gap §7)
-    - Golden ratio canvas font uses serif (Gap §8)
-    - Spring physics values exceed ranges (Gap §2)
+  Follow-up TODOs (carried, unchanged): see Known Governance Gaps.
   ============================================================
 -->
 
@@ -199,6 +166,49 @@ No additions without constitutional amendment:
 - SVG textures MUST maintain the character-art aesthetic. No
   photographic or realistic imagery. No gradients within
   textures.
+
+#### Campaign Page Exemption (Static Co-Brand Landing Pages)
+
+- A **static co-brand campaign page** is a self-contained HTML page
+  served as a static passthrough from `public/<slug>/` — NOT a Vite
+  entry, importing no application or vendor JavaScript, and rendering
+  no WebGL. It exists to carry a marketing campaign whose visual
+  language is intentionally *not* the terminal splash (e.g. a co-brand
+  page fusing a partner's design system with Odd Essentials').
+- Such pages are **EXEMPT** from the principles that govern the splash
+  application and its build machinery, because that machinery does not
+  apply to them:
+  - **§II Terminal Aesthetic** — the palette lock, monospace-only
+    typography, `@font-face`/webfont ban, ASCII-only imagery, and
+    no-gradient rules. A campaign page MAY use self-hosted webfonts,
+    photographic imagery, gradients, and additional brand colors.
+  - **§I Deterministic Pipeline / chunking / obfuscation** and **§VI
+    Bundle & Asset Budgets** — the page is not built, chunked, or
+    obfuscated by Vite; FR-009 and the budgets do not apply to it.
+  - **§IV WebGL Rendering Standards** — no WebGL is present.
+- Such pages **REMAIN fully bound** to the universal requirements:
+  - **§X Accessibility & Responsiveness** — WCAG 2.2 AA, visible focus
+    indicators, keyboard reachability, and full
+    `prefers-reduced-motion` support (all non-essential animation
+    disabled).
+  - **§XII Security** — all assets self-hosted; **no external runtime
+    scripts except the GA4 `gtag.js`**; the only permitted inline
+    scripts are (1) a single self-contained initialization/animation
+    IIFE, (2) the GA4 bootstrap, and (3) JSON-LD structured data; all
+    external links use `target="_blank" rel="noopener noreferrer"`.
+  - **SEO head matter** — a unique `<title>`, meta description,
+    `robots`, `canonical`, Open Graph / Twitter tags, and schema.org
+    JSON-LD; the route is added to `sitemap.xml` and `llms.txt`.
+- Each exempt page MUST be **listed below** — route, purpose, and the
+  partner design system it carries — so every exemption is a reviewed
+  decision (the GLASS_ALLOWLIST discipline), never a quiet reliance on
+  the fact that `scripts/validate.mjs` scopes its webfont /
+  `backdrop-filter` lints to `src/*.css` and the two Vite HTML entries
+  only:
+
+  | Route | Purpose | Design systems |
+  |-------|---------|----------------|
+  | `/forged/` | "Forged at the Lab" — Schuylkill Hub as the incubator's flagship shipped case study, leading to `/apply/`. | Schuylkill Hub (bone/brass/Fraunces gazette) × Odd Essentials (black/green/monospace terminal) |
 
 ### III. Animation & Performance Excellence
 
@@ -704,4 +714,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.2.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-06-27
+**Version**: 1.3.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-05
