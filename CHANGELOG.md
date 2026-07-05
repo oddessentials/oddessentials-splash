@@ -1,3 +1,10 @@
+## [1.17.2](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.1...v1.17.2) (2026-07-05)
+
+
+### Bug Fixes
+
+* **glitch:** point glitch destination at oddessentials.com ([72df2fd](https://github.com/oddessentials/oddessentials-splash/commit/72df2fd6200cdab7323031ce11901962e1152f68))
+
 ## [1.17.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.0...v1.17.1) (2026-07-05)
 
 
