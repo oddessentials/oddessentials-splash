@@ -1,3 +1,10 @@
+# [1.18.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.2...v1.18.0) (2026-07-05)
+
+
+### Features
+
+* **forged:** "Forged at the Lab" — Schuylkill Hub x Odd Essentials campaign page ([62d9b22](https://github.com/oddessentials/oddessentials-splash/commit/62d9b22cc42093f53028d535f5163d756e8750e4))
+
 ## [1.17.2](https://github.com/oddessentials/oddessentials-splash/compare/v1.17.1...v1.17.2) (2026-07-05)
 
 
