@@ -17,7 +17,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node obfuscate.mjs",
+    "build": "npm run build:svgo && vite build && node obfuscate.mjs",
     "validate": "node scripts/validate.mjs",
     "validate:lint": "node scripts/validate.mjs --lint-only",
     "prepare": "git config core.hooksPath .githooks",
