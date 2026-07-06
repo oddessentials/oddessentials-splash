@@ -1,3 +1,11 @@
+## [1.21.6](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.5...v1.21.6) (2026-07-06)
+
+
+### Bug Fixes
+
+* **a11y:** WCAG AA fixes from Lighthouse audit ([bdf2f2c](https://github.com/oddessentials/oddessentials-splash/commit/bdf2f2cfbdb92eeae95ffeab9351fdb36f6e60f4))
+* **webgl:** release GL context on cleanup, guard double-dispose (§V) ([706f52d](https://github.com/oddessentials/oddessentials-splash/commit/706f52dc072d244197c2eaee183a46e41d71e9b0)), closes [#1](https://github.com/oddessentials/oddessentials-splash/issues/1)
+
 ## [1.21.5](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.4...v1.21.5) (2026-07-06)
 
 
