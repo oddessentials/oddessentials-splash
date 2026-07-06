@@ -497,7 +497,10 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     requestAnimationFrame(animate);
 
     // Cleanup
+    let cleanedUp = false;
     const cleanup = () => {
+      if (cleanedUp) return; // bound to both pagehide + beforeunload, which can both fire — dispose once
+      cleanedUp = true;
       cancelAnimationFrame(rafId);
       clearInterval(cycleIntervalId);
       document.dispatchEvent(new CustomEvent('cube-state-change', {
@@ -517,6 +520,11 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
       renderer.dispose();
       composer.dispose();
+      // §V: hand the GPU context back. dispose() frees Three's resources but
+      // leaves the WebGL context live; forceContextLoss() releases it. Safe for
+      // bfcache — the page already tears down on pagehide and restores via the
+      // pageshow/e.persisted fallback below, so no live context is relied upon.
+      renderer.forceContextLoss();
       scene.clear();
       if (renderer.domElement.parentNode) {
         document.body.removeChild(renderer.domElement);
