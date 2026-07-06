@@ -10,6 +10,7 @@
 - [Incubation Application](https://oddessentials.ai/apply/): Staged application for operators, businesses, and founders seeking AI-ready presence, AI-native product MVPs, agent workflow automation, structured data systems, or research & strategy. Reviewed manually; outcomes are a scoped incubation conversation, a paid discovery sprint, a readiness-prep recommendation, or a polite pass.
 - [Forged at the Lab](https://oddessentials.ai/forged/): Co-brand campaign page. Schuylkill Hub — a civic record for all 31 towns of Schuylkill County, PA — as the incubator's flagship shipped case study, leading to the incubation application.
 - [Force Multiplier](https://oddessentials.ai/force-multiplier/): Campaign page in the native Odd Essentials terminal aesthetic — a dictionary entry defining "force multiplier" across three senses, resolving to a single call to action: the incubation application.
+- [What Is an AI Lab?](https://oddessentials.ai/ai-lab/): Campaign page in the native terminal aesthetic — defines the AI lab (a dedicated digital workshop where AI is built, tested, and refined) and tours the Odd Essentials lab's five hardware nodes: command center (Mac Mini), heavy lifters (two high-performance PCs), mobile proving grounds (iPad/iPhone/Android), the vault (NAS), and the nervous system (secure network routing). Leads to the incubation application.
 
 ## Incubatees & apps
 

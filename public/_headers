@@ -37,6 +37,11 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+# AI Lab campaign page — static images (stable; rename on change)
+/ai-lab/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Favicons — unhashed, so a week rather than immutable
 /img/favicons/*
   ! Cache-Control
