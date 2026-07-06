@@ -1,3 +1,15 @@
+# [1.21.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.20.1...v1.21.0) (2026-07-06)
+
+
+### Bug Fixes
+
+* **copy:** warmer selectivity line — "we read everything. we build what fits." ([d501a81](https://github.com/oddessentials/oddessentials-splash/commit/d501a8127bec1a568cf6a978a478e8899250915a))
+
+
+### Features
+
+* **ai-lab:** "What Is an AI Lab?" campaign page ([638c449](https://github.com/oddessentials/oddessentials-splash/commit/638c449ec9298f9fdc16effba4674d9775b5db2f)), closes [#53](https://github.com/oddessentials/oddessentials-splash/issues/53)
+
 ## [1.20.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.20.0...v1.20.1) (2026-07-06)
 
 
