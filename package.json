@@ -1,6 +1,6 @@
 {
   "name": "oddessentials-splash",
-  "version": "1.21.0",
+  "version": "1.21.1",
   "description": "ASCII cube for OddEssentials.ai built with Vite and Three.js.",
   "author": "Odd Essentials LLC",
   "license": "SEE LICENSE IN LICENSE.txt",

@@ -1,3 +1,12 @@
+## [1.21.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.0...v1.21.1) (2026-07-06)
+
+
+### Bug Fixes
+
+* **forged:** proof heading — "One local idea — designed, built, and launched." ([af92cde](https://github.com/oddessentials/oddessentials-splash/commit/af92cdeb192b8366ae3bd47a763f981d44f9f581))
+* **forged:** seam-quote copy — "open to build what's next" ([714b92b](https://github.com/oddessentials/oddessentials-splash/commit/714b92b0178493912aaec4ed1e833c06dce5d169))
+* **forged:** soften town-count claim — "31 towns", not "all 31 towns" ([143b135](https://github.com/oddessentials/oddessentials-splash/commit/143b135c9e89cad2a0b28cf7d1799eeaade9bde3))
+
 # [1.21.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.20.1...v1.21.0) (2026-07-06)
 
 
