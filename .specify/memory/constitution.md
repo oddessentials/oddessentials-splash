@@ -2,7 +2,36 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: 1.4.0 -> 1.4.1
+  Version change: 1.4.1 -> 1.5.0
+  Bump rationale: MINOR — closed three governance gaps and authored
+                  the long-referenced CLAUDE.md. Gap #1 is a code fix;
+                  gaps #2 and #8 are corrected by fixing THIS document
+                  to match hand-tuned, shipped code (never the reverse):
+                    - §V (Gap #1): the cleanup path now calls
+                      `renderer.forceContextLoss()` after `dispose()` to
+                      hand the WebGL context back to the GPU. Safe
+                      against bfcache back-navigation — the page already
+                      tears down on pagehide and restores via the
+                      pageshow/e.persisted fallback.
+                    - §III (Gap #2) interactive-motion spring constants:
+                      the quoted continuous-time ranges (stiffness
+                      0.05-0.15, damping 0.95-0.99) never matched the
+                      implementation. The splash uses a per-frame
+                      velocity integrator tuned to spring 0.2 / damping
+                      0.85 (responsive, lightly-damped drag). §III now
+                      states those per-frame coefficients. (Code
+                      unchanged.)
+                    - §II (Gap #8) monospace rule: the golden-ratio φ
+                      equations baked into a WebGL canvas texture render
+                      in serif (scientific-typesetting convention). A
+                      narrow WebGL-texture exemption is now documented,
+                      confined to the GL scene like the lighting hues,
+                      never DOM. (Visual unchanged.)
+                  CLAUDE.md — referenced by this report's history, the
+                  Expert Review Panel file list, and Gap #9, but absent
+                  from the repository — is authored this cycle.
+
+  Prior change (1.4.0 -> 1.4.1):
   Bump rationale: PATCH — Clarified §XII: platform-edge-injected
                   telemetry (Cloudflare Web Analytics on Pages) is
                   permitted in the served CSP; it is not application
@@ -64,7 +93,9 @@
                             its Scripts section now matches the
                             svgo-chained build verbatim.
 
-  Follow-up TODOs: see Known Governance Gaps (gaps 1, 2, 5-8 remain).
+  Follow-up TODOs (as of 1.5.0): see Known Governance Gaps — gaps 5,
+                  6, 7 remain (gap 5, no test framework, is explicitly
+                  deferred).
   ============================================================
 -->
 
@@ -140,6 +171,14 @@ No additions without constitutional amendment:
   Consolas, monospace`
 - Monospace is the ONLY allowed font family across all UI
   surfaces. No proportional or decorative fonts.
+- **WebGL texture exemption**: canvas textures composited into the
+  WebGL scene are not DOM UI surfaces. Mathematical notation baked
+  into such a texture — the golden-ratio φ equations drifting in the
+  particle field (`makeGoldenCanvas` in `src/main.js`) — MAY use a
+  serif face, following scientific-typesetting convention. This is
+  the sole exemption to the monospace rule; like the WebGL lighting
+  hues it is confined to the GL scene and MUST NOT appear in any DOM
+  UI element.
 - No `@font-face` declarations, no external webfonts. Enforced
   in CI via grep for `@font-face`, `fonts.googleapis.com`,
   `fonts.gstatic.com`.
@@ -283,8 +322,16 @@ No additions without constitutional amendment:
 - Staggered animations MUST use a 20-80ms delay increment per
   element with a maximum total stagger duration of 500ms.
 - Spring-damped physics MUST be used for all user-driven
-  interactive motion (damping 0.95-0.99, stiffness 0.05-0.15).
-  Linear interpolation is forbidden for direct manipulation.
+  interactive motion. The splash uses a per-frame velocity
+  integrator (`vel += (target - current) * spring; vel *= damping;
+  rotation += vel`) tuned to `spring` (stiffness) `0.2` and `damping`
+  `0.85` — the responsive, lightly-damped drag feel. These are
+  per-frame coefficients for that integrator, NOT the continuous-time
+  critically-damped constants an earlier draft quoted (stiffness
+  0.05-0.15, damping 0.95-0.99), which never matched the
+  implementation. Changing these constants MUST be justified by an
+  on-device feel review, not a spec number. Linear interpolation is
+  forbidden for direct manipulation.
 
 #### Interaction Choreography Constants
 
@@ -722,15 +769,15 @@ deviation in Complexity Tracking.
 
 | # | Gap | Constitution Ref | Severity | Status |
 |---|-----|-----------------|----------|--------|
-| 1 | `renderer.forceContextLoss()` missing from cleanup | §V | HIGH | Open |
-| 2 | Spring physics values (stiffness: 0.2, damping: 0.85) exceed constitution ranges (0.05-0.15, 0.95-0.99) | §III | MEDIUM | Open |
+| ~~1~~ | ~~`renderer.forceContextLoss()` missing from cleanup~~ | ~~§V~~ | ~~HIGH~~ | Resolved (v1.5.0) — cleanup now calls `renderer.forceContextLoss()` after `dispose()`; bfcache-safe (pagehide teardown + pageshow/e.persisted fallback) |
+| ~~2~~ | ~~Spring physics values (stiffness: 0.2, damping: 0.85) exceed constitution ranges (0.05-0.15, 0.95-0.99)~~ | ~~§III~~ | ~~MEDIUM~~ | Resolved (v1.5.0) — §III corrected to the shipped per-frame coefficients (0.2 / 0.85); code unchanged (matching the doc would degrade the tuned drag feel) |
 | ~~3~~ | ~~Bundle size budgets not CI-enforced~~ | ~~§VI~~ | ~~LOW~~ | Resolved (v1.4.0) — `scripts/validate.mjs` budget assertions |
 | ~~4~~ | ~~SVGO not chained into main `build` script~~ | ~~§I~~ | ~~MEDIUM~~ | Resolved (v1.4.0) — `build` runs `build:svgo` first (idempotent) |
 | 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
 | 6 | Particle individual rotation is frame-based (`+= 0.01/frame`), not time-based | §III | LOW | Open |
 | 7 | Mobile anisotropy not capped at 4x for SVG textures | §IV | LOW | Open |
-| 8 | Golden ratio canvas font uses Times New Roman serif instead of monospace | §II | LOW | Open — may be intentionally exempt (WebGL texture, not DOM) |
-| ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved — CLAUDE.md structure is accurate |
+| ~~8~~ | ~~Golden ratio canvas font uses Times New Roman serif instead of monospace~~ | ~~§II~~ | ~~LOW~~ | Resolved (v1.5.0) — documented as an intentional WebGL-texture exemption in §II; visual unchanged (serif follows scientific-typesetting convention) |
+| ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved (v1.5.0) — CLAUDE.md authored and committed this cycle (previously referenced but absent + `.gitignore`-excluded) |
 
 ## Governance
 
@@ -765,4 +812,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.4.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
+**Version**: 1.5.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06

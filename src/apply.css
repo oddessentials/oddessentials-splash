@@ -211,7 +211,7 @@ form.enhanced .step.active {
   transition: color 0.25s var(--smooth-ease);
 }
 .req { color: var(--error-soft); }
-.opt { opacity: 0.6; font-size: 12px; }
+.opt { opacity: 0.75; font-size: 12px; } /* 0.75 keeps the dimmed "optional" look while clearing WCAG AA 4.5:1 on --green-dim (was 0.6 → 3.78:1) */
 
 .field input[type="text"],
 .field input[type="email"],
@@ -597,7 +597,7 @@ form.enhanced .branch[hidden] { display: none; }
   border-top: 1px solid var(--border);
   text-align: center;
   font-size: 12px;
-  color: rgba(0, 255, 0, 0.45);
+  color: rgba(0, 255, 0, 0.6); /* 0.6 clears WCAG AA 4.5:1 on black; was 0.45 → 3.45:1 */
 }
 .apply-footnote .muted { font-size: 11px; }
 
