@@ -1,3 +1,10 @@
+## [1.20.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.20.0...v1.20.1) (2026-07-06)
+
+
+### Bug Fixes
+
+* **force-multiplier:** render the campaign's own OG card instead of the homepage card ([5ef8729](https://github.com/oddessentials/oddessentials-splash/commit/5ef8729b1efa3d7d9b3502791c881302de72ad38))
+
 # [1.20.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.19.0...v1.20.0) (2026-07-05)
 
 
