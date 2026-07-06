@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>force multiplier — OG card — 1200×630</title>
+<!--
+  Social share card generator for /force-multiplier/. Not shipped to
+  production — rendered once and screenshotted at exactly 1200x630.
+
+  The card is the campaign's "dictionary entry" concept (og-card.html from
+  the finalized creative export), made self-contained here: the OE token
+  subset and terminal chrome it uses are inlined verbatim, following the
+  scripts/og-image.html precedent of a checked-in, reproducible generator.
+
+  Regenerate (from the repo root):
+    npx playwright screenshot --viewport-size=1200,630 \
+      "file://$PWD/scripts/og-force-multiplier.html" \
+      public/force-multiplier/assets/og-force-multiplier.png
+
+  or with headless Chrome (macOS):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --hide-scrollbars --window-size=1200,630 \
+      --screenshot="$PWD/public/force-multiplier/assets/og-force-multiplier.png" \
+      "file://$PWD/scripts/og-force-multiplier.html"
+
+  Rename the output on any visual change — /force-multiplier/assets/* is
+  served immutable (see public/_headers), and share platforms cache the
+  og:image URL.
+-->
+<style>
+  /* ——— OE tokens (subset used by this card, verbatim from the export) ——— */
+  :root {
+    --black: #000000;
+    --green: #00ff00;
+    --green-dim: #00cc00;
+    --green-glow: rgba(0, 255, 0, 0.6);
+    --green-subtle: rgba(0, 255, 0, 0.08);
+    --green-035: rgba(0, 255, 0, 0.35);
+    --white: #e0e0e0;
+    --white-bright: #ffffff;
+    --border: rgba(0, 255, 0, 0.25);
+    --font-mono: 'Courier New', Consolas, monospace;
+    --sp-2: 8px;
+    --sp-4: 16px;
+    --sp-8: 40px;
+    --radius-sm: 4px;
+    --z-scanline: 10;
+    --glow-md: 0 0 20px var(--green-glow), 0 0 40px rgba(0, 255, 0, 0.15);
+    --scanline: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.015) 2px,
+      rgba(0, 255, 0, 0.015) 4px
+    );
+  }
+
+  /* ——— Base + terminal chrome (from the campaign shared patterns) ——— */
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .scanline {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: var(--scanline);
+    z-index: var(--z-scanline);
+  }
+
+  .frame {
+    position: absolute;
+    inset: var(--sp-4);
+    border: 1px solid var(--border);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .frame::before, .frame::after,
+  .frame > i::before, .frame > i::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border: 2px solid var(--green);
+    filter: drop-shadow(0 0 6px var(--green-glow));
+  }
+  .frame::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .frame::after  { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+  .frame > i::before { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+  .frame > i::after  { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+  /* ——— The card (og-card.html, verbatim) ——— */
+  body { display: flex; align-items: center; justify-content: center; min-height: 100vh; }
+  .canvas {
+    position: relative;
+    width: 1200px; height: 630px;
+    background: var(--black);
+    overflow: hidden;
+    flex: none;
+  }
+  .canvas .frame { inset: 24px; }
+  .canvas .scanline { z-index: 1; }
+  .pad {
+    position: absolute; inset: 56px 60px;
+    z-index: 4;
+    display: flex; flex-direction: column;
+  }
+  .top { display: flex; justify-content: space-between; font-size: 20px; letter-spacing: 0.5px; }
+  .top .l { color: var(--green); }
+  .top .r { color: var(--green-035); }
+
+  .core { margin: auto 0; }
+  .cmd { font-size: 20px; color: var(--green-dim); letter-spacing: 1px; margin-bottom: 20px; }
+  .cmd .c { color: var(--white-bright); }
+  .hw { font-size: 82px; line-height: 0.98; margin: 0; color: var(--white-bright); letter-spacing: 1px;
+        text-shadow: 0 0 28px rgba(0,255,0,0.3), 0 0 6px rgba(0,255,0,0.45); }
+  .hw .green { color: var(--green); }
+  .sub { display: flex; align-items: baseline; gap: 22px; margin-top: 18px; flex-wrap: wrap; }
+  .ipa { font-size: 24px; color: var(--white); opacity: 0.7; }
+  .pos { font-size: 18px; color: var(--green-dim); letter-spacing: 0.5px; }
+  .pos em { color: var(--white); opacity: 0.7; font-style: italic; }
+  .def { font-size: 27px; line-height: 1.4; color: var(--white); margin: 26px 0 0; max-width: 1000px; text-wrap: pretty; }
+  .def .green { color: var(--green); }
+  .def strong { color: var(--white-bright); font-weight: 400; }
+
+  .bottom { display: flex; align-items: center; justify-content: space-between; }
+  .apply {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 16px 32px; border: 2px solid var(--green); border-radius: var(--radius-sm);
+    background: var(--green-subtle); color: var(--green);
+    font-size: 30px; letter-spacing: 1px; box-shadow: var(--glow-md);
+  }
+  .site { font-size: 22px; color: var(--white-bright); letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="scanline"></div>
+    <div class="frame"><i></i></div>
+    <div class="pad">
+      <div class="top">
+        <span class="l">&lt; oddessentials ~/</span>
+        <span class="r">[ ai lab &amp; incubator ]</span>
+      </div>
+      <div class="core">
+        <div class="cmd">&gt; <span class="c">define force-multiplier</span></div>
+        <h1 class="hw">force <span class="green">multiplier</span></h1>
+        <div class="sub">
+          <span class="ipa">/fôrs ˈməltəˌplīər/</span>
+          <span class="pos">noun</span>
+        </div>
+        <p class="def">a tool, system, or partner that significantly increases the effectiveness of existing people and resources — letting a small organization <span class="green">achieve results beyond what its size would ordinarily allow.</span></p>
+      </div>
+      <div class="bottom">
+        <span class="apply">/apply →</span>
+        <span class="site">oddessentials.ai</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
