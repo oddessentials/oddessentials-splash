@@ -1,3 +1,10 @@
+## [1.21.3](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.2...v1.21.3) (2026-07-06)
+
+
+### Bug Fixes
+
+* **headers:** enforce CSP + security headers site-wide ([10584f6](https://github.com/oddessentials/oddessentials-splash/commit/10584f6f2d7266f8ea448b115cc0af3503401ebf))
+
 ## [1.21.2](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.1...v1.21.2) (2026-07-06)
 
 
