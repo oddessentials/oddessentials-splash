@@ -8,12 +8,16 @@
 # "eval" strings in vendor are GLSL function names); the one blocked call is
 # gtag.js's eval feature-probe, which falls back cleanly (beacons verified).
 # Every remote allowance traces to a verified load: GA4 (googletagmanager /
-# google-analytics) and Turnstile on /apply/ (challenges.cloudflare.com,
-# script + iframe). Everything else is self-hosted;
+# google-analytics), Turnstile on /apply/ (challenges.cloudflare.com,
+# script + iframe), and Cloudflare Web Analytics
+# (static.cloudflareinsights.com script + cloudflareinsights.com beacon) —
+# which Pages EDGE-INJECTS into HTML responses, so it never appears in
+# source or `wrangler pages dev` and is only observable on production.
+# Everything else is self-hosted;
 # frame-ancestors/base-uri/object-src/form-action stay locked.
 /*
   Cache-Control: public, max-age=0, must-revalidate
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

@@ -2,7 +2,16 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: 1.3.2 -> 1.4.0
+  Version change: 1.4.0 -> 1.4.1
+  Bump rationale: PATCH — Clarified §XII: platform-edge-injected
+                  telemetry (Cloudflare Web Analytics on Pages) is
+                  permitted in the served CSP; it is not application
+                  source and is not subject to the self-hosting rule.
+                  Discovered during PR #57's production verification —
+                  the beacon is injected at the edge, so it is
+                  invisible in source and local wrangler dev.
+
+  Prior change (1.3.2 -> 1.4.0):
   Bump rationale: MINOR — §VI's HTML budget was materially changed
                   (30 KB -> 40 KB, now explicitly covering every Vite
                   HTML entry; the original figure predates the
@@ -648,7 +657,11 @@ These automated checks MUST pass in CI:
   (`gtag.js`), using measurement ID `G-P3YPFPDG49`, loaded
   async from `index.html`. No other third-party analytics,
   trackers, or tag managers are permitted without a constitution
-  amendment.
+  amendment. Clarification (v1.4.1): telemetry the hosting
+  platform itself edge-injects (Cloudflare Web Analytics'
+  `static.cloudflareinsights.com` beacon on Pages) rides with the
+  host and is allowed in the served CSP; it is not source code
+  and is not subject to the self-hosting rule.
 - Code MUST be CSP-friendly. No inline scripts except:
   (1) the minimal DOM-initialization IIFE in `index.html`,
   (2) the GA4 `gtag('config', …)` bootstrap in `index.html`,
@@ -752,4 +765,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.4.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
+**Version**: 1.4.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
