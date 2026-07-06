@@ -1,3 +1,10 @@
+## [1.21.5](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.4...v1.21.5) (2026-07-06)
+
+
+### Bug Fixes
+
+* **headers:** add HSTS (max-age=31536000) ([7ac3f96](https://github.com/oddessentials/oddessentials-splash/commit/7ac3f964d78a4c3858685244cee7f40fde99dbdb))
+
 ## [1.21.4](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.3...v1.21.4) (2026-07-06)
 
 
