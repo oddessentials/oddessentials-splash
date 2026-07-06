@@ -2,26 +2,29 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: 1.3.0 -> 1.3.1
-  Bump rationale: PATCH — Registered a second static campaign page
-                  (/force-multiplier/) in the Principle II Campaign
-                  Page Exemption table. No principle added, removed,
-                  or redefined; the exemption machinery is unchanged.
-                  This registrant is terminal-aesthetic-native (it
-                  does NOT depart from §II's visual language); it is
-                  registered because it is a static public/<slug>/
-                  passthrough outside scripts/validate.mjs's lint
-                  scope, so the exemption is a reviewed decision (the
-                  GLASS_ALLOWLIST discipline) rather than a quiet
-                  reliance on that scope gap.
-                  Policy note: adding a *registrant row* to an existing
-                  registry (no rule added, expanded, or redefined) is
+  Version change: 1.3.1 -> 1.3.2
+  Bump rationale: PATCH — Registered a third static campaign page
+                  (/ai-lab/) in the Principle II Campaign Page
+                  Exemption table. No principle added, removed, or
+                  redefined; the exemption machinery is unchanged.
+                  Like /force-multiplier/, this registrant is
+                  terminal-aesthetic-native (it does NOT depart from
+                  §II's visual language); it is registered because it
+                  is a static public/<slug>/ passthrough outside
+                  scripts/validate.mjs's lint scope, so the exemption
+                  is a reviewed decision (the GLASS_ALLOWLIST
+                  discipline) rather than a quiet reliance on that
+                  scope gap.
+                  Policy note (carried from 1.3.1): adding a
+                  *registrant row* to an existing registry is
                   intentionally treated as PATCH under this project's
                   versioning policy. The 1.2.1 -> 1.3.0 MINOR was for
                   introducing the exemption *subsection* itself (new
                   guidance); registering pages under it thereafter is a
                   non-semantic refinement.
 
+  Prior change (1.3.0 -> 1.3.1): PATCH — registered /force-multiplier/
+                  as the second registrant.
   Prior change (1.2.1 -> 1.3.0): MINOR — Added the Campaign Page
                   Exemption subsection to Principle II permitting
                   static, self-contained co-brand landing pages under
@@ -31,8 +34,8 @@
 
   Modified principles:
     - II. Terminal Aesthetic Design Language
-          -> Registry updated: added /force-multiplier/ as the second
-             registrant under the Campaign Page Exemption table.
+          -> Registry updated: added /ai-lab/ as the third registrant
+             under the Campaign Page Exemption table.
 
   Added sections: None (subsection within Principle II)
 
@@ -227,6 +230,7 @@ No additions without constitutional amendment:
   |-------|---------|----------------|
   | `/forged/` | "Forged at the Lab" — Schuylkill Hub as the incubator's flagship shipped case study, leading to `/apply/`. | Schuylkill Hub (bone/brass/Fraunces gazette) × Odd Essentials (black/green/monospace terminal) |
   | `/force-multiplier/` | "Force Multiplier" — a dictionary entry defining the term across three senses, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
+  | `/ai-lab/` | "What Is an AI Lab?" — a system console defining the AI lab (short + detailed answer) and inventorying the lab's five hardware nodes, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
 
 ### III. Animation & Performance Excellence
 
@@ -732,4 +736,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.3.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-05
+**Version**: 1.3.2 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06

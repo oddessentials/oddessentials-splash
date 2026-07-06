@@ -2,6 +2,10 @@
 # blindly, without committing a second copy that could silently diverge.
 /favicon.ico /img/favicons/favicon.ico 200
 
+# Short spoken/typed alias for the AI Lab campaign page — /ai-lab/ is
+# canonical (exact match for the "what is an AI lab" query).
+/lab /ai-lab/ 301
+
 # Retired icon URLs that shipped in earlier <head>/manifest versions and are
 # still re-requested by crawlers. Redirect to the closest surviving icon so
 # they don't soft-404 into week-cached splash HTML. Explicit lines only — a
