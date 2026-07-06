@@ -232,8 +232,14 @@
 
 <body>
 
-  <h1 class="sr-only">Odd Essentials, LLC.</h1>
-  <p class="sr-only">Force multipliers for small businesses. Interactive ASCII splash for Odd Essentials — open source tools, apps, and incubatees.</p>
+  <!-- Main landmark: the page's primary content is the interactive ASCII cube
+       (rendered to the JS-appended <canvas role="img">). Its accessible text
+       equivalent — the heading + description — lives here so screen-reader
+       landmark navigation lands on a real <main>. -->
+  <main>
+    <h1 class="sr-only">Odd Essentials, LLC.</h1>
+    <p class="sr-only">Force multipliers for small businesses. Interactive ASCII splash for Odd Essentials — open source tools, apps, and incubatees.</p>
+  </main>
 
   <!-- ════════════════════════════════════════════
        TERMINAL NAV
