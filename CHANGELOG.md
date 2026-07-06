@@ -1,3 +1,10 @@
+## [1.21.2](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.1...v1.21.2) (2026-07-06)
+
+
+### Bug Fixes
+
+* **ci:** enforce campaign-page invariants + §VI budgets in validate.mjs; chain svgo into build ([1f4d1fe](https://github.com/oddessentials/oddessentials-splash/commit/1f4d1fecdb6b2dd953c67eceec261226c5394cd2)), closes [#53](https://github.com/oddessentials/oddessentials-splash/issues/53)
+
 ## [1.21.1](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.0...v1.21.1) (2026-07-06)
 
 
