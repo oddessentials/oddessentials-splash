@@ -1,3 +1,10 @@
+## [1.21.4](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.3...v1.21.4) (2026-07-06)
+
+
+### Bug Fixes
+
+* **headers:** allow Cloudflare Web Analytics beacon in CSP (constitution v1.4.1) ([810bfc7](https://github.com/oddessentials/oddessentials-splash/commit/810bfc7ae90dadc70106da92f4b9f08cd8c5ff23)), closes [#57](https://github.com/oddessentials/oddessentials-splash/issues/57)
+
 ## [1.21.3](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.2...v1.21.3) (2026-07-06)
 
 
