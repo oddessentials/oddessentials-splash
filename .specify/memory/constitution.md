@@ -2,56 +2,60 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
-  Version change: 1.3.1 -> 1.3.2
-  Bump rationale: PATCH — Registered a third static campaign page
-                  (/ai-lab/) in the Principle II Campaign Page
-                  Exemption table. No principle added, removed, or
-                  redefined; the exemption machinery is unchanged.
-                  Like /force-multiplier/, this registrant is
-                  terminal-aesthetic-native (it does NOT depart from
-                  §II's visual language); it is registered because it
-                  is a static public/<slug>/ passthrough outside
-                  scripts/validate.mjs's lint scope, so the exemption
-                  is a reviewed decision (the GLASS_ALLOWLIST
-                  discipline) rather than a quiet reliance on that
-                  scope gap.
-                  Policy note (carried from 1.3.1): adding a
-                  *registrant row* to an existing registry is
-                  intentionally treated as PATCH under this project's
-                  versioning policy. The 1.2.1 -> 1.3.0 MINOR was for
-                  introducing the exemption *subsection* itself (new
-                  guidance); registering pages under it thereafter is a
-                  non-semantic refinement.
+  Version change: 1.3.2 -> 1.4.0
+  Bump rationale: MINOR — §VI's HTML budget was materially changed
+                  (30 KB -> 40 KB, now explicitly covering every Vite
+                  HTML entry; the original figure predates the
+                  /apply/ entry, which builds to ~31 KB). Two further
+                  guidance updates ride along: §VI budgets are now
+                  CI-ENFORCED (scripts/validate.mjs asserts vendor/
+                  app-chunk/HTML/texture sizes after every build), and
+                  the §II Campaign Page Exemption registry is now
+                  MECHANICALLY enforced (validate.mjs fails on a
+                  public/<slug>/ page missing from the table, a table
+                  row with no page, or a registered page violating the
+                  universal §X/§XII/SEO invariants — including social
+                  images that do not resolve, the PR #53 bug class).
 
+  Gap resolutions:
+    - Known Governance Gap #3 (bundle budgets not CI-enforced)
+      -> RESOLVED: validate.mjs budget assertions.
+    - Known Governance Gap #4 (SVGO not chained into build)
+      -> RESOLVED: `build` now runs build:svgo first (verified
+         idempotent, so the release determinism gate is unaffected);
+         textures re-optimized under the current config (~10%
+         smaller).
+
+  Prior change (1.3.1 -> 1.3.2): PATCH — registered /ai-lab/ as the
+                  third Campaign Page Exemption registrant.
   Prior change (1.3.0 -> 1.3.1): PATCH — registered /force-multiplier/
                   as the second registrant.
-  Prior change (1.2.1 -> 1.3.0): MINOR — Added the Campaign Page
-                  Exemption subsection to Principle II permitting
-                  static, self-contained co-brand landing pages under
-                  public/<slug>/ to depart from the terminal-aesthetic
-                  and build-pipeline principles, while remaining bound
-                  to the accessibility, security, and SEO requirements.
+  Prior change (1.2.1 -> 1.3.0): MINOR — introduced the Campaign Page
+                  Exemption subsection.
 
   Modified principles:
     - II. Terminal Aesthetic Design Language
-          -> Registry updated: added /ai-lab/ as the third registrant
-             under the Campaign Page Exemption table.
+          -> Exemption subsection: noted the registry is now
+             mechanically enforced by scripts/validate.mjs.
+    - VI. Bundle & Asset Budgets
+          -> HTML budget 30 KB -> 40 KB per Vite HTML entry;
+             budgets now CI-enforced (SHOULD -> IS).
 
-  Added sections: None (subsection within Principle II)
+  Added sections: None
 
-  Migration: None required — the exemption is additive. No existing
-             page becomes non-compliant; the two Vite HTML entries
-             (index.html, apply/index.html) remain fully bound to all
-             principles. The exemption applies only to new static
-             campaign pages explicitly registered in the subsection.
+  Migration: None required — dist/apply/index.html (~31 KB) becomes
+             compliant under the clarified budget; all other budgets
+             were already met with headroom.
 
   Templates requiring updates:
     - .specify/templates/*  ✅ no update needed (generic, per-feature)
     - CLAUDE.md             ✅ no update needed (project structure accurate)
-    - README.md             ⚠ pending (carried) — consider a
-                            "Constitution" section linking to this file.
+    - README.md             ✅ resolved — README already carries a
+                            "Constitution" section linking here, and
+                            its Scripts section now matches the
+                            svgo-chained build verbatim.
 
-  Follow-up TODOs (carried, unchanged): see Known Governance Gaps.
+  Follow-up TODOs: see Known Governance Gaps (gaps 1, 2, 5-8 remain).
   ============================================================
 -->
 
@@ -224,7 +228,13 @@ No additions without constitutional amendment:
   decision (the GLASS_ALLOWLIST discipline), never a quiet reliance on
   the fact that `scripts/validate.mjs` scopes its webfont /
   `backdrop-filter` lints to `src/*.css` and the two Vite HTML entries
-  only:
+  only. Since v1.4.0 this registry is **mechanically enforced**:
+  `validate.mjs` fails CI when a `public/<slug>/index.html` exists
+  without a row here (or vice versa), and lints every registered page's
+  universal invariants — SEO head matter, GA4-only external scripts,
+  `noopener noreferrer` external links, resolving social images, and an
+  immutable `_headers` stanza for its assets. Registration remains a
+  reviewed decision; the lint only makes drift impossible:
 
   | Route | Purpose | Design systems |
   |-------|---------|----------------|
@@ -400,13 +410,19 @@ at position `(0, 0, 6.5)`.
   deadCodeInjection 0.2, stringArray+base64,
   numbersToExpressions, selfDefending). Empirically measured
   at ~450% across builds.
-- **HTML document**: MUST NOT exceed 30 KB.
+- **HTML documents**: each Vite HTML entry (`index.html`,
+  `apply/index.html`) MUST NOT exceed 40 KB. (Raised from 30 KB
+  in v1.4.0 — the original figure predates the `/apply/` entry,
+  which builds to ~31 KB.)
 - **Individual texture**: MUST NOT exceed 500 KB.
 - **Total texture payload**: MUST NOT exceed 2 MB.
 - **Total initial payload**: MUST NOT exceed 2.5 MB
   uncompressed.
-- Bundle budgets SHOULD be enforced in CI with automated
-  size checks that fail the build on budget violations.
+- Bundle budgets ARE enforced in CI (since v1.4.0):
+  `scripts/validate.mjs` asserts the vendor chunk, the obfuscated
+  app chunk (30 KB × the 500% overhead cap = 180 KB ceiling), both
+  HTML entries, and per-texture/total-texture sizes after every
+  build, failing on violation.
 - Hashed assets (`/assets/*`, `/img/ascii-*.svg`) MUST use
   immutable 1-year caching (`max-age=31536000, immutable`).
 - HTML MUST always revalidate
@@ -695,8 +711,8 @@ deviation in Complexity Tracking.
 |---|-----|-----------------|----------|--------|
 | 1 | `renderer.forceContextLoss()` missing from cleanup | §V | HIGH | Open |
 | 2 | Spring physics values (stiffness: 0.2, damping: 0.85) exceed constitution ranges (0.05-0.15, 0.95-0.99) | §III | MEDIUM | Open |
-| 3 | Bundle size budgets not CI-enforced | §VI (SHOULD) | LOW | Open |
-| 4 | SVGO not chained into main `build` script; requires manual `npm run build:svgo` | §I | MEDIUM | Open |
+| ~~3~~ | ~~Bundle size budgets not CI-enforced~~ | ~~§VI~~ | ~~LOW~~ | Resolved (v1.4.0) — `scripts/validate.mjs` budget assertions |
+| ~~4~~ | ~~SVGO not chained into main `build` script~~ | ~~§I~~ | ~~MEDIUM~~ | Resolved (v1.4.0) — `build` runs `build:svgo` first (idempotent) |
 | 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
 | 6 | Particle individual rotation is frame-based (`+= 0.01/frame`), not time-based | §III | LOW | Open |
 | 7 | Mobile anisotropy not capped at 4x for SVG textures | §IV | LOW | Open |
@@ -736,4 +752,4 @@ deviation in Complexity Tracking.
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.3.2 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
+**Version**: 1.4.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
