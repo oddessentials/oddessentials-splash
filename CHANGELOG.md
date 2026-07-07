@@ -1,3 +1,10 @@
+## [1.21.7](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.6...v1.21.7) (2026-07-07)
+
+
+### Bug Fixes
+
+* **webgl:** give ascii SVGs intrinsic width/height so the splash cube renders ([26cff84](https://github.com/oddessentials/oddessentials-splash/commit/26cff848a6547a15795efbe62613b4ff6f9aed53))
+
 ## [1.21.6](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.5...v1.21.6) (2026-07-06)
 
 
