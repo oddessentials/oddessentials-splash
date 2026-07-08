@@ -1,0 +1,33 @@
+# Dependabot — automated dependency-update PRs.
+#
+# Conservative cadence to keep the pile small: weekly, with minor/patch bumps
+# grouped into a single PR so review stays batched. Major bumps still arrive as
+# their own PRs for deliberate review. Note §VIII caps runtime deps at one
+# (`three`), so npm updates here are almost entirely devDependencies.
+#
+# Commit prefixes are chosen so these bumps do NOT trigger a semantic-release
+# version/deploy on their own (chore/ci are non-releasing); a human still cuts
+# releases via feat/fix commits.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"
