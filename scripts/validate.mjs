@@ -20,7 +20,8 @@
  *           in the constitution's §II exemption table (and vice versa) and
  *           keep the universal invariants: SEO head matter, GA4-only external
  *           scripts, noopener/noreferrer external links, resolving social
- *           images, and an immutable _headers stanza for its assets
+ *           images, an immutable _headers stanza for its assets, and
+ *           discoverability (its route present in sitemap.xml and llms.txt)
  */
 
 import fs from "fs";
@@ -255,6 +256,12 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
   const headersContent = fs.existsSync("public/_headers") ? fs.readFileSync("public/_headers", "utf8") : "";
   const headerStanzas = headersContent.split(/\n\s*\n/);
 
+  // Discoverability sources — a registered campaign route must be listed in
+  // both so crawlers and LLMs can find it (a page shipped but never linked
+  // from sitemap.xml/llms.txt is invisible drift the §II registry won't catch).
+  const sitemapContent = fs.existsSync("public/sitemap.xml") ? fs.readFileSync("public/sitemap.xml", "utf8") : "";
+  const llmsContent = fs.existsSync("public/llms.txt") ? fs.readFileSync("public/llms.txt", "utf8") : "";
+
   for (const slug of pages) {
     const file = `public/${slug}/index.html`;
     const html = fs.readFileSync(file, "utf8");
@@ -307,6 +314,11 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
         problems.push(`/${slug}/assets/* stanza must detach (! Cache-Control) and set immutable caching`);
       }
     }
+
+    // Discoverability: the route must appear in sitemap.xml (<loc>) and llms.txt.
+    const route = `${ORIGIN}/${slug}/`;
+    if (!sitemapContent.includes(`<loc>${route}</loc>`)) problems.push(`route ${route} missing from public/sitemap.xml`);
+    if (!llmsContent.includes(route)) problems.push(`route ${route} missing from public/llms.txt`);
 
     for (const p of problems) {
       fail(`LINT FAILURE (campaign pages): ${file} — ${p}`);
