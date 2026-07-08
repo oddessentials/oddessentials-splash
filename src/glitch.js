@@ -49,15 +49,20 @@ if (container) {
   const noiseCanvas = document.createElement("canvas");
   noiseCanvas.width = noiseCanvas.height = NOISE_TEX_SIZE;
   const noiseCtx = noiseCanvas.getContext("2d");
-  const noiseData = noiseCtx.createImageData(NOISE_TEX_SIZE, NOISE_TEX_SIZE);
-  for (let i = 0; i < noiseData.data.length; i += 4) {
-    const v = Math.random() * 255;
-    noiseData.data[i] = v;
-    noiseData.data[i + 1] = v;
-    noiseData.data[i + 2] = v;
-    noiseData.data[i + 3] = 255;
+  // A null 2D context (canvas unsupported, or too many live contexts) must not
+  // throw during module init — the glitch easter-egg degrades to its inert CSS
+  // pixels instead. Guarded here and at the hover-render entry point below.
+  if (noiseCtx) {
+    const noiseData = noiseCtx.createImageData(NOISE_TEX_SIZE, NOISE_TEX_SIZE);
+    for (let i = 0; i < noiseData.data.length; i += 4) {
+      const v = Math.random() * 255;
+      noiseData.data[i] = v;
+      noiseData.data[i + 1] = v;
+      noiseData.data[i + 2] = v;
+      noiseData.data[i + 3] = 255;
+    }
+    noiseCtx.putImageData(noiseData, 0, 0);
   }
-  noiseCtx.putImageData(noiseData, 0, 0);
 
   // ———————————————————————— BLOCK MAP (asymmetric pixel corruption) ————————————————————————
   const blockOrder = new Uint16Array(BLOCK_GRID * BLOCK_GRID).fill(0xffff);
@@ -210,6 +215,7 @@ if (container) {
 
   // ———————————————————————— HOVER RENDERING ————————————————————————
   function renderHoverFrame() {
+    if (!hoverCtx) return; // null 2D context — skip hover rendering (see noiseCtx guard)
     if (glitchState !== "enhanced" && glitchState !== "holding") return;
 
     const t = performance.now() * 0.001;
