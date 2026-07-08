@@ -130,7 +130,7 @@ jobs:
       # 4) SEMANTIC-RELEASE — decides if there is a new release
       - name: Run semantic-release
         id: semantic
-        uses: cycjimmy/semantic-release-action@v4
+        uses: cycjimmy/semantic-release-action@v6
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
