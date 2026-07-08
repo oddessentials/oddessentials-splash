@@ -1,3 +1,11 @@
+## [1.21.8](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.7...v1.21.8) (2026-07-08)
+
+
+### Bug Fixes
+
+* **cache:** serve ASCII cube SVGs with revalidation, not immutable ([5b1611d](https://github.com/oddessentials/oddessentials-splash/commit/5b1611dcf7ea23909825fb4968c78620bfd25ceb))
+* **glitch:** null-guard canvas 2D context creation ([ce3f503](https://github.com/oddessentials/oddessentials-splash/commit/ce3f503b078163db0488b47712251be5bdb2f294)), closes [#33](https://github.com/oddessentials/oddessentials-splash/issues/33)
+
 ## [1.21.7](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.6...v1.21.7) (2026-07-07)
 
 
