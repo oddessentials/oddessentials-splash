@@ -1,0 +1,43 @@
+# Dependabot — automated dependency-update PRs.
+#
+# Conservative cadence to keep the pile small: weekly, with minor/patch bumps
+# grouped into a single PR so review stays batched. Major bumps still arrive as
+# their own PRs for deliberate review. Note §VIII caps runtime deps at one
+# (`three`), so npm updates here are almost entirely devDependencies.
+#
+# Commit prefixes are chosen so these bumps do NOT trigger a semantic-release
+# version/deploy on their own (chore/ci are non-releasing); a human still cuts
+# releases via feat/fix commits.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      minor-and-patch:
+        update-types:
+          - "minor"
+          - "patch"
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    ignore:
+      # These majors require Node >=22.14; the repo is on Node 20 (.nvmrc,
+      # ci.yml, release.yml, constitution §I), so a v25/v12/v13 bump would open
+      # a guaranteed-CI-failing PR. Revisit together with a Node 20->22 move.
+      - dependency-name: "semantic-release"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@semantic-release/github"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@semantic-release/npm"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "ci(deps)"
