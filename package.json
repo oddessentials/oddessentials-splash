@@ -33,11 +33,11 @@
     "@semantic-release/npm": "^12.0.2",
     "javascript-obfuscator": "^4.1.0",
     "semantic-release": "^24.2.9",
-    "svgo": "^4.0.0",
-    "terser": "^5.44.1",
+    "svgo": "^4.0.2",
+    "terser": "^5.49.1",
     "vite": "^7.2.4"
   },
   "dependencies": {
-    "three": "^0.181.2"
+    "three": "^0.185.1"
   }
 }
