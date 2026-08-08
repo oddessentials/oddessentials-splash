@@ -1,3 +1,12 @@
+## [1.21.9](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.8...v1.21.9) (2026-08-08)
+
+
+### Bug Fixes
+
+* add 512px and maskable icons to the PWA manifest ([cc320ed](https://github.com/oddessentials/oddessentials-splash/commit/cc320edd60acef9627ed2651dfc75d75bcd52b59))
+* **nav:** update Odd Essentials nav icon to the new oddessentials.com mark ([7738bd9](https://github.com/oddessentials/oddessentials-splash/commit/7738bd986f0d19df1276a2810a00f59829009abf))
+* refresh site favicon set with new OE archive mark ([8a57363](https://github.com/oddessentials/oddessentials-splash/commit/8a573639f3d76bb6346f440827d9e3f1b964a567))
+
 ## [1.21.8](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.7...v1.21.8) (2026-07-08)
 
 
