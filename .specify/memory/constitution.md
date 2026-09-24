@@ -129,8 +129,7 @@
 - Obfuscation MUST target only the application chunk, never
   vendor dependencies. The vendor chunk contains Three.js core
   and approved post-processing passes only.
-- Manual chunks: `vendor` (Three.js core + EffectComposer +
-  RenderPass + UnrealBloomPass) and `app` (index). Output MUST
+- Manual chunks: `vendor` and `app`. Output MUST
   be exactly 2 JS chunks + >=1 CSS file.
 - `sourcemap: false` in production builds.
 
@@ -197,17 +196,6 @@ No additions without constitutional amendment:
 |-------|-------|-------|
 | `--elastic-ease-out` | `linear(0, 0.2178 4.15%, 0.4487 8.52%, 0.7111 13.36%, 0.8557 16.42%, 0.9705 19.93%, 1.0294 22.42%, 1.0722 25.34%, 1.0936 27.46%, 1.1 30.08%, 1.0918 32.52%, 1.0676 36.18%, 1.0188 43.34%, 0.998 50.28%, 1.0042 59.04%, 1.0052 68.7%, 1.0014 83.82%, 1)` | Entry animations (overshoots to 1.1 at ~30%, settles by ~84%) |
 | `--smooth-ease` | `cubic-bezier(.32, .72, 0, 1)` | State changes (aggressive ease-out) |
-
-#### Z-Index Scale
-
-| Value | Element | Role |
-|-------|---------|------|
-| `1` | `.nav-link-text` | Text above hover gradient |
-| `10` | `.nav-panel::after` | Scanline overlay |
-| `100` | `.loading` | Loading overlay |
-| `150` | `.keyboard-legend` | Keyboard shortcuts legend |
-| `190` | `.nav-panel` | Navigation panel |
-| `200` | `.nav-trigger` | Trigger button (highest) |
 
 #### CSS Architecture
 
@@ -464,8 +452,7 @@ at position `(0, 0, 6.5)`.
   NOT exceed 500% of the minified size (~6x). This reflects the
   aggressive obfuscation profile (controlFlowFlattening 0.85,
   deadCodeInjection 0.2, stringArray+base64,
-  numbersToExpressions, selfDefending). Empirically measured
-  at ~450% across builds.
+  numbersToExpressions, selfDefending).
 - **HTML documents**: each Vite HTML entry (`index.html`,
   `apply/index.html`) MUST NOT exceed 40 KB. (Raised from 30 KB
   in v1.4.0 — the original figure predates the `/apply/` entry,
@@ -479,7 +466,7 @@ at position `(0, 0, 6.5)`.
   app chunk (30 KB × the 500% overhead cap = 180 KB ceiling), both
   HTML entries, and per-texture/total-texture sizes after every
   build, failing on violation.
-- Hashed assets (`/assets/*`, `/img/ascii-*.svg`) MUST use
+- Hashed assets (`/assets/*`) MUST use
   immutable 1-year caching (`max-age=31536000, immutable`).
 - HTML MUST always revalidate
   (`max-age=0, must-revalidate`).
@@ -544,11 +531,6 @@ at position `(0, 0, 6.5)`.
 
 - Modules communicate exclusively through `CustomEvent`
   dispatch on `document`. No shared state objects.
-- Defined events:
-  - `keyboard-action`: dispatched by `keyboard.js`, consumed
-    by `main.js` and `nav.js`.
-  - `nav-state-change`: dispatched by `nav.js`, consumed by
-    `main.js` and `keyboard.js`.
 - Adding new cross-module events requires documenting the
   event name, payload shape, dispatcher, and consumers in
   this section.

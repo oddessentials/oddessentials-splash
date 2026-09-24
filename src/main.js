@@ -101,7 +101,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
   const loader = new THREE.TextureLoader();
 
-  // ———————————————————————— STATIC CANVAS TEXTURES (BEST VERSION) ————————————————————————
+  // ———————————————————————— STATIC CANVAS TEXTURES ————————————————————————
   function createStaticCanvasTexture(canvas) {
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -143,7 +143,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     return c;
   }
 
-  // ←←← THIS WAS MISSING ←←←
   const goldenTexts = ["φ = 1.618…", "Ri = Ro / φ", "S = Ro / φ²"];
 
   const digit0Tex = createStaticCanvasTexture(makeDigitCanvas("0"));
@@ -467,7 +466,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           p.position.multiplyScalar(0.1);
         }
 
-        p.rotation.z += 0.01; // ← 100% safe + beautiful
+        p.rotation.z += 0.01;
       });
 
       particles.rotation.y = elapsed * 0.03;
