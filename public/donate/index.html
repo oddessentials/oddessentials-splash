@@ -307,6 +307,14 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
 }
 .amount::before { content: ""; position: absolute; inset: 0; background: var(--scanline); pointer-events: none; }
 
+.amount .art {
+  position: relative;
+  z-index: 1;
+  width: 104px;
+  height: 104px;
+  display: block;
+}
+
 .amount .val {
   position: relative;
   z-index: 1;
@@ -354,6 +362,7 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
   transition: color var(--dur-small) var(--smooth-ease),
               border-color var(--dur-small) var(--smooth-ease);
 }
+.custom .art-sm { width: 40px; height: 40px; display: block; flex-shrink: 0; }
 .custom:hover, .custom:focus-visible { color: var(--white-bright); border-color: var(--green); }
 .custom:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
@@ -445,7 +454,8 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
   .lede { font-size: var(--fs-md); }
   .amounts { grid-template-columns: 1fr; gap: var(--sp-3); margin-top: var(--sp-7); }
   .amount { min-height: var(--tap-min); flex-direction: row; justify-content: space-between; padding: var(--sp-4) var(--sp-5); }
-  .amount .val { font-size: var(--fs-xl); }
+  .amount .val { font-size: var(--fs-xl); margin-right: auto; margin-left: var(--sp-3); }
+  .amount .art { width: 44px; height: 44px; }
   .meta { justify-content: center; text-align: center; }
 }
 
@@ -495,38 +505,40 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
 
     <h2 class="sr-only">Choose an amount</h2>
 
-    <!-- PLACEHOLDER hrefs: replace each with the real Stripe Payment Link
-         before this page ships, or the buttons lead nowhere. -->
     <div class="amounts">
       <a class="amount reveal" style="animation-delay:180ms"
-         href="https://buy.stripe.com/REPLACE-WITH-5-USD-LINK"
+         href="https://buy.stripe.com/00w7sLdvoauY72N1AN7g400"
          data-amount="5" data-tier="one-beer"
          aria-label="Send 5 dollars — one beer">
+        <img class="art" src="/donate/assets/01-beer.svg" alt="" width="104" height="104" decoding="async">
         <span class="val">$5</span>
         <span class="what">one beer</span>
       </a>
 
       <a class="amount mid reveal" style="animation-delay:220ms"
-         href="https://buy.stripe.com/REPLACE-WITH-15-USD-LINK"
+         href="https://buy.stripe.com/bJedR91MGgTm3QB6V77g401"
          data-amount="15" data-tier="a-round"
          aria-label="Send 15 dollars — a round">
+        <img class="art" src="/donate/assets/02-round.svg" alt="" width="104" height="104" decoding="async">
         <span class="val">$15</span>
         <span class="what">a round</span>
       </a>
 
       <a class="amount reveal" style="animation-delay:260ms"
-         href="https://buy.stripe.com/REPLACE-WITH-50-USD-LINK"
+         href="https://buy.stripe.com/dRm3cvfDw5aE4UF2ER7g402"
          data-amount="50" data-tier="bar-tab"
          aria-label="Send 50 dollars — the bar tab">
+        <img class="art" src="/donate/assets/03-tab.svg" alt="" width="104" height="104" decoding="async">
         <span class="val">$50</span>
         <span class="what">the bar tab</span>
       </a>
     </div>
 
     <a class="custom reveal" style="animation-delay:300ms"
-       href="https://buy.stripe.com/REPLACE-WITH-CUSTOM-AMOUNT-LINK"
+       href="https://buy.stripe.com/14A8wP770dHabj393f7g403"
        data-tier="custom"
        aria-label="Choose your own amount">
+      <img class="art-sm" src="/donate/assets/04-your-amount.svg" alt="" width="40" height="40" decoding="async">
       <span aria-hidden="true">&gt;</span> name your own amount
     </a>
 

@@ -282,6 +282,9 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
     if (!canonical) problems.push("missing canonical link");
     else if (canonical[1] !== expectedCanonical) problems.push(`canonical is ${canonical[1]}, expected ${expectedCanonical}`);
     if (!/<script\s+type="application\/ld\+json">/i.test(html)) problems.push("missing JSON-LD structured data");
+    // A live button that goes nowhere is worse than no button: fail on any
+    // REPLACE-WITH-… token left behind while a payment link was pending.
+    if (/REPLACE[-_]WITH/i.test(html)) problems.push("contains an unreplaced REPLACE-WITH placeholder");
     problems.push(...imageRefViolations(file, html).map(v => v.replace(`${file}: `, "")));
 
     // §XII: external scripts — GA4 only

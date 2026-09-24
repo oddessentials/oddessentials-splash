@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200">
+
+<g transform="translate(549.2,659.5) rotate(0)"><path d="M115.35,-62.63 A105.00,105.00 0 1 1 115.35,132.63" fill="none" stroke="#b8761a" stroke-width="56.00"/><path d="M-140.00,-192.50 H140.00 A21.00,21.00 0 0 1 161.00,-171.50 V192.50 A70.00,70.00 0 0 1 91.00,262.50 H-91.00 A70.00,70.00 0 0 1 -161.00,192.50 V-171.50 A21.00,21.00 0 0 1 -140.00,-192.50 Z" fill="#e39a22"/><svg x="-98.0" y="-38.5" width="196.0" height="196.0" viewBox="0 0 298.50753 298.50753">
+  <g transform="rotate(45,220.16924,149.25377)"><g transform="matrix(0,1,1,0,70.024426,29.573577)">
+    <circle cx="100" cy="100" r="80.901703" fill="none" stroke="#fbf3e2" stroke-width="38.1966"/>
+    <rect x="80.901703" y="0" width="38.196602" height="200" fill="#fbf3e2"/>
+    <rect x="119.0983" y="161.80341" width="161.80341" height="38.196602" fill="#fbf3e2"/>
+    <rect x="119.0983" y="80.901703" width="161.80341" height="38.196602" fill="#fbf3e2"/>
+    <rect x="119.0983" y="0" width="161.80341" height="38.196602" fill="#fbf3e2"/>
+  </g></g></svg><g fill="#fbf3e2"><rect x="-185.50" y="-252.00" width="371.00" height="112.00" rx="35.00"/><circle cx="-98.00" cy="-252.00" r="80.50"/><circle cx="7.00" cy="-287.00" r="94.50"/><circle cx="115.50" cy="-245.00" r="73.50"/></g></g></svg>
