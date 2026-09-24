@@ -350,7 +350,7 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--sp-2);
+  gap: var(--sp-4);
   min-height: var(--tap-min);
   padding: var(--sp-3) var(--sp-4);
   color: var(--green-dim);
@@ -362,7 +362,7 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
   transition: color var(--dur-small) var(--smooth-ease),
               border-color var(--dur-small) var(--smooth-ease);
 }
-.custom .art-sm { width: 40px; height: 40px; display: block; flex-shrink: 0; }
+.custom .art-sm { width: 88px; height: 88px; display: block; flex-shrink: 0; }
 .custom:hover, .custom:focus-visible { color: var(--white-bright); border-color: var(--green); }
 .custom:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 
@@ -456,6 +456,8 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
   .amount { min-height: var(--tap-min); flex-direction: row; justify-content: space-between; padding: var(--sp-4) var(--sp-5); }
   .amount .val { font-size: var(--fs-xl); margin-right: auto; margin-left: var(--sp-3); }
   .amount .art { width: 44px; height: 44px; }
+  .custom .art-sm { width: 64px; height: 64px; }
+  .custom { gap: var(--sp-3); }
   .meta { justify-content: center; text-align: center; }
 }
 
@@ -538,7 +540,7 @@ h1 .green { color: var(--green); text-shadow: 0 0 18px rgba(0, 255, 0, 0.3); }
        href="https://buy.stripe.com/14A8wP770dHabj393f7g403"
        data-tier="custom"
        aria-label="Choose your own amount">
-      <img class="art-sm" src="/donate/assets/04-your-amount.svg" alt="" width="40" height="40" decoding="async">
+      <img class="art-sm" src="/donate/assets/04-your-amount.svg" alt="" width="88" height="88" decoding="async">
       <span aria-hidden="true">&gt;</span> name your own amount
     </a>
 

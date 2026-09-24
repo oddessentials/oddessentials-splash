@@ -7,9 +7,10 @@
   Social share card generator for /donate/. Not shipped to production —
   rendered once and screenshotted at exactly 1200x630.
 
-  Self-contained: the OE token subset and terminal chrome it uses are
-  inlined verbatim, following the scripts/og-force-multiplier.html
-  precedent of a checked-in, reproducible generator.
+  Leads with the tap/pour tile (04-your-amount), pulled live from
+  public/donate/assets/ so the card cannot drift from the shipped art.
+  The tiles there have had their baked-in radial backgrounds stripped for
+  the page, so this card supplies its own.
 
   Regenerate (from the repo root):
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
@@ -32,6 +33,7 @@
     --white: #e0e0e0;
     --white-bright: #ffffff;
     --border: rgba(0, 255, 0, 0.25);
+    --amber: #e39a22;
     --font-mono: 'Courier New', Consolas, monospace;
     --scanline: repeating-linear-gradient(
       0deg, transparent, transparent 2px,
@@ -53,6 +55,16 @@
 
   .card { position: relative; width: 1200px; height: 630px; }
 
+  /* soft phosphor pool behind the tap, replacing the tile's stripped bg */
+  .glow {
+    position: absolute;
+    left: 40px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    background: radial-gradient(circle at 50% 50%, rgba(227, 154, 34, 0.16) 0%, rgba(6, 32, 6, 0.55) 42%, transparent 70%);
+    z-index: 1;
+  }
+
   .scanline { position: absolute; inset: 0; background: var(--scanline); z-index: 10; }
 
   .frame { position: absolute; inset: 28px; border: 1px solid var(--border); z-index: 2; }
@@ -67,62 +79,63 @@
   .frame > i::before { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
   .frame > i::after  { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
 
-  .corner { position: absolute; font-size: 19px; letter-spacing: 0.5px; z-index: 3; }
+  .corner { position: absolute; font-size: 19px; letter-spacing: 0.5px; z-index: 4; }
   .corner.tl { top: 62px; left: 66px; color: var(--green); }
   .corner.tr { top: 62px; right: 66px; color: var(--green-dim); }
   .corner.bl { bottom: 62px; left: 66px; color: var(--green-dim); }
   .corner.br { bottom: 62px; right: 66px; color: var(--white-bright); }
 
   .body {
-    position: absolute; inset: 0; z-index: 4;
-    display: flex; align-items: center; justify-content: center;
-    gap: 64px; padding: 0 104px;
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; align-items: center;
+    gap: 40px; padding: 0 76px 0 66px;
   }
 
-  .mug {
-    font-size: 22px;
-    line-height: 1.05;
-    color: var(--green);
-    white-space: pre;
-    text-shadow: 0 0 18px rgba(0, 255, 0, 0.4);
-    flex-shrink: 0;
-  }
+  .tap { width: 440px; height: 440px; flex-shrink: 0; display: block; }
 
-  .copy { max-width: 600px; }
+  .copy { flex: 1; }
 
   h1 {
-    font-size: 66px;
-    line-height: 1.05;
+    font-size: 62px;
+    line-height: 1.04;
     font-weight: 400;
     letter-spacing: -1.5px;
     color: var(--white-bright);
-    margin-bottom: 26px;
+    margin-bottom: 24px;
   }
   h1 .green { color: var(--green); text-shadow: 0 0 26px rgba(0, 255, 0, 0.35); }
 
   .lede {
-    font-size: 24px;
+    font-size: 23px;
     line-height: 1.45;
     color: var(--white);
-    margin-bottom: 34px;
+    margin-bottom: 32px;
+    max-width: 30ch;
   }
 
-  .tiers { display: flex; gap: 14px; }
+  .tiers { display: flex; gap: 13px; align-items: center; }
   .tier {
     border: 1px solid var(--border);
     border-radius: 4px;
     background: var(--black);
-    padding: 14px 26px;
-    font-size: 28px;
+    padding: 13px 24px;
+    font-size: 27px;
     color: var(--green);
     letter-spacing: -0.5px;
     box-shadow: 0 0 14px rgba(0, 255, 0, 0.1);
   }
   .tier.mid { border-color: var(--green-035); background: var(--green-subtle); }
+  .tier.any {
+    border-style: dashed;
+    color: var(--amber);
+    border-color: rgba(227, 154, 34, 0.55);
+    box-shadow: 0 0 16px rgba(227, 154, 34, 0.12);
+  }
 </style>
 </head>
 <body>
   <div class="card">
+    <div class="glow"></div>
     <div class="frame"><i></i></div>
 
     <div class="corner tl">&lt; oddessentials ~/tipjar</div>
@@ -131,22 +144,16 @@
     <div class="corner br">oddessentials.ai/donate</div>
 
     <div class="body">
-      <div class="mug">  ,---------.
-  |~ ~ ~ ~ ~|
-  |~~~~~~~~~|---.
-  |:::::::::|   |
-  |:::::::::|   |
-  |:::::::::|   |
-  |:::::::::|---'
-  `---------'</div>
+      <img class="tap" src="../public/donate/assets/04-your-amount.svg" alt="">
 
       <div class="copy">
         <h1>buy the lab a <span class="green">beer</span></h1>
-        <p class="lede">The open-source tools are free, and they stay free. If one saved you an afternoon, this is the tip jar.</p>
+        <p class="lede">The open-source tools are free, and they stay free. Pour what it was worth.</p>
         <div class="tiers">
           <span class="tier">$5</span>
           <span class="tier mid">$15</span>
           <span class="tier">$50</span>
+          <span class="tier any">any</span>
         </div>
       </div>
     </div>
