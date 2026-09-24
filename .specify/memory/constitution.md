@@ -275,6 +275,7 @@ No additions without constitutional amendment:
   |-------|---------|----------------|
   | `/forged/` | "Forged at the Lab" — Schuylkill Hub as the incubator's flagship shipped case study, leading to `/apply/`. | Schuylkill Hub (bone/brass/Fraunces gazette) × Odd Essentials (black/green/monospace terminal) |
   | `/force-multiplier/` | "Force Multiplier" — a dictionary entry defining the term across three senses, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
+  | `/donate/` | "Buy the Lab a Beer" — a tip jar for the free and open-source tools, resolving to Stripe-hosted checkout. One-time only. No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
   | `/ai-lab/` | "What Is an AI Lab?" — a system console defining the AI lab (short + detailed answer) and inventorying the lab's five hardware nodes, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
 
 ### III. Animation & Performance Excellence
@@ -701,7 +702,9 @@ These automated checks MUST pass in CI:
   it prevents production debugging. If error monitoring is
   added in the future, this setting MUST be reconsidered.
 - All external links MUST use `target="_blank"` with
-  `rel="noopener noreferrer"`.
+  `rel="noopener noreferrer"` — except hosted-checkout destinations, which
+  MUST navigate in the same tab (a new tab strands the post-payment redirect,
+  and same-tab navigation creates no opener). Allowlisted in `validate.mjs`.
 - Environment secrets (API tokens, webhook URLs) MUST be
   managed via GitHub Actions secrets, never committed to the
   repository. `.gitignore` MUST exclude `.env*` files.

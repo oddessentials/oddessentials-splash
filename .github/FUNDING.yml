@@ -1,0 +1,3 @@
+# Points GitHub's "Sponsor" button at the central tip jar so every repo in the
+# org funnels to one page instead of a per-repo platform.
+custom: ["https://oddessentials.ai/donate/"]

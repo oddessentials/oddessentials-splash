@@ -12,6 +12,8 @@
 - [Force Multiplier](https://oddessentials.ai/force-multiplier/): Campaign page in the native Odd Essentials terminal aesthetic — a dictionary entry defining "force multiplier" across three senses, resolving to a single call to action: the incubation application.
 - [What Is an AI Lab?](https://oddessentials.ai/ai-lab/): Campaign page in the native terminal aesthetic — defines the AI lab (a dedicated digital workshop where AI is built, tested, and refined) and tours the Odd Essentials lab's five hardware nodes: command center (Mac Mini), heavy lifters (two high-performance PCs), mobile proving grounds (iPad/iPhone/Android), the vault (NAS), and the nervous system (secure network routing). Leads to the incubation application.
 
+- [Buy the Lab a Beer](https://oddessentials.ai/donate/): Tip jar for the free and open-source tools Odd Essentials publishes. One-time contributions of $5, $15, $50 or a custom amount, processed by Stripe. Odd Essentials is an LLC, not a charity, so contributions are not tax-deductible and buy no goods or services.
+
 ## Incubatees & apps
 
 - [Schuylkill Hub](https://schuylkillhub.com): Structured local research and discovery platform — AI-ready websites, local SEO, structured data, business profile cleanup.

@@ -191,6 +191,13 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
   const ORIGIN = "https://oddessentials.ai";
   const INTERNAL_HOSTS = new Set(["oddessentials.ai", "www.oddessentials.ai"]);
   const ALLOWED_EXTERNAL_SCRIPT_HOSTS = new Set(["www.googletagmanager.com"]);
+  // Hosted-checkout destinations navigate in the SAME tab. Opening a payment
+  // flow in a new tab strands the provider's post-payment redirect there and
+  // leaves the original tab looking unpaid. A same-tab navigation creates no
+  // opener relationship, so the noopener protection §XII's rule exists for is
+  // moot by construction. Each host is a reviewed entry (GLASS_ALLOWLIST
+  // discipline) and is held to the INVERSE rule below: it must carry no target.
+  const SAME_TAB_EXTERNAL_HOSTS = new Set(["buy.stripe.com"]);
 
   function fileExistsCaseSensitive(relPath) {
     const dir = path.dirname(relPath);
@@ -296,6 +303,12 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
       if (!/^https?:\/\//i.test(href)) continue;
       const host = new URL(href).hostname;
       if (INTERNAL_HOSTS.has(host)) continue;
+      if (SAME_TAB_EXTERNAL_HOSTS.has(host)) {
+        if (/\btarget=/i.test(tag)) {
+          problems.push(`checkout link to ${host} must navigate in the same tab — remove target (§XII)`);
+        }
+        continue;
+      }
       const relM = /\brel=(?:"([^"]*)"|'([^']*)')/i.exec(tag);
       const rel = relM ? (relM[1] !== undefined ? relM[1] : relM[2]) : "";
       if (!/\btarget="_blank"/i.test(tag) || !/\bnoopener\b/i.test(rel) || !/\bnoreferrer\b/i.test(rel)) {
