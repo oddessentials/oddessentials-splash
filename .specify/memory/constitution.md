@@ -129,8 +129,7 @@
 - Obfuscation MUST target only the application chunk, never
   vendor dependencies. The vendor chunk contains Three.js core
   and approved post-processing passes only.
-- Manual chunks: `vendor` and `app`. Output MUST
-  be exactly 2 JS chunks + >=1 CSS file.
+- Manual chunks: `vendor` and `app`.
 - `sourcemap: false` in production builds.
 
 ### II. Terminal Aesthetic Design Language
@@ -597,7 +596,6 @@ These automated checks MUST pass in CI:
 
 | Gate | Workflow | Description |
 |------|----------|-------------|
-| Chunk structure | ci.yml, release.yml | Exactly 2 JS chunks (vendor + app) and >=1 CSS |
 | Caching headers | ci.yml, release.yml | `_headers` contains immutable for `/assets/*` |
 | `backdrop-filter` ban | ci.yml, release.yml | Grep across `src/*.css` and `index.html` |
 | Webfont ban | ci.yml, release.yml | Grep for `@font-face`, font CDN URLs |
@@ -756,8 +754,6 @@ deviation in Complexity Tracking.
 | ~~3~~ | ~~Bundle size budgets not CI-enforced~~ | ~~§VI~~ | ~~LOW~~ | Resolved (v1.4.0) — `scripts/validate.mjs` budget assertions |
 | ~~4~~ | ~~SVGO not chained into main `build` script~~ | ~~§I~~ | ~~MEDIUM~~ | Resolved (v1.4.0) — `build` runs `build:svgo` first (idempotent) |
 | 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
-| 6 | Particle individual rotation is frame-based (`+= 0.01/frame`), not time-based | §III | LOW | Open |
-| 7 | Mobile anisotropy not capped at 4x for SVG textures | §IV | LOW | Open |
 | ~~8~~ | ~~Golden ratio canvas font uses Times New Roman serif instead of monospace~~ | ~~§II~~ | ~~LOW~~ | Resolved (v1.5.0) — documented as an intentional WebGL-texture exemption in §II; visual unchanged (serif follows scientific-typesetting convention) |
 | ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved (v1.5.0) — CLAUDE.md authored and committed this cycle (previously referenced but absent + `.gitignore`-excluded) |
 

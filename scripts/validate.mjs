@@ -401,6 +401,57 @@ if (lintOnly) {
   console.log(`Chunk structure assertion PASSED: JS=${jsRefs.join(", ")} CSS=${cssRefs.join(", ")}`);
 })();
 
+// ── App chunk inventory (FR-009's blind spot) ─────────────────
+// FR-009 above only inspects dist/index.html, so a third shared chunk or a
+// split /apply/ entry passes it untouched. Assert the whole emitted JS set and
+// the apply entry's references: exactly one vendor-, index- and apply- chunk,
+// nothing else, and /apply/ pulling its own chunk with no vendor.
+(function assertAppChunkInventory() {
+  const EXPECTED = ["vendor", "index", "apply"];
+  let invFailed = false;
+
+  const js = (fs.existsSync("dist/assets") ? fs.readdirSync("dist/assets") : []).filter(f => f.endsWith(".js"));
+  const seen = new Map(EXPECTED.map(p => [p, []]));
+  for (const f of js) {
+    const m = /^(vendor|index|apply)-[^.]+\.js$/.exec(f);
+    if (!m) {
+      fail(`INVENTORY ASSERTION FAILED: unexpected JS chunk dist/assets/${f} — a new chunk must be a reviewed decision (FR-009 counts only index.html references)`);
+      invFailed = true;
+      continue;
+    }
+    seen.get(m[1]).push(f);
+  }
+  for (const prefix of EXPECTED) {
+    const files = seen.get(prefix);
+    if (files.length !== 1) {
+      fail(`INVENTORY ASSERTION FAILED: expected exactly 1 ${prefix}-*.js chunk, found ${files.length}${files.length ? `: ${files.join(", ")}` : ""}`);
+      invFailed = true;
+    }
+  }
+
+  const applyEntry = "dist/apply/index.html";
+  if (!fs.existsSync(applyEntry)) {
+    fail(`INVENTORY ASSERTION FAILED: ${applyEntry} not found — run \`npm run build\` first`);
+    return;
+  }
+  const applyHtml = fs.readFileSync(applyEntry, "utf8");
+  const applyRefs = [];
+  for (const m of applyHtml.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (/^<link/i.test(tag) && !/\brel=(?:"modulepreload"|'modulepreload')/i.test(tag)) continue;
+    const attrM = /\b(?:src|href)=(?:"([^"]*)"|'([^']*)')/i.exec(tag);
+    if (!attrM) continue;
+    const url = attrM[1] !== undefined ? attrM[1] : attrM[2];
+    if (url && url.startsWith("/assets/") && url.endsWith(".js")) applyRefs.push(url);
+  }
+  if (applyRefs.length !== 1 || !applyRefs[0].split("/").pop().startsWith("apply-")) {
+    fail(`INVENTORY ASSERTION FAILED: ${applyEntry} must reference exactly 1 apply-*.js chunk and no vendor, found: ${applyRefs.join(", ") || "none"}`);
+    invFailed = true;
+  }
+
+  if (!invFailed) console.log(`App chunk inventory assertion PASSED: ${js.sort().join(", ")}; /apply/ -> ${applyRefs[0]}`);
+})();
+
 // ── §VI bundle & asset budgets (CI-enforced since constitution v1.4.0) ──
 // The app-chunk ceiling is post-obfuscation: 30 KB minified × the ≤500%
 // obfuscation overhead cap = 180 KB. The apply-* chunk has no §VI budget
