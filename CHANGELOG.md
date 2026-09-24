@@ -1,3 +1,17 @@
+# [1.22.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.9...v1.22.0) (2026-09-24)
+
+
+### Bug Fixes
+
+* frame-rate independent motion, anisotropy tiering, honoured preloads ([6b6d54f](https://github.com/oddessentials/oddessentials-splash/commit/6b6d54f7db08b2671577fc3d5d8e989f40dec9fa))
+
+
+### Features
+
+* **donate:** add /donate/ tip jar backed by Stripe Payment Links ([9a9975c](https://github.com/oddessentials/oddessentials-splash/commit/9a9975ca759713c8055e97faf7d4a0b786155acb))
+* **donate:** lead the social card with the tap, enlarge it on the page ([96148ee](https://github.com/oddessentials/oddessentials-splash/commit/96148ee03b605e76594450b2e73517876e2e21d6))
+* **donate:** wire live Stripe links and per-tier artwork ([2aa5286](https://github.com/oddessentials/oddessentials-splash/commit/2aa52861efa7b9945d30883ecf128e62aacb1869))
+
 ## [1.21.9](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.8...v1.21.9) (2026-08-08)
 
 
