@@ -129,9 +129,7 @@
 - Obfuscation MUST target only the application chunk, never
   vendor dependencies. The vendor chunk contains Three.js core
   and approved post-processing passes only.
-- Manual chunks: `vendor` (Three.js core + EffectComposer +
-  RenderPass + UnrealBloomPass) and `app` (index). Output MUST
-  be exactly 2 JS chunks + >=1 CSS file.
+- Manual chunks: `vendor` and `app`.
 - `sourcemap: false` in production builds.
 
 ### II. Terminal Aesthetic Design Language
@@ -197,17 +195,6 @@ No additions without constitutional amendment:
 |-------|-------|-------|
 | `--elastic-ease-out` | `linear(0, 0.2178 4.15%, 0.4487 8.52%, 0.7111 13.36%, 0.8557 16.42%, 0.9705 19.93%, 1.0294 22.42%, 1.0722 25.34%, 1.0936 27.46%, 1.1 30.08%, 1.0918 32.52%, 1.0676 36.18%, 1.0188 43.34%, 0.998 50.28%, 1.0042 59.04%, 1.0052 68.7%, 1.0014 83.82%, 1)` | Entry animations (overshoots to 1.1 at ~30%, settles by ~84%) |
 | `--smooth-ease` | `cubic-bezier(.32, .72, 0, 1)` | State changes (aggressive ease-out) |
-
-#### Z-Index Scale
-
-| Value | Element | Role |
-|-------|---------|------|
-| `1` | `.nav-link-text` | Text above hover gradient |
-| `10` | `.nav-panel::after` | Scanline overlay |
-| `100` | `.loading` | Loading overlay |
-| `150` | `.keyboard-legend` | Keyboard shortcuts legend |
-| `190` | `.nav-panel` | Navigation panel |
-| `200` | `.nav-trigger` | Trigger button (highest) |
 
 #### CSS Architecture
 
@@ -288,6 +275,7 @@ No additions without constitutional amendment:
   |-------|---------|----------------|
   | `/forged/` | "Forged at the Lab" — Schuylkill Hub as the incubator's flagship shipped case study, leading to `/apply/`. | Schuylkill Hub (bone/brass/Fraunces gazette) × Odd Essentials (black/green/monospace terminal) |
   | `/force-multiplier/` | "Force Multiplier" — a dictionary entry defining the term across three senses, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
+  | `/donate/` | "Buy the Lab a Beer" — a tip jar for the free and open-source tools, resolving to Stripe-hosted checkout. One-time only. No partner co-brand; names only Odd Essentials. | Odd Essentials terminal chrome (black/green/monospace) PLUS per-tier illustrations in amber/cream (`#e39a22`, `#b8761a`, `#fbf3e2`) — a real §II palette and image-icon departure, which this exemption permits. The same artwork is the product image on each Stripe checkout page, so the hand-off from page to payment is visually continuous. |
   | `/ai-lab/` | "What Is an AI Lab?" — a system console defining the AI lab (short + detailed answer) and inventorying the lab's five hardware nodes, resolving to a single call to action (`/apply/`). No partner co-brand; names only Odd Essentials. | Odd Essentials terminal (native) — black/green/monospace. Registered not for a design departure (there is none) but because it is a static `public/<slug>/` passthrough outside the `validate.mjs` lint scope. |
 
 ### III. Animation & Performance Excellence
@@ -464,8 +452,7 @@ at position `(0, 0, 6.5)`.
   NOT exceed 500% of the minified size (~6x). This reflects the
   aggressive obfuscation profile (controlFlowFlattening 0.85,
   deadCodeInjection 0.2, stringArray+base64,
-  numbersToExpressions, selfDefending). Empirically measured
-  at ~450% across builds.
+  numbersToExpressions, selfDefending).
 - **HTML documents**: each Vite HTML entry (`index.html`,
   `apply/index.html`) MUST NOT exceed 40 KB. (Raised from 30 KB
   in v1.4.0 — the original figure predates the `/apply/` entry,
@@ -479,7 +466,7 @@ at position `(0, 0, 6.5)`.
   app chunk (30 KB × the 500% overhead cap = 180 KB ceiling), both
   HTML entries, and per-texture/total-texture sizes after every
   build, failing on violation.
-- Hashed assets (`/assets/*`, `/img/ascii-*.svg`) MUST use
+- Hashed assets (`/assets/*`) MUST use
   immutable 1-year caching (`max-age=31536000, immutable`).
 - HTML MUST always revalidate
   (`max-age=0, must-revalidate`).
@@ -544,11 +531,6 @@ at position `(0, 0, 6.5)`.
 
 - Modules communicate exclusively through `CustomEvent`
   dispatch on `document`. No shared state objects.
-- Defined events:
-  - `keyboard-action`: dispatched by `keyboard.js`, consumed
-    by `main.js` and `nav.js`.
-  - `nav-state-change`: dispatched by `nav.js`, consumed by
-    `main.js` and `keyboard.js`.
 - Adding new cross-module events requires documenting the
   event name, payload shape, dispatcher, and consumers in
   this section.
@@ -615,7 +597,6 @@ These automated checks MUST pass in CI:
 
 | Gate | Workflow | Description |
 |------|----------|-------------|
-| Chunk structure | ci.yml, release.yml | Exactly 2 JS chunks (vendor + app) and >=1 CSS |
 | Caching headers | ci.yml, release.yml | `_headers` contains immutable for `/assets/*` |
 | `backdrop-filter` ban | ci.yml, release.yml | Grep across `src/*.css` and `index.html` |
 | Webfont ban | ci.yml, release.yml | Grep for `@font-face`, font CDN URLs |
@@ -721,7 +702,9 @@ These automated checks MUST pass in CI:
   it prevents production debugging. If error monitoring is
   added in the future, this setting MUST be reconsidered.
 - All external links MUST use `target="_blank"` with
-  `rel="noopener noreferrer"`.
+  `rel="noopener noreferrer"` — except hosted-checkout destinations, which
+  MUST navigate in the same tab (a new tab strands the post-payment redirect,
+  and same-tab navigation creates no opener). Allowlisted in `validate.mjs`.
 - Environment secrets (API tokens, webhook URLs) MUST be
   managed via GitHub Actions secrets, never committed to the
   repository. `.gitignore` MUST exclude `.env*` files.
@@ -774,8 +757,6 @@ deviation in Complexity Tracking.
 | ~~3~~ | ~~Bundle size budgets not CI-enforced~~ | ~~§VI~~ | ~~LOW~~ | Resolved (v1.4.0) — `scripts/validate.mjs` budget assertions |
 | ~~4~~ | ~~SVGO not chained into main `build` script~~ | ~~§I~~ | ~~MEDIUM~~ | Resolved (v1.4.0) — `build` runs `build:svgo` first (idempotent) |
 | 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
-| 6 | Particle individual rotation is frame-based (`+= 0.01/frame`), not time-based | §III | LOW | Open |
-| 7 | Mobile anisotropy not capped at 4x for SVG textures | §IV | LOW | Open |
 | ~~8~~ | ~~Golden ratio canvas font uses Times New Roman serif instead of monospace~~ | ~~§II~~ | ~~LOW~~ | Resolved (v1.5.0) — documented as an intentional WebGL-texture exemption in §II; visual unchanged (serif follows scientific-typesetting convention) |
 | ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved (v1.5.0) — CLAUDE.md authored and committed this cycle (previously referenced but absent + `.gitignore`-excluded) |
 

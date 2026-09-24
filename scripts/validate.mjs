@@ -191,6 +191,13 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
   const ORIGIN = "https://oddessentials.ai";
   const INTERNAL_HOSTS = new Set(["oddessentials.ai", "www.oddessentials.ai"]);
   const ALLOWED_EXTERNAL_SCRIPT_HOSTS = new Set(["www.googletagmanager.com"]);
+  // Hosted-checkout destinations navigate in the SAME tab. Opening a payment
+  // flow in a new tab strands the provider's post-payment redirect there and
+  // leaves the original tab looking unpaid. A same-tab navigation creates no
+  // opener relationship, so the noopener protection §XII's rule exists for is
+  // moot by construction. Each host is a reviewed entry (GLASS_ALLOWLIST
+  // discipline) and is held to the INVERSE rule below: it must carry no target.
+  const SAME_TAB_EXTERNAL_HOSTS = new Set(["buy.stripe.com"]);
 
   function fileExistsCaseSensitive(relPath) {
     const dir = path.dirname(relPath);
@@ -275,6 +282,9 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
     if (!canonical) problems.push("missing canonical link");
     else if (canonical[1] !== expectedCanonical) problems.push(`canonical is ${canonical[1]}, expected ${expectedCanonical}`);
     if (!/<script\s+type="application\/ld\+json">/i.test(html)) problems.push("missing JSON-LD structured data");
+    // A live button that goes nowhere is worse than no button: fail on any
+    // REPLACE-WITH-… token left behind while a payment link was pending.
+    if (/REPLACE[-_]WITH/i.test(html)) problems.push("contains an unreplaced REPLACE-WITH placeholder");
     problems.push(...imageRefViolations(file, html).map(v => v.replace(`${file}: `, "")));
 
     // §XII: external scripts — GA4 only
@@ -296,6 +306,12 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
       if (!/^https?:\/\//i.test(href)) continue;
       const host = new URL(href).hostname;
       if (INTERNAL_HOSTS.has(host)) continue;
+      if (SAME_TAB_EXTERNAL_HOSTS.has(host)) {
+        if (/\btarget=/i.test(tag)) {
+          problems.push(`checkout link to ${host} must navigate in the same tab — remove target (§XII)`);
+        }
+        continue;
+      }
       const relM = /\brel=(?:"([^"]*)"|'([^']*)')/i.exec(tag);
       const rel = relM ? (relM[1] !== undefined ? relM[1] : relM[2]) : "";
       if (!/\btarget="_blank"/i.test(tag) || !/\bnoopener\b/i.test(rel) || !/\bnoreferrer\b/i.test(rel)) {
@@ -399,6 +415,57 @@ if (lintOnly) {
   }
 
   console.log(`Chunk structure assertion PASSED: JS=${jsRefs.join(", ")} CSS=${cssRefs.join(", ")}`);
+})();
+
+// ── App chunk inventory (FR-009's blind spot) ─────────────────
+// FR-009 above only inspects dist/index.html, so a third shared chunk or a
+// split /apply/ entry passes it untouched. Assert the whole emitted JS set and
+// the apply entry's references: exactly one vendor-, index- and apply- chunk,
+// nothing else, and /apply/ pulling its own chunk with no vendor.
+(function assertAppChunkInventory() {
+  const EXPECTED = ["vendor", "index", "apply"];
+  let invFailed = false;
+
+  const js = (fs.existsSync("dist/assets") ? fs.readdirSync("dist/assets") : []).filter(f => f.endsWith(".js"));
+  const seen = new Map(EXPECTED.map(p => [p, []]));
+  for (const f of js) {
+    const m = /^(vendor|index|apply)-[^.]+\.js$/.exec(f);
+    if (!m) {
+      fail(`INVENTORY ASSERTION FAILED: unexpected JS chunk dist/assets/${f} — a new chunk must be a reviewed decision (FR-009 counts only index.html references)`);
+      invFailed = true;
+      continue;
+    }
+    seen.get(m[1]).push(f);
+  }
+  for (const prefix of EXPECTED) {
+    const files = seen.get(prefix);
+    if (files.length !== 1) {
+      fail(`INVENTORY ASSERTION FAILED: expected exactly 1 ${prefix}-*.js chunk, found ${files.length}${files.length ? `: ${files.join(", ")}` : ""}`);
+      invFailed = true;
+    }
+  }
+
+  const applyEntry = "dist/apply/index.html";
+  if (!fs.existsSync(applyEntry)) {
+    fail(`INVENTORY ASSERTION FAILED: ${applyEntry} not found — run \`npm run build\` first`);
+    return;
+  }
+  const applyHtml = fs.readFileSync(applyEntry, "utf8");
+  const applyRefs = [];
+  for (const m of applyHtml.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (/^<link/i.test(tag) && !/\brel=(?:"modulepreload"|'modulepreload')/i.test(tag)) continue;
+    const attrM = /\b(?:src|href)=(?:"([^"]*)"|'([^']*)')/i.exec(tag);
+    if (!attrM) continue;
+    const url = attrM[1] !== undefined ? attrM[1] : attrM[2];
+    if (url && url.startsWith("/assets/") && url.endsWith(".js")) applyRefs.push(url);
+  }
+  if (applyRefs.length !== 1 || !applyRefs[0].split("/").pop().startsWith("apply-")) {
+    fail(`INVENTORY ASSERTION FAILED: ${applyEntry} must reference exactly 1 apply-*.js chunk and no vendor, found: ${applyRefs.join(", ") || "none"}`);
+    invFailed = true;
+  }
+
+  if (!invFailed) console.log(`App chunk inventory assertion PASSED: ${js.sort().join(", ")}; /apply/ -> ${applyRefs[0]}`);
 })();
 
 // ── §VI bundle & asset budgets (CI-enforced since constitution v1.4.0) ──

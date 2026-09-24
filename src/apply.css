@@ -91,7 +91,7 @@ body.apply-page {
   padding-top: calc(12px + env(safe-area-inset-top));
   padding-left: calc(16px + env(safe-area-inset-left));
   padding-right: calc(16px + env(safe-area-inset-right));
-  background: rgba(0, 0, 0, 0.96); /* near-solid; blur filters are banned repo-wide (CI lint) */
+  background: rgba(0, 0, 0, 0.96);
   border-bottom: 1px solid var(--border);
 }
 
@@ -471,7 +471,7 @@ form.enhanced .branch[hidden] { display: none; }
   margin-top: 24px;
   padding: 12px 0;
   padding-bottom: calc(12px + env(safe-area-inset-bottom));
-  background: rgba(0, 0, 0, 0.96); /* near-solid; blur filters are banned repo-wide (CI lint) */
+  background: rgba(0, 0, 0, 0.96);
   border-top: 1px solid var(--border);
 }
 .actions-right { display: flex; gap: 10px; }

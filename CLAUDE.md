@@ -58,10 +58,8 @@ vite.config.mts         Two HTML entries; manualChunks → vendor (three + postp
 ## Build model (don't break these)
 
 - **Two Vite HTML entries**: `index.html` and `apply/index.html`.
-- **Exactly 2 JS chunks + ≥1 CSS**: `vendor-*` (Three.js + approved
-  postprocessing passes) and one app chunk. `modulePreload.polyfill` is **off**
-  on purpose — turning it on emits a 3rd shared chunk and breaks the FR-009
-  chunk assertion.
+- `modulePreload.polyfill` is **off** on purpose — turning it on emits a 3rd
+  shared chunk and breaks the FR-009 chunk assertion.
 - `obfuscate.mjs` runs after Vite and obfuscates the **app chunks** (never
   vendor), with a fixed seed for determinism. The splash `index-*` chunk is
   also **domain-locked** to `oddessentials.ai` / `www.oddessentials.ai`; the
@@ -151,7 +149,6 @@ for D1 ops commands and GA4 events.
 
 ## Known open gaps (constitution "Known Governance Gaps")
 
-Tracked, not surprises: **#5** no test framework (deferred); **#6**
-frame-based particle rotation; **#7** mobile anisotropy not capped at 4×.
+Tracked, not surprises: **#5** no test framework (deferred).
 Low-risk; touch only with a reason. (Gaps #1, #2, #8 were resolved in
 constitution v1.5.0 — see its gaps table.)

@@ -65,6 +65,9 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute('aria-label', 'Interactive rotating 3D ASCII cube');
 
+  const maxAniso = renderer.capabilities.getMaxAnisotropy();
+  const MAX_ANISOTROPY = isMobile ? Math.min(4, maxAniso) : maxAniso;
+
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(
@@ -101,14 +104,14 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
   const loader = new THREE.TextureLoader();
 
-  // ———————————————————————— STATIC CANVAS TEXTURES (BEST VERSION) ————————————————————————
+  // ———————————————————————— STATIC CANVAS TEXTURES ————————————————————————
   function createStaticCanvasTexture(canvas) {
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
     tex.minFilter = THREE.LinearFilter;
     tex.magFilter = THREE.LinearFilter;
     tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    tex.anisotropy = MAX_ANISOTROPY;
     tex.generateMipmaps = false;
     tex.needsUpdate = true; // uploads once and never again
     return tex;
@@ -143,7 +146,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     return c;
   }
 
-  // ←←← THIS WAS MISSING ←←←
   const goldenTexts = ["φ = 1.618…", "Ri = Ro / φ", "S = Ro / φ²"];
 
   const digit0Tex = createStaticCanvasTexture(makeDigitCanvas("0"));
@@ -182,7 +184,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 
     const configureTexture = (t) => {
       t.colorSpace = THREE.SRGBColorSpace;
-      if (!isMobile) t.anisotropy = 16;
+      t.anisotropy = MAX_ANISOTROPY;
     };
 
     const primaryTex = await loader.loadAsync(TEXTURES[0]);
@@ -287,6 +289,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     let hasNavigated = false, rapidSpinActivated = false;
     let isGlitchExploding = false;
     let targetRotX = 0, targetRotY = 0, velX = 0, velY = 0;
+    let holdBaseRotY = 0, lastElapsed = 0;
     const spring = 0.2, damping = 0.85;
     const liveRegion = document.querySelector('[aria-live="polite"]');
 
@@ -320,6 +323,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       if (navPanel && navPanel.classList.contains('open')) return;
       isPointerDown = true;
       updatePointer(x, y);
+      holdBaseRotY = targetRotY - pointerX * 0.5;
       startHold();
     };
 
@@ -367,6 +371,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       if (action === 'space-hold-start') {
         if (isExploding || isGlitchExploding) return;
         isPointerDown = true;
+        holdBaseRotY = Math.round(targetRotY / (Math.PI * 2)) * Math.PI * 2;
         pointerX = 0;
         pointerY = 0;
         startHold();
@@ -410,6 +415,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       if (throttleInterval && now - lastRenderTime < throttleInterval) return;
       lastRenderTime = now;
       const elapsed = clock.getElapsedTime();
+      const dt60 = Math.min((elapsed - lastElapsed) * 60, 5);
+      lastElapsed = elapsed;
       material.uniforms.time.value = elapsed;
       material.uniforms.reveal.value = Math.min(1, elapsed / TYPE_DURATION);
 
@@ -421,20 +428,20 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           if (canVibrate) haptic.medium();
         }
       } else if (!isExploding) {
-        holdProgress += (0 - holdProgress) * 0.15;
+        holdProgress *= Math.pow(0.85, dt60);
         material.uniforms.holdProgress.value = holdProgress;
       }
 
       if (!isExploding) {
         if (isPointerDown && rapidSpinActivated) {
-          targetRotY += 0.06;
-          targetRotX += 0.045;
+          targetRotY += 0.06 * dt60;
+          targetRotX += 0.045 * dt60;
         } else if (!isPointerDown) {
           targetRotX = 0;
-          targetRotY += 0.004;
+          targetRotY += 0.004 * dt60;
         } else {
           targetRotX = -pointerY * 0.4;
-          targetRotY = pointerX * 0.5 + elapsed * 0.004;
+          targetRotY = holdBaseRotY + pointerX * 0.5;
         }
 
         velX += (targetRotX - cube.rotation.x) * spring;
@@ -455,19 +462,20 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       }
 
       particles.children.forEach(p => {
-        p.position.x += p.userData.vx;
-        p.position.y += p.userData.vy;
-        p.position.z += p.userData.vz;
+        p.position.x += p.userData.vx * dt60;
+        p.position.y += p.userData.vy * dt60;
+        p.position.z += p.userData.vz * dt60;
 
         if (isExploding) {
-          p.userData.vx *= 1.03;
-          p.userData.vy *= 1.03;
-          p.userData.vz *= 1.03;
+          const gain = Math.pow(1.03, dt60);
+          p.userData.vx *= gain;
+          p.userData.vy *= gain;
+          p.userData.vz *= gain;
         } else if (p.position.length() > 8) {
           p.position.multiplyScalar(0.1);
         }
 
-        p.rotation.z += 0.01; // ← 100% safe + beautiful
+        p.rotation.z += 0.01 * dt60;
       });
 
       particles.rotation.y = elapsed * 0.03;
@@ -477,8 +485,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         const p = Math.min(t / 1.2, 1);
         const s = 2.2 * (1 + p * 2.5);
         cube.scale.set(s, s, s);
-        cube.rotation.x += 0.04;
-        cube.rotation.y += 0.06;
+        cube.rotation.x += 0.04 * dt60;
+        cube.rotation.y += 0.06 * dt60;
         material.uniforms.opacity.value = 1 - p;
         if (!hasNavigated && t > 1.6) {
           hasNavigated = true;

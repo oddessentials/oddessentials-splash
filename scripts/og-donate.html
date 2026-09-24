@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>donate — OG card — 1200×630</title>
+<!--
+  Social share card generator for /donate/. Not shipped to production —
+  rendered once and screenshotted at exactly 1200x630.
+
+  Leads with the tap/pour tile (04-your-amount), pulled live from
+  public/donate/assets/ so the card cannot drift from the shipped art.
+  The tiles there have had their baked-in radial backgrounds stripped for
+  the page, so this card supplies its own.
+
+  Regenerate (from the repo root):
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless --hide-scrollbars --window-size=1200,630 \
+      --screenshot="$PWD/public/donate/assets/og-donate.png" \
+      "file://$PWD/scripts/og-donate.html"
+
+  Rename the output on any visual change — /donate/assets/* is served
+  immutable (see public/_headers), and share platforms cache the
+  og:image URL.
+-->
+<style>
+  :root {
+    --black: #000000;
+    --green: #00ff00;
+    --green-dim: #00cc00;
+    --green-glow: rgba(0, 255, 0, 0.6);
+    --green-subtle: rgba(0, 255, 0, 0.08);
+    --green-035: rgba(0, 255, 0, 0.35);
+    --white: #e0e0e0;
+    --white-bright: #ffffff;
+    --border: rgba(0, 255, 0, 0.25);
+    --amber: #e39a22;
+    --font-mono: 'Courier New', Consolas, monospace;
+    --scanline: repeating-linear-gradient(
+      0deg, transparent, transparent 2px,
+      rgba(0, 255, 0, 0.015) 2px, rgba(0, 255, 0, 0.015) 4px
+    );
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+    font-family: var(--font-mono);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card { position: relative; width: 1200px; height: 630px; }
+
+  /* soft phosphor pool behind the tap, replacing the tile's stripped bg */
+  .glow {
+    position: absolute;
+    left: 40px; top: 50%;
+    transform: translateY(-50%);
+    width: 520px; height: 520px;
+    background: radial-gradient(circle at 50% 50%, rgba(227, 154, 34, 0.16) 0%, rgba(6, 32, 6, 0.55) 42%, transparent 70%);
+    z-index: 1;
+  }
+
+  .scanline { position: absolute; inset: 0; background: var(--scanline); z-index: 10; }
+
+  .frame { position: absolute; inset: 28px; border: 1px solid var(--border); z-index: 2; }
+  .frame::before, .frame::after,
+  .frame > i::before, .frame > i::after {
+    content: ""; position: absolute; width: 34px; height: 34px;
+    border: 3px solid var(--green);
+    filter: drop-shadow(0 0 8px var(--green-glow));
+  }
+  .frame::before { top: -2px; left: -2px; border-right: 0; border-bottom: 0; }
+  .frame::after  { top: -2px; right: -2px; border-left: 0; border-bottom: 0; }
+  .frame > i::before { bottom: -2px; left: -2px; border-right: 0; border-top: 0; }
+  .frame > i::after  { bottom: -2px; right: -2px; border-left: 0; border-top: 0; }
+
+  .corner { position: absolute; font-size: 19px; letter-spacing: 0.5px; z-index: 4; }
+  .corner.tl { top: 62px; left: 66px; color: var(--green); }
+  .corner.tr { top: 62px; right: 66px; color: var(--green-dim); }
+  .corner.bl { bottom: 62px; left: 66px; color: var(--green-dim); }
+  .corner.br { bottom: 62px; right: 66px; color: var(--white-bright); }
+
+  .body {
+    position: absolute; inset: 0; z-index: 3;
+    display: flex; align-items: center;
+    gap: 40px; padding: 0 76px 0 66px;
+  }
+
+  .tap { width: 440px; height: 440px; flex-shrink: 0; display: block; }
+
+  .copy { flex: 1; }
+
+  h1 {
+    font-size: 62px;
+    line-height: 1.04;
+    font-weight: 400;
+    letter-spacing: -1.5px;
+    color: var(--white-bright);
+    margin-bottom: 24px;
+  }
+  h1 .green { color: var(--green); text-shadow: 0 0 26px rgba(0, 255, 0, 0.35); }
+
+  .lede {
+    font-size: 23px;
+    line-height: 1.45;
+    color: var(--white);
+    margin-bottom: 32px;
+    max-width: 30ch;
+  }
+
+  .tiers { display: flex; gap: 13px; align-items: center; }
+  .tier {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--black);
+    padding: 13px 24px;
+    font-size: 27px;
+    color: var(--green);
+    letter-spacing: -0.5px;
+    box-shadow: 0 0 14px rgba(0, 255, 0, 0.1);
+  }
+  .tier.mid { border-color: var(--green-035); background: var(--green-subtle); }
+  .tier.any {
+    border-style: dashed;
+    color: var(--amber);
+    border-color: rgba(227, 154, 34, 0.55);
+    box-shadow: 0 0 16px rgba(227, 154, 34, 0.12);
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="glow"></div>
+    <div class="frame"><i></i></div>
+
+    <div class="corner tl">&lt; oddessentials ~/tipjar</div>
+    <div class="corner tr">[ ai lab &amp; incubator ]</div>
+    <div class="corner bl">&gt; pouring_</div>
+    <div class="corner br">oddessentials.ai/donate</div>
+
+    <div class="body">
+      <img class="tap" src="../public/donate/assets/04-your-amount.svg" alt="">
+
+      <div class="copy">
+        <h1>buy the lab a <span class="green">beer</span></h1>
+        <p class="lede">The open-source tools are free, and they stay free. Pour what it was worth.</p>
+        <div class="tiers">
+          <span class="tier">$5</span>
+          <span class="tier mid">$15</span>
+          <span class="tier">$50</span>
+          <span class="tier any">any</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="scanline"></div>
+  </div>
+</body>
+</html>
