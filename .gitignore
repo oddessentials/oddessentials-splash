@@ -15,6 +15,7 @@ pnpm-debug.log*
 # Vite
 # -----------------------------
 dist/
+dist-preview/
 .cache/
 .vite/
 vite.config.timestamp.json

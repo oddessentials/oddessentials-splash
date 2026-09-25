@@ -32,3 +32,12 @@ jobs:
       - name: Run validation suite (FR-009, SC-008, lint bans)
         run: node scripts/validate.mjs
 
+      - name: Build preview (no domain lock) for browser smoke test
+        run: npm run build:preview
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser smoke test (built, obfuscated splash boots)
+        run: npm run test:e2e
+

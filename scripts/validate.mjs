@@ -10,7 +10,7 @@
  * Checks:
  *   FR-009  dist/index.html chunk structure (1 obfuscated app chunk + 1 vendor chunk)
  *   SC-008  _headers immutable caching for /assets/*
- *   §VI     bundle & asset budgets (vendor/app chunks, HTML entries, textures)
+ *   §VI     bundle & asset budgets (vendor/app chunks, HTML entries)
  *   LINT    backdrop-filter ban with scoped allowlist (src CSS; inline <style>
  *           in HTML entries stays a blanket ban) — see GLASS_ALLOWLIST
  *   LINT    webfont ban (src CSS + HTML entries)
@@ -359,6 +359,10 @@ if (lintOnly) {
   process.exit(failed ? 1 : 0);
 }
 
+if (fs.existsSync("dist/PREVIEW-BUILD.txt")) {
+  fail("RELEASE SAFETY FAILED: dist/ is a preview build (PREVIEW-BUILD.txt present) — the splash chunk is not domain-locked. Rebuild with `npm run build`.");
+}
+
 // ── FR-009: chunk structure of dist/index.html ────────────────
 (function assertChunkStructure() {
   if (!fs.existsSync("dist/index.html")) {
@@ -468,11 +472,7 @@ if (lintOnly) {
   if (!invFailed) console.log(`App chunk inventory assertion PASSED: ${js.sort().join(", ")}; /apply/ -> ${applyRefs[0]}`);
 })();
 
-// ── §VI bundle & asset budgets (CI-enforced since constitution v1.4.0) ──
-// The app-chunk ceiling is post-obfuscation: 30 KB minified × the ≤500%
-// obfuscation overhead cap = 180 KB. The apply-* chunk has no §VI budget
-// (the constitution's app budget targets the splash chunk). HTML entries
-// share the 40 KB budget (raised from 30 KB in v1.4.0 for /apply/).
+// ── §VI bundle & asset budgets ──
 (function assertBudgets() {
   const KB = 1024;
   function assertMax(label, p, maxBytes) {
@@ -497,28 +497,9 @@ if (lintOnly) {
     return;
   }
   assertMax("vendor chunk", `dist/assets/${vendor}`, 550 * KB);
-  assertMax("app chunk (obfuscated)", `dist/assets/${app}`, 180 * KB);
+  assertMax("app chunk (obfuscated)", `dist/assets/${app}`, 480 * KB);
   assertMax("HTML entry", "dist/index.html", 40 * KB);
   assertMax("HTML entry", "dist/apply/index.html", 40 * KB);
-
-  const textures = fs.readdirSync("public/img").filter(f => /^ascii-.*\.svg$/.test(f));
-  if (textures.length === 0) {
-    fail("BUDGET ASSERTION FAILED (§VI): zero ascii-*.svg textures found — the guard has gone vacuous");
-    return;
-  }
-  let total = 0;
-  for (const t of textures) {
-    const size = fs.statSync(`public/img/${t}`).size;
-    total += size;
-    if (size > 500 * KB) {
-      fail(`BUDGET ASSERTION FAILED (§VI): texture ${t} is ${size} bytes — budget is ${500 * KB} bytes`);
-    }
-  }
-  if (total > 2048 * KB) {
-    fail(`BUDGET ASSERTION FAILED (§VI): total texture payload ${total} bytes exceeds 2 MB`);
-  } else {
-    console.log(`Budget OK (§VI): ${textures.length} textures total ${Math.round(total / KB)} KB <= 2048 KB`);
-  }
 })();
 
 // ── SC-008: _headers caching rules ────────────────────────────

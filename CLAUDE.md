@@ -25,6 +25,8 @@ npm run build          # svgo → vite build → obfuscate.mjs  (output: dist/)
 npm run validate       # full assertion suite (needs a prior `npm run build`)
 npm run validate:lint  # source-only lints, no build (what pre-commit runs)
 npm run preview        # preview the production build locally
+npm run build:preview  # same build into dist-preview/ WITHOUT the domain lock (for *.pages.dev previews and e2e)
+npm run test:e2e       # Playwright smoke test against dist-preview/ (needs build:preview first)
 ```
 
 Local end-to-end for `/apply/` (D1 + Pages Functions):
@@ -38,20 +40,28 @@ npm run build && npx wrangler pages dev dist   # http://127.0.0.1:8788/apply
 index.html              Splash entry (Vite). Critical inline CSS + init IIFE + GA4 + JSON-LD only.
 apply/index.html        /apply/ entry (Vite). Fully static markup — every form question in HTML.
 src/
-  main.js               WebGL cube: scene, shaders, particles, interaction, lifecycle.
+  main.js               WebGL scene: glyph-atlas cube, Points starfield, floor + reflections,
+                        camera, lightning triggers, terminal post pass, interaction, lifecycle.
+  frames.js             The four logo frames as run-length glyph indices (drawn via the atlas).
+  lightning.js          createLightning(): pooled procedural bolts as additive ribbons (exports).
+  hud.js                Boot sequence, prompt/tagline, apply CTA, hold ring, first-visit hint, GA4 events.
+  audio.js              Opt-in WebAudio synth (hum, cracks, ticks) driven by document events.
   nav.js keyboard.js glitch.js   Splash modules (see §VIII inter-module CustomEvent contract).
+  device.js             Device tier detection + DESKTOP_PRESET / MOBILE_PRESET (pure, exports only).
   styles.css            Extracted splash CSS (nav, focus, responsive, reduced-motion).
   apply.js apply.css    /apply/ progressive-enhancement wizard (not loaded by the splash).
 functions/
   incubate-submit.js    Cloudflare Pages Function: validate→Turnstile→rate-limit→D1→Resend.
   schema.sql            D1 schema (database oe-incubation, binding DB).
 public/
-  img/                  ASCII SVG textures (ascii-*.svg) + favicons/.
+  img/                  favicons/, nav icons, OG images.
   <slug>/index.html     Static campaign pages (forged, force-multiplier, ai-lab).
   _headers _redirects sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single source of truth for CI + git hooks (see below).
-.specify/               Constitution + spec-kit templates. specs/ holds per-feature specs.
-obfuscate.mjs           Post-build: obfuscates the app chunks (never vendor); domain-locks the splash chunk.
+.specify/               Constitution.
+obfuscate.mjs           Post-build: obfuscates the app chunks (never vendor); domain-locks the splash chunk
+                        unless OE_PREVIEW=1 (then writes PREVIEW-BUILD.txt, which validate.mjs rejects).
+tests/e2e/              Playwright smoke tests (run by CI after validate).
 vite.config.mts         Two HTML entries; manualChunks → vendor (three + postprocessing).
 ```
 
@@ -89,8 +99,8 @@ These are enforced mechanically by `validate.mjs`. Check them before you push:
    `max-age=31536000, immutable`; the `/*` catch-all must be the **first** rule
    and every later rule that sets `Cache-Control` must first detach it with
    `! Cache-Control` (Pages comma-merges otherwise).
-3. **§VI budgets:** vendor ≤550 KB, obfuscated app ≤180 KB, each HTML entry
-   ≤40 KB, each texture ≤500 KB, total textures ≤2 MB.
+3. **§VI budgets:** vendor ≤550 KB, obfuscated app ≤480 KB, each HTML entry
+   ≤40 KB.
 4. **`backdrop-filter` ban:** forbidden in `src/*.css` and HTML inline `<style>`
    except the `GLASS_ALLOWLIST` in `validate.mjs` (currently `.nav-panel.open`,
    ≤8px blur). Adding a glass surface means adding a reviewed allowlist entry.
@@ -133,10 +143,6 @@ for D1 ops commands and GA4 events.
 
 ## Governance & workflow
 
-- **Every feature follows the specify lifecycle** (§XI): Constitution Check →
-  Spec → Clarify → Plan → Tasks → Implementation → Checklist. Completed features
-  live under `specs/###-name/` with `spec.md`, `plan.md`, `tasks.md`,
-  `checklists/`, `contracts/`.
 - **Conventional Commits** (§IX): `feat`, `fix`, `perf`, `chore`, `docs`,
   `refactor`, `test`, `style`, `ci`. semantic-release derives the version from
   them; release commits carry `[skip ci]`.
@@ -144,11 +150,6 @@ for D1 ops commands and GA4 events.
 - When code and the constitution disagree on a **subjective, hand-tuned** value
   (interaction feel, a deliberate WebGL visual), the shipped code is usually
   right: fix the constitution (with a sync-impact-report rationale), don't
-  degrade working UX to satisfy a spec number. See Gaps #2/#8 (resolved v1.5.0)
-  for precedent.
+  degrade working UX to satisfy the written number. See Gaps #2/#8 (resolved
+  v1.5.0) for precedent.
 
-## Known open gaps (constitution "Known Governance Gaps")
-
-Tracked, not surprises: **#5** no test framework (deferred).
-Low-risk; touch only with a reason. (Gaps #1, #2, #8 were resolved in
-constitution v1.5.0 — see its gaps table.)

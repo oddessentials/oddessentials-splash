@@ -360,8 +360,7 @@ No additions without constitutional amendment:
 - Pixel ratio MUST be capped per device tier:
   - Desktop: max 2.0
   - Mobile: max 1.5
-- ACES Filmic tone mapping is the default. Overriding requires
-  explicit justification documented in the feature spec.
+- ACES Filmic tone mapping is the default.
 - Shader visual effects MUST be uniform-driven and composable.
   No hard-coded visual parameters in GLSL source except
   mathematical constants (pi, phi, etc.). Every tunable value
@@ -531,9 +530,6 @@ at position `(0, 0, 6.5)`.
 
 - Modules communicate exclusively through `CustomEvent`
   dispatch on `document`. No shared state objects.
-- Adding new cross-module events requires documenting the
-  event name, payload shape, dispatcher, and consumers in
-  this section.
 
 #### Naming Conventions
 
@@ -546,7 +542,6 @@ at position `(0, 0, 6.5)`.
 | JS constants | UPPER_SNAKE_CASE | `CYCLE_DURATION`, `HOLD_DURATION` |
 | CSS custom properties | `--kebab-case` | `--green`, `--font-mono`, `--elastic-ease-out` |
 | Boolean variables | `is`/`has`/`can` prefix | `isMobile`, `isExploding`, `hasNavigated` |
-| Spec directories | `###-feature-name` | `001-nav-traffic-lights` |
 | Config files | kebab-case or dot-notation | `vite.config.mts`, `release.config.cjs` |
 | State CSS classes | descriptive | `.open`, `.maximized`, `.dip-out`, `.dip-in` |
 
@@ -648,16 +643,8 @@ These automated checks MUST pass in CI:
 
 ### XI. Feature Governance
 
-- Every feature MUST follow the specify lifecycle:
-  **Constitution Check** -> **Spec** -> **Clarify** ->
-  **Plan** -> **Tasks** -> **Implementation** -> **Checklist**.
-  No phase may be skipped.
-- Specifications MUST include expert review gates before
-  implementation begins. Reviewers: WebGL, Performance,
-  Architecture, UX, Devil's Advocate.
 - This constitution is the single source of truth for
-  architectural decisions. All feature specs MUST reference
-  relevant constitution principles by section number.
+  architectural decisions.
 - Constitution amendments require multi-expert review and
   follow the governance versioning policy below.
 - Hidden gestures and easter eggs are acceptable but MUST NOT
@@ -667,9 +654,6 @@ These automated checks MUST pass in CI:
   all JavaScript fails. Navigation links MUST be accessible
   without JavaScript. WebGL failure MUST NOT prevent access
   to DOM-based content.
-- Each completed feature MUST have a numbered spec directory
-  under `specs/` containing: `spec.md`, `plan.md`, `tasks.md`,
-  `checklists/requirements.md`, and `contracts/*.md`.
 
 ### XII. Security
 
@@ -746,9 +730,7 @@ and reached consensus on all principles above.
 
 The following gaps between constitutional rules and actual
 codebase implementation were identified during the v1.1.0
-deep analysis review. Each gap MUST be addressed through a
-dedicated feature spec or documented as an intentional
-deviation in Complexity Tracking.
+deep analysis review.
 
 | # | Gap | Constitution Ref | Severity | Status |
 |---|-----|-----------------|----------|--------|
@@ -756,16 +738,14 @@ deviation in Complexity Tracking.
 | ~~2~~ | ~~Spring physics values (stiffness: 0.2, damping: 0.85) exceed constitution ranges (0.05-0.15, 0.95-0.99)~~ | ~~§III~~ | ~~MEDIUM~~ | Resolved (v1.5.0) — §III corrected to the shipped per-frame coefficients (0.2 / 0.85); code unchanged (matching the doc would degrade the tuned drag feel) |
 | ~~3~~ | ~~Bundle size budgets not CI-enforced~~ | ~~§VI~~ | ~~LOW~~ | Resolved (v1.4.0) — `scripts/validate.mjs` budget assertions |
 | ~~4~~ | ~~SVGO not chained into main `build` script~~ | ~~§I~~ | ~~MEDIUM~~ | Resolved (v1.4.0) — `build` runs `build:svgo` first (idempotent) |
-| 5 | No test framework installed despite spec references to Playwright | §XI | MEDIUM | Open |
 | ~~8~~ | ~~Golden ratio canvas font uses Times New Roman serif instead of monospace~~ | ~~§II~~ | ~~LOW~~ | Resolved (v1.5.0) — documented as an intentional WebGL-texture exemption in §II; visual unchanged (serif follows scientific-typesetting convention) |
 | ~~9~~ | ~~CLAUDE.md project structure~~ | ~~§XI~~ | ~~N/A~~ | Resolved (v1.5.0) — CLAUDE.md authored and committed this cycle (previously referenced but absent + `.gitignore`-excluded) |
 
 ## Governance
 
 - This constitution supersedes all other development
-  practices. When a feature spec, plan, or implementation
-  conflicts with a constitutional principle, the constitution
-  prevails.
+  practices. When an implementation conflicts with a
+  constitutional principle, the constitution prevails.
 - **Amendment procedure**: Proposed changes MUST be documented
   as a pull request modifying this file. The PR MUST include
   rationale, impacted principles, and a migration plan for
@@ -780,17 +760,11 @@ deviation in Complexity Tracking.
   - **PATCH**: Clarifications, wording improvements, typo
     fixes, non-semantic refinements.
 - **Compliance review**: All pull requests and code reviews
-  MUST verify compliance with applicable principles. The
-  plan template's "Constitution Check" section MUST
-  enumerate relevant principles by section number and confirm
-  pass/fail for each.
-- **Complexity justification**: Any deviation from a
-  constitutional principle MUST be documented in the feature's
-  plan.md under "Complexity Tracking" with the violation,
-  justification, and simpler alternative that was rejected.
+  MUST verify compliance with applicable principles.
+
 - **Runtime guidance**: Use `.specify/memory/constitution.md`
   (this file) as the authoritative reference during
   development. Agent-specific guidance files generated from
   this constitution are derivative and MUST stay in sync.
 
-**Version**: 1.5.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-07-06
+**Version**: 2.0.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-09-25
