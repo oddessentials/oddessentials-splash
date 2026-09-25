@@ -126,24 +126,30 @@
       position: fixed;
       inset: 0;
       background: #000;
-      color: #0f0;
-      font-family: 'Courier New', monospace;
-      font-size: 1.2rem;
-      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 100;
-      transition: opacity 1.2s ease-out;
+      transition: opacity 0.6s ease-out;
     }
 
-    .loading-prompt {
-      color: rgba(0, 255, 0, 0.55);
+    .loading.done { opacity: 0; pointer-events: none; }
+
+    .boot {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: clamp(12px, 1.6vw, 15px);
+      line-height: 1.7;
+      letter-spacing: 0.5px;
+      color: var(--green);
+      text-shadow: 0 0 8px rgba(0, 255, 0, 0.35);
+      min-width: 22ch;
+      white-space: pre;
     }
 
-    .loading-cursor {
-      animation: fallback-blink 1.2s step-end infinite;
-    }
+    @view-transition { navigation: auto; }
+    ::view-transition-old(root) { animation-duration: 0.35s; }
+    ::view-transition-new(root) { animation-duration: 0.55s; }
 
     .nav-panel { visibility: hidden; opacity: 0; pointer-events: none; }
     .nav-trigger[disabled] { pointer-events: none; opacity: 1; cursor: default; color: inherit; }
@@ -190,8 +196,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .fallback-prompt,
-      .loading-cursor { animation: none; }
+      .fallback-prompt { animation: none; }
+      .loading { transition-duration: 0.01ms; }
+      ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
     }
 
     .sr-only {
@@ -486,8 +493,20 @@
     <div class="fallback-prompt">> click to reload_</div>
   </div>
 
+  <!-- HUD: prompt line, primary action, hold hint, hold progress ring -->
+  <div class="hud" id="hud" aria-hidden="true">
+    <div class="hud-prompt"><span class="hud-path">oddessentials ~</span> <span class="hud-typed" id="hudTagline"></span><span class="hud-cursor" aria-hidden="true">_</span></div>
+    <a class="hud-cta" id="hudCta" href="/apply/"><span class="hud-cta-prefix" aria-hidden="true">&gt;</span> apply <span class="hud-cta-arrow" aria-hidden="true">-&gt;</span></a>
+  </div>
+  <div class="hud-hint" id="hudHint" hidden aria-hidden="true">hold the cube<span class="hud-cursor">_</span></div>
+  <svg class="hold-ring" id="holdRing" viewBox="0 0 100 100" aria-hidden="true">
+    <circle class="hold-ring-track" cx="50" cy="50" r="45"/>
+    <circle class="hold-ring-fill" cx="50" cy="50" r="45"/>
+  </svg>
+
   <div class="loading" id="loading">
-    <span aria-hidden="true" class="loading-prompt">&gt;&nbsp;</span>initializing oddessentials<span class="loading-cursor" aria-hidden="true">_</span>
+    <pre class="boot" id="boot" aria-hidden="true"></pre>
+    <span class="sr-only">initializing oddessentials</span>
   </div>
 
   <!-- Screen reader live region for keyboard interaction announcements -->

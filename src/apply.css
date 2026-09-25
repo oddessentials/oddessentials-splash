@@ -609,3 +609,10 @@ form.enhanced .branch[hidden] { display: none; }
   font-size: 14px;
 }
 .noscript-note a { color: var(--green); }
+
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation-duration: 0.35s; }
+::view-transition-new(root) { animation-duration: 0.55s; }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

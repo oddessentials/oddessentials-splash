@@ -2,6 +2,7 @@ import './styles.css';
 import './nav.js';
 import './keyboard.js';
 import './glitch.js';
+import './hud.js';
 import { PRESET } from './device.js';
 import { GRID_W, GRID_H, CHARS, FRAMES } from './frames.js';
 import { createLightning } from './lightning.js';
@@ -18,7 +19,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
 } else {
   if (typeof window !== "undefined") window[GLOBAL_FLAG] = true;
 
-  const loadingEl = document.getElementById("loading");
   const canVibrate = typeof navigator.vibrate === "function";
   const haptic = {
     light: () => navigator.vibrate?.(20),
@@ -94,7 +94,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         col.b = texture2D(tDiffuse, vUv - ab).b;
         float scan = 0.5 + 0.5 * sin(vUv.y * resolution.y * 1.5708);
         col *= 1.0 - 0.09 * amount * scan;
-        float grain = (hash(vUv * resolution.xy * 0.5 + fract(time) * 100.0) - 0.5) * 0.045 * amount;
+        float grain = (hash(vUv * resolution.xy * 0.5 + fract(time) * 100.0) - 0.5) * 0.03 * amount;
         col += grain;
         col *= 1.0 - smoothstep(0.22, 0.8, r2) * 0.4 * amount;
         gl_FragColor = vec4(col, 1.0);
@@ -325,7 +325,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       nTiles: { value: STAR_TILES.length },
       time: { value: 0 },
       explode: { value: 0 },
-      assemble: { value: 1 },
+      assemble: { value: 0 },
       uScale: { value: 1 },
       rayOrigin: { value: new THREE.Vector3() },
       rayDir: { value: new THREE.Vector3(0, 0, -1) },
@@ -480,6 +480,11 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const raycaster = new THREE.Raycaster();
     const pointerNdc = new THREE.Vector2();
     let rippleClock = -1;
+    let bootAt = document.getElementById("boot") ? -1 : 0;
+    let bootPending = false;
+    let sceneReady = false;
+    let lastHoldDispatched = 0;
+    const projected = new THREE.Vector3();
 
     const startHold = () => {
       clearTimeout(holdTimeout);
@@ -533,6 +538,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const addNP = (t, h) => document.addEventListener(t, h, { passive: false, signal: ac.signal });
 
     // Suppress cube hold during glitch explosion (bidirectional suppression)
+    add('boot-complete', () => { bootPending = true; });
+
     add('glitch-state-change', (e) => {
       isGlitchExploding = e.detail.state === 'exploding';
       if (isGlitchExploding) burst(3, { duration: 0.5, width: 0.04 });
@@ -608,7 +615,11 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       const dt60 = Math.min((elapsed - lastElapsed) * 60, 5);
       lastElapsed = elapsed;
       uniforms.time.value = elapsed;
-      uniforms.reveal.value = Math.min(1, elapsed / TYPE_DURATION);
+      if (bootAt < 0 && (bootPending || (sceneReady && elapsed > 8))) bootAt = elapsed;
+      const sinceBoot = bootAt < 0 ? 0 : elapsed - bootAt;
+      uniforms.reveal.value = bootAt < 0 ? 0 : Math.max(0, Math.min(1, (sinceBoot - 0.25) / TYPE_DURATION));
+      const asm = bootAt < 0 ? 0 : Math.min(1, sinceBoot / 1.6);
+      starUniforms.assemble.value = asm * asm * (3 - 2 * asm);
 
       pointerNdc.set(pointerX, pointerY);
       raycaster.setFromCamera(pointerNdc, camera);
@@ -712,12 +723,21 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       }
 
       composer.render();
+
+      const hp = isPointerDown && !isExploding ? holdProgress : 0;
+      if (hp > 0 || lastHoldDispatched > 0) {
+        projected.set(0, 0, 0).project(camera);
+        document.dispatchEvent(new CustomEvent('hold-progress', {
+          detail: { progress: hp, x: (projected.x + 1) * 0.5 * window.innerWidth, y: (1 - projected.y) * 0.5 * window.innerHeight }
+        }));
+        lastHoldDispatched = hp;
+      }
+      if (!sceneReady) {
+        sceneReady = true;
+        document.dispatchEvent(new CustomEvent('scene-ready', { detail: {} }));
+      }
     }
 
-    if (loadingEl) {
-      loadingEl.style.opacity = "0";
-      setTimeout(() => loadingEl.remove(), 1200);
-    }
     requestAnimationFrame(animate);
 
     // Cleanup
