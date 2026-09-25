@@ -4,10 +4,12 @@ import './keyboard.js';
 import './glitch.js';
 import { PRESET } from './device.js';
 import { GRID_W, GRID_H, CHARS, FRAMES } from './frames.js';
+import { createLightning } from './lightning.js';
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPass.js";
+import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 
 // ———————————————————————— GLOBAL GUARD ————————————————————————
 const GLOBAL_FLAG = "__OE_ASCII_CUBE_INITED__";
@@ -69,6 +71,39 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       PRESET.bloom.threshold
     )
   );
+
+  const terminalPass = new ShaderPass({
+    uniforms: {
+      tDiffuse: { value: null },
+      time: { value: 0 },
+      resolution: { value: new THREE.Vector2(1, 1) },
+      amount: { value: PRESET.postAmount }
+    },
+    vertexShader: `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      uniform sampler2D tDiffuse; uniform float time, amount; uniform vec2 resolution;
+      varying vec2 vUv;
+      float hash(vec2 p) { vec3 p3 = fract(vec3(p.xyx) * 0.1031); p3 += dot(p3, p3.yzx + 33.33); return fract((p3.x + p3.y) * p3.z); }
+      void main() {
+        vec2 c = vUv - 0.5;
+        float r2 = dot(c, c);
+        vec2 ab = c * r2 * 0.012 * amount;
+        vec3 col;
+        col.r = texture2D(tDiffuse, vUv + ab).r;
+        col.g = texture2D(tDiffuse, vUv).g;
+        col.b = texture2D(tDiffuse, vUv - ab).b;
+        float scan = 0.5 + 0.5 * sin(vUv.y * resolution.y * 1.5708);
+        col *= 1.0 - 0.09 * amount * scan;
+        float grain = (hash(vUv * resolution.xy * 0.5 + fract(time) * 100.0) - 0.5) * 0.045 * amount;
+        col += grain;
+        col *= 1.0 - smoothstep(0.22, 0.8, r2) * 0.4 * amount;
+        gl_FragColor = vec4(col, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }
+    `
+  });
+  composer.addPass(terminalPass);
 
   // ———————————————————————— GLITCH PASS REGISTRATION ————————————————————————
   // Two-event handshake: composer-ready (signal only) + glitch-pass-register (pass handoff)
@@ -391,7 +426,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           vec2 g = abs(fract(vWorldPos.xz * 0.5) - 0.5) / fwidth(vWorldPos.xz * 0.5);
           grid = 1.0 - min(min(g.x, g.y), 1.0);
           float fade = exp(-r * 0.22);
-          vec3 glow = mix(glowA, glowB, 0.5 + 0.5 * sin(time * 0.4 + vWorldPos.x * 0.3)) * exp(-r * r * 0.35) * (0.35 + charge * 1.2 + flash * 2.0);
+          vec3 glow = mix(glowA, glowB, 0.22 + 0.22 * sin(time * 0.4 + vWorldPos.x * 0.3)) * exp(-r * r * 0.35) * (0.35 + charge * 1.2 + flash * 2.0);
           vec3 col = grid * fade * 0.16 * glowA + glow;
           float alpha = 0.75 * (1.0 - exp(-r * 0.35)) + 0.22;
           gl_FragColor = vec4(col, alpha);
@@ -403,6 +438,28 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     floor.position.y = FLOOR_Y;
     floor.renderOrder = 5;
     scene.add(floor);
+
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const lightning = createLightning(scene, { color: 0x4fa8ff });
+    let nextAmbientStrike = 12 + Math.random() * 14;
+    let nextChargeArc = 0;
+    const tmpFrom = new THREE.Vector3(), tmpTo = new THREE.Vector3();
+    const randomCubePoint = (out) => {
+      const axis = Math.floor(Math.random() * 3), sign = Math.random() < 0.5 ? -1 : 1;
+      const v = [(Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 2.2, (Math.random() - 0.5) * 2.2];
+      v[axis] = 1.1 * sign;
+      out.set(v[0], v[1], v[2]).multiplyScalar(cube.scale.x).applyEuler(cube.rotation);
+      return out;
+    };
+    const randomShellPoint = (out, rMin, rMax) => {
+      const r = rMin + Math.random() * (rMax - rMin), th = Math.random() * Math.PI * 2, ph = Math.acos(1 - 2 * Math.random());
+      return out.set(r * Math.sin(ph) * Math.cos(th), Math.abs(r * Math.sin(ph) * Math.sin(th)) * 0.9 - 0.4, r * Math.cos(ph));
+    };
+    const strikeCube = (rMin, rMax, opts) => {
+      if (reducedMotion.matches) return;
+      lightning.strike(randomShellPoint(tmpFrom, rMin, rMax), randomCubePoint(tmpTo), opts);
+    };
+    const burst = (count, opts) => { for (let i = 0; i < count; i++) strikeCube(3.5, 7, opts); floorUniforms.flash.value = 1; };
 
     // ———————————————————————— INTERACTION ————————————————————————
     let pointerX = 0, pointerY = 0, isPointerDown = false;
@@ -437,6 +494,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
             detail: { state: 'exploding' }
           }));
           explodeStart = performance.now();
+          burst(6, { duration: 0.7, width: 0.06, levels: 6, forks: 3 });
           uniforms.globalGreen.value = 1.0;
           holdProgress = 1.0;
           if (canVibrate) haptic.success();
@@ -477,6 +535,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     // Suppress cube hold during glitch explosion (bidirectional suppression)
     add('glitch-state-change', (e) => {
       isGlitchExploding = e.detail.state === 'exploding';
+      if (isGlitchExploding) burst(3, { duration: 0.5, width: 0.04 });
     });
 
     add("mousedown", e => { if (!isNavEvent(e)) handleDown(e.clientX, e.clientY); });
@@ -534,8 +593,10 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
       starUniforms.uScale.value = window.innerHeight * 0.5 * renderer.getPixelRatio();
+      terminalPass.uniforms.resolution.value.set(window.innerWidth * renderer.getPixelRatio(), window.innerHeight * renderer.getPixelRatio());
     }, { signal: ac.signal });
     starUniforms.uScale.value = window.innerHeight * 0.5 * renderer.getPixelRatio();
+    terminalPass.uniforms.resolution.value.set(window.innerWidth * renderer.getPixelRatio(), window.innerHeight * renderer.getPixelRatio());
 
     const clock = new THREE.Clock();
 
@@ -616,6 +677,19 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       mirrorCube.scale.copy(cube.scale);
       floorUniforms.time.value = elapsed;
       floorUniforms.charge.value = holdProgress;
+      floorUniforms.flash.value *= Math.pow(0.86, dt60);
+      if (isPointerDown && !isExploding && holdProgress > 0.2 && elapsed >= nextChargeArc) {
+        const k = (holdProgress - 0.2) / 0.8;
+        strikeCube(2.6 + (1 - k) * 2, 4.5 + (1 - k) * 2, { duration: 0.24 + k * 0.16, width: 0.02 + k * 0.03, levels: 4, forks: 1, jitter: 0.3 });
+        nextChargeArc = elapsed + 0.55 - k * 0.47;
+      }
+      if (elapsed >= nextAmbientStrike && !isExploding) {
+        nextAmbientStrike = elapsed + 20 + Math.random() * 20;
+        strikeCube(6, 9, { duration: 0.55, width: 0.045, levels: 6, forks: 3 });
+        floorUniforms.flash.value = 1;
+      }
+      lightning.update(camera);
+      terminalPass.uniforms.time.value = elapsed;
 
       const camTx = pointerX * 0.42, camTy = 1.35 + pointerY * 0.28;
       camera.position.x += (camTx - camera.position.x) * Math.min(1, 0.04 * dt60);
@@ -670,6 +744,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       starTex.dispose();
       floor.geometry.dispose();
       floorMaterial.dispose();
+      lightning.dispose();
       composer.passes.forEach(p => { if (p.dispose) p.dispose(); });
 
       renderer.dispose();

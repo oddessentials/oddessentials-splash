@@ -16,7 +16,8 @@ export const DESKTOP_PRESET = {
   maxAnisotropy: Infinity,
   glitchMaxLines: 20,
   glitchMaxNoise: 1.0,
-  reflections: true
+  reflections: true,
+  postAmount: 1.0
 };
 
 export const MOBILE_PRESET = {
@@ -29,7 +30,8 @@ export const MOBILE_PRESET = {
   maxAnisotropy: 4,
   glitchMaxLines: 8,
   glitchMaxNoise: 0.5,
-  reflections: false
+  reflections: false,
+  postAmount: 0.6
 };
 
 export const PRESET = isMobile ? MOBILE_PRESET : DESKTOP_PRESET;
