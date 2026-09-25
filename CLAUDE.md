@@ -58,7 +58,7 @@ public/
   <slug>/index.html     Static campaign pages (forged, force-multiplier, ai-lab).
   _headers _redirects sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single source of truth for CI + git hooks (see below).
-.specify/               Constitution + spec-kit templates. specs/ holds per-feature specs.
+.specify/               Constitution.
 obfuscate.mjs           Post-build: obfuscates the app chunks (never vendor); domain-locks the splash chunk
                         unless OE_PREVIEW=1 (then writes PREVIEW-BUILD.txt, which validate.mjs rejects).
 tests/e2e/              Playwright smoke tests (run by CI after validate).
@@ -143,10 +143,6 @@ for D1 ops commands and GA4 events.
 
 ## Governance & workflow
 
-- **Every feature follows the specify lifecycle** (§XI): Constitution Check →
-  Spec → Clarify → Plan → Tasks → Implementation → Checklist. Completed features
-  live under `specs/###-name/` with `spec.md`, `plan.md`, `tasks.md`,
-  `checklists/`, `contracts/`.
 - **Conventional Commits** (§IX): `feat`, `fix`, `perf`, `chore`, `docs`,
   `refactor`, `test`, `style`, `ci`. semantic-release derives the version from
   them; release commits carry `[skip ci]`.
@@ -154,6 +150,6 @@ for D1 ops commands and GA4 events.
 - When code and the constitution disagree on a **subjective, hand-tuned** value
   (interaction feel, a deliberate WebGL visual), the shipped code is usually
   right: fix the constitution (with a sync-impact-report rationale), don't
-  degrade working UX to satisfy a spec number. See Gaps #2/#8 (resolved v1.5.0)
-  for precedent.
+  degrade working UX to satisfy the written number. See Gaps #2/#8 (resolved
+  v1.5.0) for precedent.
 
