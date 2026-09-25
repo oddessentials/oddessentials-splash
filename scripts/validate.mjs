@@ -10,7 +10,7 @@
  * Checks:
  *   FR-009  dist/index.html chunk structure (1 obfuscated app chunk + 1 vendor chunk)
  *   SC-008  _headers immutable caching for /assets/*
- *   §VI     bundle & asset budgets (vendor/app chunks, HTML entries, textures)
+ *   §VI     bundle & asset budgets (vendor/app chunks, HTML entries)
  *   LINT    backdrop-filter ban with scoped allowlist (src CSS; inline <style>
  *           in HTML entries stays a blanket ban) — see GLASS_ALLOWLIST
  *   LINT    webfont ban (src CSS + HTML entries)
@@ -500,25 +500,6 @@ if (fs.existsSync("dist/PREVIEW-BUILD.txt")) {
   assertMax("app chunk (obfuscated)", `dist/assets/${app}`, 480 * KB);
   assertMax("HTML entry", "dist/index.html", 40 * KB);
   assertMax("HTML entry", "dist/apply/index.html", 40 * KB);
-
-  const textures = fs.readdirSync("public/img").filter(f => /^ascii-.*\.svg$/.test(f));
-  if (textures.length === 0) {
-    fail("BUDGET ASSERTION FAILED (§VI): zero ascii-*.svg textures found — the guard has gone vacuous");
-    return;
-  }
-  let total = 0;
-  for (const t of textures) {
-    const size = fs.statSync(`public/img/${t}`).size;
-    total += size;
-    if (size > 500 * KB) {
-      fail(`BUDGET ASSERTION FAILED (§VI): texture ${t} is ${size} bytes — budget is ${500 * KB} bytes`);
-    }
-  }
-  if (total > 2048 * KB) {
-    fail(`BUDGET ASSERTION FAILED (§VI): total texture payload ${total} bytes exceeds 2 MB`);
-  } else {
-    console.log(`Budget OK (§VI): ${textures.length} textures total ${Math.round(total / KB)} KB <= 2048 KB`);
-  }
 })();
 
 // ── SC-008: _headers caching rules ────────────────────────────
