@@ -75,9 +75,21 @@ if (toggle) {
   }
 
   function setHum(progress) {
+    if (progress <= 0) {
+      if (!hum) return;
+      const t = ctx.currentTime;
+      const { o, o2, g } = hum;
+      g.gain.cancelScheduledValues(t);
+      g.gain.setValueAtTime(g.gain.value, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      o.stop(t + 0.2);
+      o2.stop(t + 0.2);
+      hum = null;
+      return;
+    }
     if (!enabled || !ensureContext()) return;
     const t = ctx.currentTime;
-    if (progress > 0 && !hum) {
+    if (!hum) {
       const o = ctx.createOscillator();
       const o2 = ctx.createOscillator();
       const f = ctx.createBiquadFilter();
@@ -95,17 +107,6 @@ if (toggle) {
       o2.start(t);
       hum = { o, o2, f, g };
     }
-    if (!hum) return;
-    if (progress <= 0) {
-      const { o, o2, g } = hum;
-      g.gain.cancelScheduledValues(t);
-      g.gain.setValueAtTime(g.gain.value, t);
-      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
-      o.stop(t + 0.2);
-      o2.stop(t + 0.2);
-      hum = null;
-      return;
-    }
     const freq = 48 + progress * progress * 180;
     hum.o.frequency.setTargetAtTime(freq, t, 0.05);
     hum.o2.frequency.setTargetAtTime(freq * 1.5, t, 0.05);
@@ -118,7 +119,7 @@ if (toggle) {
     try { localStorage.setItem(STORE_KEY, enabled ? "1" : "0"); } catch { /* storage unavailable */ }
     render();
     if (enabled) { ensureContext(); tick(1800, 0.05, 0.15); }
-    else if (ctx) { setHum(0); }
+    else setHum(0);
   }, { signal });
 
   const wake = () => { if (enabled) ensureContext(); };

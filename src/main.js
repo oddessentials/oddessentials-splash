@@ -480,11 +480,10 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       }
     };
 
-    // Guard: ignore events originating from nav elements
     const navPanel = document.getElementById('navPanel');
-    const navTrigger = document.getElementById('navTrigger');
-    const isNavEvent = (e) =>
-      (navPanel && navPanel.contains(e.target)) || (navTrigger && navTrigger.contains(e.target));
+    const CONTROL_SELECTOR = '#navPanel, #navTrigger, #hud a, #hud button';
+    const isControlEvent = (e) =>
+      !!(e.target && typeof e.target.closest === 'function' && e.target.closest(CONTROL_SELECTOR));
 
     const ac = new AbortController();
     const add = (t, h) => document.addEventListener(t, h, { signal: ac.signal });
@@ -498,12 +497,12 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       if (isGlitchExploding) burst(3, { duration: 0.5, width: 0.04 });
     });
 
-    add("mousedown", e => { if (!isNavEvent(e)) handleDown(e.clientX, e.clientY); });
-    add("mousemove", e => { if (!isNavEvent(e)) updatePointer(e.clientX, e.clientY); });
+    add("mousedown", e => { if (!isControlEvent(e)) handleDown(e.clientX, e.clientY); });
+    add("mousemove", e => { if (!isControlEvent(e)) updatePointer(e.clientX, e.clientY); });
     add("mouseup", handleUp);
     add("mouseleave", handleUp);
-    add("touchstart", e => { if (!isNavEvent(e) && e.touches.length) handleDown(e.touches[0].clientX, e.touches[0].clientY); });
-    addNP("touchmove", e => { e.preventDefault(); if (!isNavEvent(e) && e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
+    add("touchstart", e => { if (!isControlEvent(e) && e.touches.length) handleDown(e.touches[0].clientX, e.touches[0].clientY); });
+    addNP("touchmove", e => { e.preventDefault(); if (!isControlEvent(e) && e.touches.length) updatePointer(e.touches[0].clientX, e.touches[0].clientY); });
     add("touchend", handleUp);
     add("touchcancel", handleUp);
 
