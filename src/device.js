@@ -15,7 +15,8 @@ export const DESKTOP_PRESET = {
   bloom: { strength: 0.9, radius: 0.4, threshold: 0.6 },
   maxAnisotropy: Infinity,
   glitchMaxLines: 20,
-  glitchMaxNoise: 1.0
+  glitchMaxNoise: 1.0,
+  reflections: true
 };
 
 export const MOBILE_PRESET = {
@@ -27,7 +28,8 @@ export const MOBILE_PRESET = {
   bloom: { strength: 0.6, radius: 0.4, threshold: 0.85 },
   maxAnisotropy: 4,
   glitchMaxLines: 8,
-  glitchMaxNoise: 0.5
+  glitchMaxNoise: 0.5,
+  reflections: false
 };
 
 export const PRESET = isMobile ? MOBILE_PRESET : DESKTOP_PRESET;

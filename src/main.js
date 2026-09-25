@@ -41,7 +41,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     0.1,
     100
   );
-  camera.position.set(0, 0, 6.5);
+  camera.position.set(0, 1.35, 6.7);
+  camera.lookAt(0, -0.3, 0);
 
   const renderer = new THREE.WebGLRenderer({
     antialias: PRESET.antialias,
@@ -91,76 +92,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   scene.add(((l) => (l.position.set(-5, 3, 5), l.color.setHex(0x00ffff), l.intensity = 1.2, l))(new THREE.DirectionalLight()));
   scene.add(((l) => (l.position.set(5, -2, 4), l.color.setHex(0xff00ff), l.intensity = 1.0, l))(new THREE.DirectionalLight()));
   scene.add(((l) => (l.position.set(2, 4, 3), l.intensity = 0.4, l))(new THREE.DirectionalLight(0xffffff)));
-
-  // ———————————————————————— STATIC CANVAS TEXTURES ————————————————————————
-  function createStaticCanvasTexture(canvas) {
-    const tex = new THREE.CanvasTexture(canvas);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    tex.minFilter = THREE.LinearFilter;
-    tex.magFilter = THREE.LinearFilter;
-    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
-    tex.anisotropy = MAX_ANISOTROPY;
-    tex.generateMipmaps = false;
-    tex.needsUpdate = true; // uploads once and never again
-    return tex;
-  }
-
-  function makeDigitCanvas(char) {
-    const c = document.createElement("canvas");
-    c.width = c.height = 64;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, 64, 64);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "48px monospace";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(char, 32, 36);
-    return c;
-  }
-
-  function makeGoldenCanvas(text) {
-    const c = document.createElement("canvas");
-    c.width = 320;
-    c.height = 96;
-    const ctx = c.getContext("2d");
-    ctx.fillStyle = "#000000";
-    ctx.fillRect(0, 0, 320, 96);
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '48px "Times New Roman", Times, serif';
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText(text, 160, 48);
-    return c;
-  }
-
-  const goldenTexts = ["φ = 1.618…", "Ri = Ro / φ", "S = Ro / φ²"];
-
-  const digit0Tex = createStaticCanvasTexture(makeDigitCanvas("0"));
-  const digit1Tex = createStaticCanvasTexture(makeDigitCanvas("1"));
-
-  const sharedMat0 = new THREE.SpriteMaterial({
-    map: digit0Tex,
-    color: 0xffffff,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-  const sharedMat1 = new THREE.SpriteMaterial({
-    map: digit1Tex,
-    color: 0xffffff,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-
-  const goldenMats = goldenTexts.map(text => new THREE.SpriteMaterial({
-    map: createStaticCanvasTexture(makeGoldenCanvas(text)),
-    color: 0xffffff,
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  }));
 
   // ———————————————————————— MAIN INIT ————————————————————————
   let rafId = 0;
@@ -221,6 +152,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       hoverAmt: { value: 0.0 },
       rippleOrigin: { value: new THREE.Vector3(0, 0, 100) },
       rippleTime: { value: -1.0 },
+      floorY: { value: -1.6 },
       lightA: { value: new THREE.Color(0x2f8cff) },
       lightB: { value: new THREE.Color(0xff2fc8) }
     };
@@ -240,7 +172,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const fragmentShader = `
       uniform sampler2D atlas, frameA, frameB;
       uniform vec2 grid;
-      uniform float nChars, mixRatio, time, reveal, holdProgress, globalGreen, opacity, hoverAmt, rippleTime;
+      uniform float nChars, mixRatio, time, reveal, holdProgress, globalGreen, opacity, hoverAmt, rippleTime, floorY;
       uniform vec3 hoverPoint, rippleOrigin, lightA, lightB;
       varying vec2 vUv;
       varying vec3 vWorldPos;
@@ -275,8 +207,14 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         vec3 col = tint * boost + edge * 0.15 * sin(time * 3.0);
         float sweep = step(1.0 - holdProgress, vUv.y);
         col = mix(col, vec3(0.0, 1.0, 0.0), max(sweep, globalGreen));
-        col *= gl_FrontFacing ? 1.0 : 0.22;
-        gl_FragColor = vec4(col, cov * typeMask * opacity);
+        float alpha = cov * typeMask * opacity;
+        if (alpha < 0.02) discard;
+        #ifdef MIRROR
+          alpha *= 0.6 * exp(-max(0.0, floorY - vWorldPos.y) * 0.45);
+        #else
+          col *= gl_FrontFacing ? 1.0 : 0.22;
+        #endif
+        gl_FragColor = vec4(col, alpha);
       }
     `;
 
@@ -290,41 +228,181 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     cube.add(cubeBack);
     scene.add(cube);
 
-    // ———————————————————————— PARTICLES ————————————————————————
+    // ———————————————————————— STARFIELD (Points) ————————————————————————
+    const STAR_TILES = ["0", "1", "φ = 1.618…", "Ri = Ro / φ", "S = Ro / φ²"];
+    const STAR_TILE = 128;
+    const starCanvas = document.createElement("canvas");
+    starCanvas.width = STAR_TILE * STAR_TILES.length;
+    starCanvas.height = STAR_TILE;
+    {
+      const ctx = starCanvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      STAR_TILES.forEach((t, i) => {
+        ctx.font = i < 2 ? '88px "Courier New", monospace' : '24px "Times New Roman", Times, serif';
+        ctx.fillText(t, i * STAR_TILE + STAR_TILE / 2, STAR_TILE / 2 + (i < 2 ? 4 : 0));
+      });
+    }
+    const starTex = new THREE.CanvasTexture(starCanvas);
+    starTex.colorSpace = THREE.SRGBColorSpace;
+    starTex.minFilter = THREE.LinearMipmapLinearFilter;
+    starTex.magFilter = THREE.LinearFilter;
+    starTex.anisotropy = MAX_ANISOTROPY;
+    starTex.needsUpdate = true;
+
     const particleCount = PRESET.particleCount;
-    const particles = new THREE.Group();
+    const starGeometry = new THREE.BufferGeometry();
+    {
+      const pos = new Float32Array(particleCount * 3);
+      const cubePos = new Float32Array(particleCount * 3);
+      const tile = new Float32Array(particleCount);
+      const seed = new Float32Array(particleCount);
+      const size = new Float32Array(particleCount);
+      for (let i = 0; i < particleCount; i++) {
+        const r = Math.cbrt(64 + Math.random() * (512 - 64));
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(1 - 2 * Math.random());
+        const s = Math.sin(phi);
+        pos[i * 3] = r * s * Math.cos(theta);
+        pos[i * 3 + 1] = r * s * Math.sin(theta);
+        pos[i * 3 + 2] = r * Math.cos(phi);
+        const axis = Math.floor(Math.random() * 3), sign = Math.random() < 0.5 ? -1 : 1;
+        const u = (Math.random() - 0.5) * 2.2, v = (Math.random() - 0.5) * 2.2;
+        cubePos[i * 3 + axis] = 1.1 * sign;
+        cubePos[i * 3 + (axis + 1) % 3] = u;
+        cubePos[i * 3 + (axis + 2) % 3] = v;
+        const golden = Math.random() < 0.05;
+        tile[i] = golden ? 2 + Math.floor(Math.random() * 3) : (Math.random() < 0.5 ? 1 : 0);
+        seed[i] = Math.random();
+        size[i] = golden ? PRESET.goldenScale * 3.2 : PRESET.particleScale * 2.4;
+      }
+      starGeometry.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      starGeometry.setAttribute("aCubePos", new THREE.BufferAttribute(cubePos, 3));
+      starGeometry.setAttribute("aTile", new THREE.BufferAttribute(tile, 1));
+      starGeometry.setAttribute("aSeed", new THREE.BufferAttribute(seed, 1));
+      starGeometry.setAttribute("aSize", new THREE.BufferAttribute(size, 1));
+      starGeometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 64);
+    }
+
+    const starUniforms = {
+      atlas: { value: starTex },
+      nTiles: { value: STAR_TILES.length },
+      time: { value: 0 },
+      explode: { value: 0 },
+      assemble: { value: 1 },
+      uScale: { value: 1 },
+      rayOrigin: { value: new THREE.Vector3() },
+      rayDir: { value: new THREE.Vector3(0, 0, -1) },
+      repel: { value: 0 },
+      opacity: { value: 1 },
+      floorY: { value: -1.6 }
+    };
+    const starVertex = `
+      attribute vec3 aCubePos;
+      attribute float aTile, aSeed, aSize;
+      uniform float time, explode, assemble, uScale, repel, floorY;
+      uniform vec3 rayOrigin, rayDir;
+      varying float vTile, vAlpha;
+      varying float vDepthFade;
+      void main() {
+        vec3 p = mix(aCubePos, position, assemble);
+        vec3 drift = vec3(sin(time * (0.35 + aSeed * 0.4) + aSeed * 31.0), cos(time * (0.3 + aSeed * 0.5) + aSeed * 17.0), sin(time * (0.25 + aSeed * 0.3) + aSeed * 7.0)) * 0.35;
+        p += drift * assemble;
+        p *= 1.0 + explode * explode * 9.0;
+        vec4 wp = modelMatrix * vec4(p, 1.0);
+        vec3 toP = wp.xyz - rayOrigin;
+        float along = dot(toP, rayDir);
+        vec3 perp = toP - rayDir * along;
+        float d = length(perp);
+        wp.xyz += perp / max(d, 0.001) * repel * 0.9 * exp(-d * d * 0.9) * step(0.0, along);
+        vec4 mv = viewMatrix * wp;
+        gl_Position = projectionMatrix * mv;
+        gl_PointSize = clamp(aSize * uScale / -mv.z, 1.0, 220.0);
+        vTile = aTile;
+        vAlpha = 0.7 + 0.3 * sin(time * (1.2 + aSeed * 2.5) + aSeed * 40.0);
+        vDepthFade = smoothstep(0.6, 2.5, -mv.z);
+        #ifdef MIRROR
+          vAlpha *= 0.45 * exp(-max(0.0, floorY - wp.y) * 0.35);
+        #endif
+      }
+    `;
+    const starFragment = `
+      uniform sampler2D atlas;
+      uniform float nTiles, opacity;
+      varying float vTile, vAlpha, vDepthFade;
+      void main() {
+        vec2 uv = vec2((vTile + 0.08 + gl_PointCoord.x * 0.84) / nTiles, 0.92 - gl_PointCoord.y * 0.84);
+        float a = texture2D(atlas, uv).a;
+        if (a < 0.02) discard;
+        gl_FragColor = vec4(vec3(1.0), a * vAlpha * vDepthFade * opacity);
+      }
+    `;
+    const starMaterial = new THREE.ShaderMaterial({
+      uniforms: starUniforms, vertexShader: starVertex, fragmentShader: starFragment,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const particles = new THREE.Points(starGeometry, starMaterial);
+    particles.frustumCulled = false;
     scene.add(particles);
 
-    for (let i = 0; i < particleCount; i++) {
-      let sprite;
-      let scale = PRESET.particleScale;
+    // ———————————————————————— FLOOR + REFLECTIONS ————————————————————————
+    const FLOOR_Y = -1.6;
+    const mirror = new THREE.Group();
+    mirror.position.y = 2 * FLOOR_Y;
+    mirror.scale.y = -1;
+    scene.add(mirror);
 
-      if (Math.random() < 0.05) {
-        const mat = goldenMats[Math.floor(Math.random() * goldenMats.length)];
-        sprite = new THREE.Sprite(mat);
-        scale = PRESET.goldenScale;
-      } else {
-        sprite = new THREE.Sprite(Math.random() < 0.5 ? sharedMat1 : sharedMat0);
-      }
-
-      sprite.scale.setScalar(scale);
-
-      const r = Math.cbrt(64 + Math.random() * (512 - 64));
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(1 - 2 * Math.random());
-      const s = Math.sin(phi);
-      sprite.position.set(
-        r * s * Math.cos(theta),
-        r * s * Math.sin(theta),
-        r * Math.cos(phi)
-      );
-
-      sprite.userData.vx = (Math.random() - 0.5) * 0.003;
-      sprite.userData.vy = (Math.random() - 0.5) * 0.003;
-      sprite.userData.vz = (Math.random() - 0.5) * 0.003;
-
-      particles.add(sprite);
+    const mirrorDefines = { MIRROR: 1 };
+    const mirrorCubeMaterial = new THREE.ShaderMaterial({ uniforms, vertexShader, fragmentShader, defines: mirrorDefines, transparent: true, side: THREE.BackSide, depthWrite: false });
+    const mirrorCube = new THREE.Mesh(cubeGeometry, mirrorCubeMaterial);
+    const mirrorStarMaterial = new THREE.ShaderMaterial({
+      uniforms: starUniforms, vertexShader: starVertex, fragmentShader: starFragment, defines: mirrorDefines,
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+    });
+    const mirrorStars = new THREE.Points(starGeometry, mirrorStarMaterial);
+    mirrorStars.frustumCulled = false;
+    if (PRESET.reflections) {
+      mirror.add(mirrorCube);
+      mirror.add(mirrorStars);
     }
+
+    const floorUniforms = {
+      time: { value: 0 },
+      glowA: { value: new THREE.Color(0x2f8cff) },
+      glowB: { value: new THREE.Color(0xff2fc8) },
+      charge: { value: 0 },
+      flash: { value: 0 }
+    };
+    const floorMaterial = new THREE.ShaderMaterial({
+      uniforms: floorUniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+        varying vec2 vUv; varying vec3 vWorldPos;
+        void main() { vUv = uv; vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }
+      `,
+      fragmentShader: `
+        uniform float time, charge, flash; uniform vec3 glowA, glowB;
+        varying vec2 vUv; varying vec3 vWorldPos;
+        void main() {
+          float r = length(vWorldPos.xz);
+          float grid = 0.0;
+          vec2 g = abs(fract(vWorldPos.xz * 0.5) - 0.5) / fwidth(vWorldPos.xz * 0.5);
+          grid = 1.0 - min(min(g.x, g.y), 1.0);
+          float fade = exp(-r * 0.22);
+          vec3 glow = mix(glowA, glowB, 0.5 + 0.5 * sin(time * 0.4 + vWorldPos.x * 0.3)) * exp(-r * r * 0.35) * (0.35 + charge * 1.2 + flash * 2.0);
+          vec3 col = grid * fade * 0.16 * glowA + glow;
+          float alpha = 0.75 * (1.0 - exp(-r * 0.35)) + 0.22;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `
+    });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), floorMaterial);
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = FLOOR_Y;
+    floor.renderOrder = 5;
+    scene.add(floor);
 
     // ———————————————————————— INTERACTION ————————————————————————
     let pointerX = 0, pointerY = 0, isPointerDown = false;
@@ -455,7 +533,9 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, PRESET.maxDpr));
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
+      starUniforms.uScale.value = window.innerHeight * 0.5 * renderer.getPixelRatio();
     }, { signal: ac.signal });
+    starUniforms.uScale.value = window.innerHeight * 0.5 * renderer.getPixelRatio();
 
     const clock = new THREE.Clock();
 
@@ -525,23 +605,22 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
         }
       }
 
-      particles.children.forEach(p => {
-        p.position.x += p.userData.vx * dt60;
-        p.position.y += p.userData.vy * dt60;
-        p.position.z += p.userData.vz * dt60;
-
-        if (isExploding) {
-          const gain = Math.pow(1.03, dt60);
-          p.userData.vx *= gain;
-          p.userData.vy *= gain;
-          p.userData.vz *= gain;
-        } else if (p.position.length() > 8) {
-          p.position.multiplyScalar(0.1);
-        }
-
-      });
-
+      starUniforms.time.value = elapsed;
+      starUniforms.rayOrigin.value.copy(raycaster.ray.origin);
+      starUniforms.rayDir.value.copy(raycaster.ray.direction);
+      starUniforms.repel.value += ((isPointerDown ? 0.0 : 1.0) - starUniforms.repel.value) * Math.min(1, 0.08 * dt60);
+      if (isExploding) starUniforms.explode.value = Math.min(1, starUniforms.explode.value + 0.012 * dt60);
       particles.rotation.y = elapsed * 0.03;
+      mirrorStars.rotation.copy(particles.rotation);
+      mirrorCube.rotation.copy(cube.rotation);
+      mirrorCube.scale.copy(cube.scale);
+      floorUniforms.time.value = elapsed;
+      floorUniforms.charge.value = holdProgress;
+
+      const camTx = pointerX * 0.42, camTy = 1.35 + pointerY * 0.28;
+      camera.position.x += (camTx - camera.position.x) * Math.min(1, 0.04 * dt60);
+      camera.position.y += (camTy - camera.position.y) * Math.min(1, 0.04 * dt60);
+      camera.lookAt(0, -0.3, 0);
 
       if (isExploding) {
         const t = (performance.now() - explodeStart) / 1000;
@@ -584,11 +663,13 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
       backMaterial.dispose();
       atlasTex.dispose();
       frames.forEach(t => t.dispose());
-      digit0Tex.dispose();
-      digit1Tex.dispose();
-      sharedMat0.dispose();
-      sharedMat1.dispose();
-      goldenMats.forEach(m => { m.map.dispose(); m.dispose(); });
+      mirrorCubeMaterial.dispose();
+      starGeometry.dispose();
+      starMaterial.dispose();
+      mirrorStarMaterial.dispose();
+      starTex.dispose();
+      floor.geometry.dispose();
+      floorMaterial.dispose();
       composer.passes.forEach(p => { if (p.dispose) p.dispose(); });
 
       renderer.dispose();
