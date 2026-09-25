@@ -6,6 +6,7 @@
 // Contract: specs/006-chromatic-glitch/contracts/glitch-events.md
 
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
+import { PRESET } from "./device.js";
 
 // ———————————————————————— CONSTANTS ————————————————————————
 const GLITCH_HOLD_DURATION = 1800;
@@ -32,10 +33,6 @@ let chromaticPass = null;
 let explosionStartTime = 0;
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const isMobile =
-  /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(
-    navigator.userAgent,
-  ) || window.innerWidth < 768;
 
 // ———————————————————————— DOM REFERENCES ————————————————————————
 const container = document.getElementById("glitchContainer");
@@ -406,9 +403,8 @@ gl_FragColor=vec4(c,1.0);}`,
       return;
     }
 
-    // Mobile-optimized explosion: reduced complexity (FR-024)
-    const maxLines = isMobile ? 8 : 20;
-    const maxNoise = isMobile ? 0.5 : 1.0;
+    const maxLines = PRESET.glitchMaxLines;
+    const maxNoise = PRESET.glitchMaxNoise;
 
     function explosionLoop() {
       const elapsed = performance.now() - explosionStartTime;

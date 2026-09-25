@@ -2,6 +2,7 @@ import './styles.css';
 import './nav.js';
 import './keyboard.js';
 import './glitch.js';
+import { PRESET } from './device.js';
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -22,11 +23,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     success: () => navigator.vibrate?.([60, 50, 100])
   };
 
-  const isMobile =
-    /Mobi|Android|iPhone|iPad|iPod|webOS|BlackBerry|IEMobile|Opera Mini/i.test(
-      navigator.userAgent
-    ) || window.innerWidth < 768;
-  const MAX_DPR = isMobile ? 1.5 : 2;
 
   const TEXTURES = [
     "/img/ascii-02.svg",
@@ -54,11 +50,11 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   camera.position.set(0, 0, 6.5);
 
   const renderer = new THREE.WebGLRenderer({
-    antialias: !isMobile,
+    antialias: PRESET.antialias,
     alpha: false,
     powerPreference: "high-performance"
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAX_DPR));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, PRESET.maxDpr));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   document.body.appendChild(renderer.domElement);
@@ -66,16 +62,16 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
   renderer.domElement.setAttribute('aria-label', 'Interactive rotating 3D ASCII cube');
 
   const maxAniso = renderer.capabilities.getMaxAnisotropy();
-  const MAX_ANISOTROPY = isMobile ? Math.min(4, maxAniso) : maxAniso;
+  const MAX_ANISOTROPY = Math.min(PRESET.maxAnisotropy, maxAniso);
 
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
   composer.addPass(
     new UnrealBloomPass(
       new THREE.Vector2(window.innerWidth, window.innerHeight),
-      isMobile ? 0.6 : 0.9,
-      0.4,
-      isMobile ? 0.85 : 0.6
+      PRESET.bloom.strength,
+      PRESET.bloom.radius,
+      PRESET.bloom.threshold
     )
   );
 
@@ -247,27 +243,27 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     scene.add(cube);
 
     // ———————————————————————— PARTICLES ————————————————————————
-    const particleCount = isMobile ? 300 : 800;
+    const particleCount = PRESET.particleCount;
     const particles = new THREE.Group();
     scene.add(particles);
 
     for (let i = 0; i < particleCount; i++) {
       let sprite;
-      let scale = isMobile ? 0.18 : 0.14;
+      let scale = PRESET.particleScale;
 
       if (Math.random() < 0.05) {
         const mat = goldenMats[Math.floor(Math.random() * goldenMats.length)];
         sprite = new THREE.Sprite(mat);
-        scale = isMobile ? 0.38 : 0.3;
+        scale = PRESET.goldenScale;
       } else {
         sprite = new THREE.Sprite(Math.random() < 0.5 ? sharedMat1 : sharedMat0);
       }
 
       sprite.scale.setScalar(scale);
 
-      const r = 4 + Math.random() * 4;
+      const r = Math.cbrt(64 + Math.random() * (512 - 64));
       const theta = Math.random() * Math.PI * 2;
-      const phi = Math.random() * Math.PI;
+      const phi = Math.acos(1 - 2 * Math.random());
       const s = Math.sin(phi);
       sprite.position.set(
         r * s * Math.cos(theta),
@@ -404,6 +400,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, PRESET.maxDpr));
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
     }, { signal: ac.signal });
@@ -444,10 +441,11 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           targetRotY = holdBaseRotY + pointerX * 0.5;
         }
 
-        velX += (targetRotX - cube.rotation.x) * spring;
-        velY += (targetRotY - cube.rotation.y) * spring;
-        velX *= damping;
-        velY *= damping;
+        const damp = Math.pow(damping, dt60);
+        velX += (targetRotX - cube.rotation.x) * spring * dt60;
+        velY += (targetRotY - cube.rotation.y) * spring * dt60;
+        velX *= damp;
+        velY *= damp;
         cube.rotation.x += velX;
         cube.rotation.y += velY;
       }
@@ -475,7 +473,6 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
           p.position.multiplyScalar(0.1);
         }
 
-        p.rotation.z += 0.01 * dt60;
       });
 
       particles.rotation.y = elapsed * 0.03;

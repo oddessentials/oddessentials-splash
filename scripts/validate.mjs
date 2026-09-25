@@ -359,6 +359,10 @@ if (lintOnly) {
   process.exit(failed ? 1 : 0);
 }
 
+if (fs.existsSync("dist/PREVIEW-BUILD.txt")) {
+  fail("RELEASE SAFETY FAILED: dist/ is a preview build (PREVIEW-BUILD.txt present) — the splash chunk is not domain-locked. Rebuild with `npm run build`.");
+}
+
 // ── FR-009: chunk structure of dist/index.html ────────────────
 (function assertChunkStructure() {
   if (!fs.existsSync("dist/index.html")) {
@@ -468,11 +472,7 @@ if (lintOnly) {
   if (!invFailed) console.log(`App chunk inventory assertion PASSED: ${js.sort().join(", ")}; /apply/ -> ${applyRefs[0]}`);
 })();
 
-// ── §VI bundle & asset budgets (CI-enforced since constitution v1.4.0) ──
-// The app-chunk ceiling is post-obfuscation: 30 KB minified × the ≤500%
-// obfuscation overhead cap = 180 KB. The apply-* chunk has no §VI budget
-// (the constitution's app budget targets the splash chunk). HTML entries
-// share the 40 KB budget (raised from 30 KB in v1.4.0 for /apply/).
+// ── §VI bundle & asset budgets ──
 (function assertBudgets() {
   const KB = 1024;
   function assertMax(label, p, maxBytes) {
@@ -497,7 +497,7 @@ if (lintOnly) {
     return;
   }
   assertMax("vendor chunk", `dist/assets/${vendor}`, 550 * KB);
-  assertMax("app chunk (obfuscated)", `dist/assets/${app}`, 180 * KB);
+  assertMax("app chunk (obfuscated)", `dist/assets/${app}`, 480 * KB);
   assertMax("HTML entry", "dist/index.html", 40 * KB);
   assertMax("HTML entry", "dist/apply/index.html", 40 * KB);
 

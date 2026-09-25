@@ -5,13 +5,15 @@ import path from "path";
 
 const { obfuscate } = JavaScriptObfuscator;
 
-const assetsDir = "./dist/assets";
+const distDir = process.env.OE_DIST_DIR || "./dist";
+const assetsDir = path.join(distDir, "assets");
+const isPreview = process.env.OE_PREVIEW === "1";
 
 // FR-014: Build-time assertion — verify obfuscator input set matches app chunk from dist/index.html
 (function assertObfuscatorInput() {
-  const htmlPath = "./dist/index.html";
+  const htmlPath = path.join(distDir, "index.html");
   if (!fs.existsSync(htmlPath)) {
-    console.error("ASSERTION FAILED (FR-014): dist/index.html not found — run build first");
+    console.error(`ASSERTION FAILED (FR-014): ${htmlPath} not found — run build first`);
     process.exit(1);
   }
   const html = fs.readFileSync(htmlPath, "utf8");
@@ -100,14 +102,13 @@ for (const file of fs.readdirSync(assetsDir)) {
   if (!file.endsWith(".js")) continue;
 
   if (file.startsWith("index")) {
-    // Splash app chunk: obfuscated AND domain-locked (production-only execution)
     const code = fs.readFileSync(full, "utf8");
-    const result = obfuscate(code, {
+    const result = obfuscate(code, isPreview ? BASE_OPTIONS : {
       ...BASE_OPTIONS,
       domainLock: ["oddessentials.ai", "www.oddessentials.ai"]
     });
     fs.writeFileSync(full, result.getObfuscatedCode(), "utf8");
-    console.log("Obfuscated with domain lock:", file);
+    console.log(isPreview ? "Obfuscated (PREVIEW, no domain lock):" : "Obfuscated with domain lock:", file);
   } else if (file.startsWith("apply")) {
     // /apply form chunk: obfuscated but NOT domain-locked — it must execute on
     // *.pages.dev previews and `wrangler pages dev` for D1/Turnstile E2E testing,
@@ -123,4 +124,8 @@ for (const file of fs.readdirSync(assetsDir)) {
     console.log("Obfuscated (no domain lock):", file);
   }
   // vendor/three chunk: left as-is (public library code)
+}
+
+if (isPreview) {
+  fs.writeFileSync(path.join(distDir, "PREVIEW-BUILD.txt"), "Preview build: splash chunk is NOT domain-locked. Never deploy to production.\n");
 }
