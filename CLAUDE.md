@@ -40,7 +40,12 @@ npm run build && npx wrangler pages dev dist   # http://127.0.0.1:8788/apply
 index.html              Splash entry (Vite). Critical inline CSS + init IIFE + GA4 + JSON-LD only.
 apply/index.html        /apply/ entry (Vite). Fully static markup — every form question in HTML.
 src/
-  main.js               WebGL cube: scene, shaders, particles, interaction, lifecycle.
+  main.js               WebGL scene: glyph-atlas cube, Points starfield, floor + reflections,
+                        camera, lightning triggers, terminal post pass, interaction, lifecycle.
+  frames.js             The four logo frames as run-length glyph indices (drawn via the atlas).
+  lightning.js          createLightning(): pooled procedural bolts as additive ribbons (exports).
+  hud.js                Boot sequence, prompt/tagline, apply CTA, hold ring, first-visit hint, GA4 events.
+  audio.js              Opt-in WebAudio synth (hum, cracks, ticks) driven by document events.
   nav.js keyboard.js glitch.js   Splash modules (see §VIII inter-module CustomEvent contract).
   device.js             Device tier detection + DESKTOP_PRESET / MOBILE_PRESET (pure, exports only).
   styles.css            Extracted splash CSS (nav, focus, responsive, reduced-motion).
@@ -49,7 +54,7 @@ functions/
   incubate-submit.js    Cloudflare Pages Function: validate→Turnstile→rate-limit→D1→Resend.
   schema.sql            D1 schema (database oe-incubation, binding DB).
 public/
-  img/                  ASCII SVG textures (ascii-*.svg) + favicons/.
+  img/                  favicons/, nav icons, OG images.
   <slug>/index.html     Static campaign pages (forged, force-multiplier, ai-lab).
   _headers _redirects sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single source of truth for CI + git hooks (see below).
@@ -95,7 +100,7 @@ These are enforced mechanically by `validate.mjs`. Check them before you push:
    and every later rule that sets `Cache-Control` must first detach it with
    `! Cache-Control` (Pages comma-merges otherwise).
 3. **§VI budgets:** vendor ≤550 KB, obfuscated app ≤480 KB, each HTML entry
-   ≤40 KB, each texture ≤500 KB, total textures ≤2 MB.
+   ≤40 KB.
 4. **`backdrop-filter` ban:** forbidden in `src/*.css` and HTML inline `<style>`
    except the `GLASS_ALLOWLIST` in `validate.mjs` (currently `.nav-panel.open`,
    ≤8px blur). Adding a glass surface means adding a reviewed allowlist entry.
