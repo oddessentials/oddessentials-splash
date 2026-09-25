@@ -1,3 +1,20 @@
+# [1.23.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.22.0...v1.23.0) (2026-09-25)
+
+
+### Bug Fixes
+
+* **splash:** stop the hum on sound-off, keep HUD clicks off the cube ([370b961](https://github.com/oddessentials/oddessentials-splash/commit/370b9612dc03bd67b864b0fc52482b30379c4534))
+* **webgl:** device presets, dt-scaled spring, even starfield shell, preview builds, browser smoke test ([2ac7393](https://github.com/oddessentials/oddessentials-splash/commit/2ac7393ac85200d937775376d0b175223208df9e))
+
+
+### Features
+
+* **splash:** boot sequence, HUD, hold ring, first-visit hint, view transition ([39a6e01](https://github.com/oddessentials/oddessentials-splash/commit/39a6e0175a68009010db9acbb8e91f6136403c39))
+* **splash:** opt-in synth audio, portrait framing, mobile HUD wrap ([5ea55e2](https://github.com/oddessentials/oddessentials-splash/commit/5ea55e2a57252a96381a8c6e6d15dcd060be7b53))
+* **webgl:** draw cube faces from a glyph atlas instead of SVG textures ([3b04646](https://github.com/oddessentials/oddessentials-splash/commit/3b04646ba5b0ea6729d669b009bc1eedb697ea94))
+* **webgl:** lightning arcs and terminal post pass ([5f18cd8](https://github.com/oddessentials/oddessentials-splash/commit/5f18cd874633c54d54da111c0e73fc79fa3029c3))
+* **webgl:** points starfield, reflective floor, camera parallax ([607161b](https://github.com/oddessentials/oddessentials-splash/commit/607161b5e806333725ab9ba313612fc8da3e5d1b))
+
 # [1.22.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.21.9...v1.22.0) (2026-09-24)
 
 
