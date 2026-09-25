@@ -1,6 +1,6 @@
 # **OddEssentials — ASCII Cube Splash**
 
-An immersive ASCII-driven splash experience for **oddessentials.ai**, built with **Three.js**, custom shaders, and high-resolution ASCII SVG textures.
+An immersive ASCII-driven splash experience for **oddessentials.ai**, built with **Three.js** and custom shaders.
 
 Production workflow includes:
 
@@ -26,7 +26,7 @@ Cloudflare Pages never builds from your repo — it receives **prebuilt artifact
 
 * **Vite 7** (bundler, dev server, hashed output)
 * **Three.js** (WebGL + postprocessing)
-* **Custom GLSL shaders** (ASCII blending, transitions, effects)
+* **Custom GLSL shaders** (glyph-atlas cube, starfield, lightning, terminal post pass)
 * **javascript-obfuscator** with **domain lock**
 * **SVGO 4** for texture compression
 * **Cloudflare Pages** (static hosting)
@@ -77,11 +77,6 @@ Local preview of production build.
 
 # 🖼️ SVG Optimization (SVGO)
 
-Your ASCII textures are large (~300 KB each), so:
-
-* Comments, metadata, and unnecessary elements are removed
-* `viewBox` is preserved to avoid scaling bugs
-
 Run manually:
 
 ```bash
@@ -100,21 +95,8 @@ You do **not** attach a GitHub repo to Cloudflare.
 # ⚡ Performance Notes
 
 * Heavy vendor chunk (`three.js`) cached forever due to hashing
-* App chunk (your logic) is small + obfuscated
-* ASCII textures preload early:
-
-```html
-<link rel="preload" as="image" href="/img/ascii-01.svg" />
-...
-```
-
-* Loading screen stays up until:
-
-  * WebGL initializes
-  * First texture loads
-  * Shaders are ready
-
-You now have **progressive texture loading**, so the cube appears sooner.
+* App chunk (your logic) is obfuscated
+* No image textures: the cube faces are drawn from a canvas glyph atlas and a 4 KB frame module
 
 ---
 

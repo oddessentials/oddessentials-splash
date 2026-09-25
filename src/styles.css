@@ -873,3 +873,27 @@
   .hud, .hud-cta, .hud-cta-arrow, .hud-hint, .hold-ring { transition-duration: 0.01ms !important; }
   .hud-cursor { animation: none !important; }
 }
+
+.hud-audio {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  min-height: 44px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: rgba(0, 255, 0, 0.5);
+  background: none;
+  border: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.3s var(--smooth-ease);
+}
+
+.hud-audio:hover, .hud-audio[aria-pressed="true"] { color: var(--green); }
+.hud-audio:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+
+@media (max-width: 767px) {
+  .hud-prompt { white-space: normal; max-width: calc(100vw - 140px); line-height: 1.5; }
+}

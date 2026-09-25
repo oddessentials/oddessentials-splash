@@ -3,6 +3,7 @@ import './nav.js';
 import './keyboard.js';
 import './glitch.js';
 import './hud.js';
+import './audio.js';
 import { PRESET } from './device.js';
 import { GRID_W, GRID_H, CHARS, FRAMES } from './frames.js';
 import { createLightning } from './lightning.js';
@@ -43,7 +44,8 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     0.1,
     100
   );
-  camera.position.set(0, 1.35, 6.7);
+  const CAM_Z = () => Math.max(6.7, 3.9 / (2 * Math.tan(THREE.MathUtils.degToRad(20)) * camera.aspect));
+  camera.position.set(0, 1.35, CAM_Z());
   camera.lookAt(0, -0.3, 0);
 
   const renderer = new THREE.WebGLRenderer({
@@ -458,6 +460,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     const strikeCube = (rMin, rMax, opts) => {
       if (reducedMotion.matches) return;
       lightning.strike(randomShellPoint(tmpFrom, rMin, rMax), randomCubePoint(tmpTo), opts);
+      document.dispatchEvent(new CustomEvent("lightning-strike", { detail: { intensity: Math.min(1, (opts.width || 0.03) / 0.06) } }));
     };
     const burst = (count, opts) => { for (let i = 0; i < count; i++) strikeCube(3.5, 7, opts); floorUniforms.flash.value = 1; };
 
@@ -596,6 +599,7 @@ if (typeof window !== "undefined" && window[GLOBAL_FLAG]) {
     window.addEventListener("resize", () => {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
+      camera.position.z = CAM_Z();
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, PRESET.maxDpr));
       renderer.setSize(window.innerWidth, window.innerHeight);
       composer.setSize(window.innerWidth, window.innerHeight);
