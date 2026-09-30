@@ -129,8 +129,6 @@ enforces them in both directions, so to add one you must:
 - Add a `/<slug>/assets/*` stanza to `public/_headers` (detach + immutable) if
   the page has its own `assets/`; add the route to `sitemap.xml` and `llms.txt`.
 
-Existing pages: `/forged/`, `/force-multiplier/`, `/ai-lab/`.
-
 ## /apply/ incubation form
 
 Static markup in `apply/index.html` (crawlable), progressively enhanced by
