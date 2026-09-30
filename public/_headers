@@ -63,6 +63,10 @@
   ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
+/game-servers/assets/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
 # Favicons — unhashed, so a week rather than immutable
 /img/favicons/*
   ! Cache-Control
