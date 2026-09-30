@@ -1,3 +1,10 @@
+# [1.24.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.23.0...v1.24.0) (2026-09-30)
+
+
+### Features
+
+* **game-servers:** add the /game-servers/ landing page ([dd98f5f](https://github.com/oddessentials/oddessentials-splash/commit/dd98f5f32e632d087836c3b5f9e2d76d8bf61c3d)), closes [#d9ab4](https://github.com/oddessentials/oddessentials-splash/issues/d9ab4) [#4fb3e8](https://github.com/oddessentials/oddessentials-splash/issues/4fb3e8) [#3fc9b0](https://github.com/oddessentials/oddessentials-splash/issues/3fc9b0)
+
 # [1.23.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.22.0...v1.23.0) (2026-09-25)
 
 
