@@ -1,3 +1,10 @@
+# [1.25.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.24.0...v1.25.0) (2026-10-20)
+
+
+### Features
+
+* **nav:** feature Agent Guild at the top of the splash nav ([172a0f3](https://github.com/oddessentials/oddessentials-splash/commit/172a0f3ca29035add48c8c6f9fe8677d5ec914d6))
+
 # [1.24.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.23.0...v1.24.0) (2026-09-30)
 
 
