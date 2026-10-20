@@ -15,6 +15,10 @@
 
 - [Buy the Lab a Beer](https://oddessentials.ai/donate/): Tip jar for the free and open-source tools Odd Essentials publishes. One-time contributions of $5, $15, $50 or a custom amount, processed by Stripe. Odd Essentials is an LLC, not a charity, so contributions are not tax-deductible and buy no goods or services.
 
+## Products
+
+- [Agent Guild](https://agentguild.oddessentials.ai/): Your coding agents, at work in a living world. A free npm package that runs coding-agent terminal sessions (such as Claude Code and Codex CLI) from one browser page, and Agent Guild: World, a premium 3D view where each session appears as a character (coming soon to Steam).
+
 ## Incubatees & apps
 
 - [Schuylkill Hub](https://schuylkillhub.com): Structured local research and discovery platform — AI-ready websites, local SEO, structured data, business profile cleanup.
