@@ -1,3 +1,14 @@
+# [1.27.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.26.0...v1.27.0) (2026-10-25)
+
+
+### Features
+
+* **ai-911:** add the /ai-911/ Silicon Cross emergency page ([78fc5fe](https://github.com/oddessentials/oddessentials-splash/commit/78fc5feb89ec24cb3f4fda0ac5bc7d5fede690fc))
+* **ai-alchemy:** add the /ai-alchemy/ game-maker landing page ([fbb3343](https://github.com/oddessentials/oddessentials-splash/commit/fbb334373d27852aabfbeea0dbfe300f4a2af15c))
+* **ai-alchemy:** headline "Shit into gold." ([a9bf425](https://github.com/oddessentials/oddessentials-splash/commit/a9bf425bc4ab7a4e8b01e46e3d7f90b3486f727c))
+* **sloppy:** add the /sloppy/ AI app rescue landing page ([d9cd43b](https://github.com/oddessentials/oddessentials-splash/commit/d9cd43b20970c161dfa409623078b9fc74554b89))
+* **vote:** add the /vote/ one-tap poll across the three AI pages ([8114a62](https://github.com/oddessentials/oddessentials-splash/commit/8114a62f91f67f6bd175e969f662f823f5290fb1))
+
 # [1.26.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.25.0...v1.26.0) (2026-10-20)
 
 
