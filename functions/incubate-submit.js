@@ -32,7 +32,7 @@ const ALLOWED_ORIGINS = [
 const REQUIRED_FIELDS = ['name', 'email', 'summary', 'lane'];
 const VALID_LANES = [
   'ai-ready-presence', 'ai-native-product', 'ai-agent-workflow',
-  'structured-data', 'research-strategy', 'ai-slop', 'not-sure',
+  'structured-data', 'research-strategy', 'ai-slop', 'ai-alchemy', 'not-sure',
 ];
 
 export async function onRequestPost(context) {

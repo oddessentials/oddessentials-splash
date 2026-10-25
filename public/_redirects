@@ -12,6 +12,9 @@
 /slop /ai-slop/ 301
 /rescue /ai-slop/ 301
 
+# Short alias for the AI Alchemy (game makers) campaign — /ai-alchemy/ is canonical.
+/alchemy /ai-alchemy/ 301
+
 # Retired icon URLs that shipped in earlier <head>/manifest versions and are
 # still re-requested by crawlers. Redirect to the closest surviving icon so
 # they don't soft-404 into week-cached splash HTML. Explicit lines only — a

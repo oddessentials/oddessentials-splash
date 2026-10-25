@@ -162,6 +162,8 @@
               <span>Research &amp; strategy</span></label>
             <label class="choice"><input type="radio" name="lane" value="ai-slop" />
               <span>Rescue an AI-built app that&rsquo;s gone sideways</span></label>
+            <label class="choice"><input type="radio" name="lane" value="ai-alchemy" />
+              <span>Turn an AI-made game or prototype into a real game</span></label>
             <label class="choice"><input type="radio" name="lane" value="not-sure" />
               <span>Not sure yet — exploring fit</span></label>
           </div>
@@ -482,6 +484,41 @@
               <span class="opt">(optional)</span></label>
             <input type="text" id="f_code_home" name="code_location" enterkeyhint="next" maxlength="300"
               placeholder="e.g. private GitHub repo, can invite a reviewer" />
+          </div>
+        </div>
+
+        <!-- Branch: game development (the /ai-alchemy/ campaign) -->
+        <div class="branch" data-lanes="ai-alchemy">
+          <h3 class="branch-title">The game</h3>
+
+          <div class="field">
+            <label for="f_game_stage">Where is the game today? <span class="opt">(optional)</span></label>
+            <select id="f_game_stage" name="game_stage">
+              <option value="">—</option>
+              <option value="idea">An idea and some notes</option>
+              <option value="prototype">A rough prototype</option>
+              <option value="vertical-slice">A vertical slice or demo</option>
+              <option value="production">In production</option>
+              <option value="launched">Launched, needs help</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_game_engine">Engine and target platforms? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_game_engine" name="game_engine" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. Godot, PC via Steam; or none chosen yet" />
+          </div>
+
+          <div class="field">
+            <label for="f_game_ai">How are you using AI so far? <span class="opt">(optional)</span></label>
+            <textarea id="f_game_ai" name="game_ai_use" rows="2" maxlength="2000"
+              placeholder="e.g. concept art, code from a coding agent, NPC dialogue, nothing yet..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_game_help">Where do you most need the alchemy? <span class="opt">(optional)</span></label>
+            <textarea id="f_game_help" name="game_help" rows="2" maxlength="2000"
+              placeholder="e.g. a consistent art style, multiplayer, a demo for a festival, launch and servers..."></textarea>
           </div>
         </div>
 
