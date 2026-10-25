@@ -6,6 +6,10 @@
 # canonical (exact match for the "what is an AI lab" query).
 /lab /ai-lab/ 301
 
+# Short aliases for the Sloppy (AI app rescue) campaign — /sloppy/ is canonical.
+/slop /sloppy/ 301
+/rescue /sloppy/ 301
+
 # Retired icon URLs that shipped in earlier <head>/manifest versions and are
 # still re-requested by crawlers. Redirect to the closest surviving icon so
 # they don't soft-404 into week-cached splash HTML. Explicit lines only — a

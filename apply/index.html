@@ -160,6 +160,8 @@
               <span>Structured data / content system</span></label>
             <label class="choice"><input type="radio" name="lane" value="research-strategy" />
               <span>Research &amp; strategy</span></label>
+            <label class="choice"><input type="radio" name="lane" value="slop-rescue" />
+              <span>Rescue an AI-built app that&rsquo;s gone sideways</span></label>
             <label class="choice"><input type="radio" name="lane" value="not-sure" />
               <span>Not sure yet — exploring fit</span></label>
           </div>
@@ -444,6 +446,42 @@
             <label for="f_competitors">Existing solutions or competitors people use today?
               <span class="opt">(optional)</span></label>
             <textarea id="f_competitors" name="competitors" rows="2" maxlength="2000"></textarea>
+          </div>
+        </div>
+
+        <!-- Branch: AI-built app rescue (the /sloppy/ campaign) -->
+        <div class="branch" data-lanes="slop-rescue">
+          <h3 class="branch-title">The app that needs rescuing</h3>
+
+          <div class="field">
+            <label for="f_built_with">What built it? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_built_with" name="built_with" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. an AI app builder, a coding agent, a contractor plus a chatbot..." />
+          </div>
+
+          <div class="field">
+            <label for="f_app_live">Is it live with real users? <span class="opt">(optional)</span></label>
+            <select id="f_app_live" name="app_live">
+              <option value="">—</option>
+              <option value="live-paying">Yes, with paying customers</option>
+              <option value="live">Yes, but not paying yet</option>
+              <option value="internal">Internal use only</option>
+              <option value="not-live">Not launched yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_broken">What&rsquo;s breaking, or what are you afraid to touch?
+              <span class="opt">(optional)</span></label>
+            <textarea id="f_broken" name="whats_broken" rows="3" maxlength="2000"
+              placeholder="e.g. every fix breaks something else, logins fail at random, nobody can explain how billing works..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_code_home">Where does the code live, and can you share access?
+              <span class="opt">(optional)</span></label>
+            <input type="text" id="f_code_home" name="code_location" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. private GitHub repo, can invite a reviewer" />
           </div>
         </div>
 
