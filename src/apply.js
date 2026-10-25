@@ -63,6 +63,17 @@ function applyBranching() {
   });
 }
 
+function presetLane() {
+  if (currentLane()) return null;
+  const wanted = new URLSearchParams(window.location.search).get('lane');
+  if (!wanted) return null;
+  const radio = [...form.querySelectorAll('input[name="lane"]')].find(r => r.value === wanted);
+  if (!radio) return null;
+  radio.checked = true;
+  applyBranching();
+  return wanted;
+}
+
 function isFieldVisible(el) {
   return !el.closest('.branch[hidden]');
 }
@@ -524,7 +535,11 @@ function init() {
     showStep(0, { focusHeading: false });
   }
 
-  track('incubation_form_opened', { surface: 'apply_page' });
+  // Campaign pages deep-link a lane (/apply/?lane=ai-slop). Preselect it
+  // only when the visitor hasn't already chosen one — a restored draft wins.
+  const linkedLane = presetLane();
+
+  track('incubation_form_opened', { surface: 'apply_page', ...(linkedLane && { lane: linkedLane }) });
 }
 
 init();

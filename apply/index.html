@@ -160,6 +160,12 @@
               <span>Structured data / content system</span></label>
             <label class="choice"><input type="radio" name="lane" value="research-strategy" />
               <span>Research &amp; strategy</span></label>
+            <label class="choice"><input type="radio" name="lane" value="ai-slop" />
+              <span>Rescue an AI-built app that&rsquo;s gone sideways</span></label>
+            <label class="choice"><input type="radio" name="lane" value="ai-alchemy" />
+              <span>Turn an AI-made game or prototype into a real game</span></label>
+            <label class="choice"><input type="radio" name="lane" value="ai-911" />
+              <span>AI emergency: something is broken or doing damage right now</span></label>
             <label class="choice"><input type="radio" name="lane" value="not-sure" />
               <span>Not sure yet — exploring fit</span></label>
           </div>
@@ -444,6 +450,111 @@
             <label for="f_competitors">Existing solutions or competitors people use today?
               <span class="opt">(optional)</span></label>
             <textarea id="f_competitors" name="competitors" rows="2" maxlength="2000"></textarea>
+          </div>
+        </div>
+
+        <!-- Branch: AI-built app rescue (the /ai-slop/ campaign) -->
+        <div class="branch" data-lanes="ai-slop">
+          <h3 class="branch-title">The app that needs rescuing</h3>
+
+          <div class="field">
+            <label for="f_built_with">What built it? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_built_with" name="built_with" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. an AI app builder, a coding agent, a contractor plus a chatbot..." />
+          </div>
+
+          <div class="field">
+            <label for="f_app_live">Is it live with real users? <span class="opt">(optional)</span></label>
+            <select id="f_app_live" name="app_live">
+              <option value="">—</option>
+              <option value="live-paying">Yes, with paying customers</option>
+              <option value="live">Yes, but not paying yet</option>
+              <option value="internal">Internal use only</option>
+              <option value="not-live">Not launched yet</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_broken">What&rsquo;s breaking, or what are you afraid to touch?
+              <span class="opt">(optional)</span></label>
+            <textarea id="f_broken" name="whats_broken" rows="3" maxlength="2000"
+              placeholder="e.g. every fix breaks something else, logins fail at random, nobody can explain how billing works..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_code_home">Where does the code live, and can you share access?
+              <span class="opt">(optional)</span></label>
+            <input type="text" id="f_code_home" name="code_location" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. private GitHub repo, can invite a reviewer" />
+          </div>
+        </div>
+
+        <!-- Branch: game development (the /ai-alchemy/ campaign) -->
+        <div class="branch" data-lanes="ai-alchemy">
+          <h3 class="branch-title">The game</h3>
+
+          <div class="field">
+            <label for="f_game_stage">Where is the game today? <span class="opt">(optional)</span></label>
+            <select id="f_game_stage" name="game_stage">
+              <option value="">—</option>
+              <option value="idea">An idea and some notes</option>
+              <option value="prototype">A rough prototype</option>
+              <option value="vertical-slice">A vertical slice or demo</option>
+              <option value="production">In production</option>
+              <option value="launched">Launched, needs help</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_game_engine">Engine and target platforms? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_game_engine" name="game_engine" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. Godot, PC via Steam; or none chosen yet" />
+          </div>
+
+          <div class="field">
+            <label for="f_game_ai">How are you using AI so far? <span class="opt">(optional)</span></label>
+            <textarea id="f_game_ai" name="game_ai_use" rows="2" maxlength="2000"
+              placeholder="e.g. concept art, code from a coding agent, NPC dialogue, nothing yet..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_game_help">Where do you most need the alchemy? <span class="opt">(optional)</span></label>
+            <textarea id="f_game_help" name="game_help" rows="2" maxlength="2000"
+              placeholder="e.g. a consistent art style, multiplayer, a demo for a festival, launch and servers..."></textarea>
+          </div>
+        </div>
+
+        <!-- Branch: AI emergency (the /ai-911/ campaign) -->
+        <div class="branch" data-lanes="ai-911">
+          <h3 class="branch-title">The emergency</h3>
+
+          <div class="field">
+            <label for="f_severity">How bad is it? <span class="opt">(optional)</span></label>
+            <select id="f_severity" name="severity">
+              <option value="">—</option>
+              <option value="p0">P0 — down, or actively doing damage</option>
+              <option value="p1">P1 — bleeding: leaked keys, data or money at risk</option>
+              <option value="p2">P2 — unstable: flaky, hallucinating, creeping costs</option>
+              <option value="p3">P3 — chronic: slow, fragile, scary to change</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_incident">What&rsquo;s happening, and since when? <span class="opt">(optional)</span></label>
+            <textarea id="f_incident" name="incident" rows="3" maxlength="2000"
+              placeholder="e.g. since 2pm our support agent has been issuing refunds nobody approved..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_contained">What have you already tried or switched off? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_contained" name="contained" enterkeyhint="next" maxlength="300" />
+          </div>
+
+          <div class="field">
+            <label for="f_access">Who can grant access, and how do we reach them fast?
+              <span class="opt">(optional)</span></label>
+            <input type="text" id="f_access" name="access_contact" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. me, phone number, available all night" />
           </div>
         </div>
 

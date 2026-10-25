@@ -32,8 +32,11 @@ const ALLOWED_ORIGINS = [
 const REQUIRED_FIELDS = ['name', 'email', 'summary', 'lane'];
 const VALID_LANES = [
   'ai-ready-presence', 'ai-native-product', 'ai-agent-workflow',
-  'structured-data', 'research-strategy', 'not-sure',
+  'structured-data', 'research-strategy', 'ai-slop', 'ai-alchemy', 'ai-911', 'not-sure',
 ];
+// /ai-911/ requests carry a self-reported severity; only these values may
+// reach the notification subject line, where they sort the inbox.
+const SEVERITIES = ['p0', 'p1', 'p2', 'p3'];
 
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -222,6 +225,11 @@ function sanitizePayload(data) {
   return clean;
 }
 
+function severityTag(payload) {
+  const sev = String(payload.severity || '');
+  return SEVERITIES.includes(sev) ? `[AI 911 ${sev.toUpperCase()}] ` : '';
+}
+
 function makeRef() {
   const bytes = new Uint8Array(5);
   crypto.getRandomValues(bytes);
@@ -281,7 +289,7 @@ function sendInternalNotification(env, ref, createdAt, payload) {
     from: `Incubation <${from}>`,
     to,
     reply_to: payload.email || undefined,
-    subject: `Incubation Application ${ref} — ${payload.name} (${payload.lane})`,
+    subject: `${severityTag(payload)}Incubation Application ${ref} — ${payload.name} (${payload.lane})`,
     text: [
       `Reference: ${ref}`,
       `Submitted: ${createdAt}`,
