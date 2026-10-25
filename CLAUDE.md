@@ -55,7 +55,7 @@ functions/
   schema.sql            D1 schema (database oe-incubation, binding DB).
 public/
   img/                  favicons/, nav icons, OG images.
-  <slug>/index.html     Static campaign pages (forged, force-multiplier, ai-lab).
+  <slug>/index.html     Static campaign pages.
   _headers _redirects sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single source of truth for CI + git hooks (see below).
 .specify/               Constitution.
