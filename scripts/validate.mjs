@@ -286,6 +286,9 @@ if (!webfontFailed) console.log("Webfont ban check PASSED.");
     // REPLACE-WITH-… token left behind while a payment link was pending.
     if (/REPLACE[-_]WITH/i.test(html)) problems.push("contains an unreplaced REPLACE-WITH placeholder");
     problems.push(...imageRefViolations(file, html).map(v => v.replace(`${file}: `, "")));
+    for (const m of html.matchAll(/(?:url\(|\bsrc="|\bhref=")(\/[^"')?#\s]+\.(?:woff2?|png|jpe?g|webp|avif|gif|svg|ico))/gi)) {
+      if (!fileExistsCaseSensitive(path.join("public", m[1]))) problems.push(`asset ${m[1]} does not resolve under public/ (case-sensitive)`);
+    }
 
     // §XII: external scripts — GA4 only
     for (const sm of html.matchAll(/<script\b[^>]*\bsrc=(?:"([^"]*)"|'([^']*)')/gi)) {

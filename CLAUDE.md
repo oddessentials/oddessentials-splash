@@ -52,6 +52,7 @@ src/
   apply.js apply.css    /apply/ progressive-enhancement wizard (not loaded by the splash).
 functions/
   incubate-submit.js    Cloudflare Pages Function: validate→Turnstile→rate-limit→D1→Resend.
+  vote-submit.js        Cloudflare Pages Function for /vote/: no D1; emails each vote via Resend.
   schema.sql            D1 schema (database oe-incubation, binding DB).
 public/
   img/                  favicons/, nav icons, OG images.
