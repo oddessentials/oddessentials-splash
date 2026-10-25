@@ -535,7 +535,7 @@ function init() {
     showStep(0, { focusHeading: false });
   }
 
-  // Campaign pages deep-link a lane (/apply/?lane=slop-rescue). Preselect it
+  // Campaign pages deep-link a lane (/apply/?lane=ai-slop). Preselect it
   // only when the visitor hasn't already chosen one — a restored draft wins.
   const linkedLane = presetLane();
 
