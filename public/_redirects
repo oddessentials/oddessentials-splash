@@ -15,6 +15,11 @@
 # Short alias for the AI Alchemy (game makers) campaign — /ai-alchemy/ is canonical.
 /alchemy /ai-alchemy/ 301
 
+# Aliases for the AI 911 / Silicon Cross campaign — /ai-911/ is canonical.
+/911 /ai-911/ 301
+/silicon-cross /ai-911/ 301
+/ai-emergency /ai-911/ 301
+
 # Retired icon URLs that shipped in earlier <head>/manifest versions and are
 # still re-requested by crawlers. Redirect to the closest surviving icon so
 # they don't soft-404 into week-cached splash HTML. Explicit lines only — a

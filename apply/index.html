@@ -164,6 +164,8 @@
               <span>Rescue an AI-built app that&rsquo;s gone sideways</span></label>
             <label class="choice"><input type="radio" name="lane" value="ai-alchemy" />
               <span>Turn an AI-made game or prototype into a real game</span></label>
+            <label class="choice"><input type="radio" name="lane" value="ai-911" />
+              <span>AI emergency: something is broken or doing damage right now</span></label>
             <label class="choice"><input type="radio" name="lane" value="not-sure" />
               <span>Not sure yet — exploring fit</span></label>
           </div>
@@ -519,6 +521,40 @@
             <label for="f_game_help">Where do you most need the alchemy? <span class="opt">(optional)</span></label>
             <textarea id="f_game_help" name="game_help" rows="2" maxlength="2000"
               placeholder="e.g. a consistent art style, multiplayer, a demo for a festival, launch and servers..."></textarea>
+          </div>
+        </div>
+
+        <!-- Branch: AI emergency (the /ai-911/ campaign) -->
+        <div class="branch" data-lanes="ai-911">
+          <h3 class="branch-title">The emergency</h3>
+
+          <div class="field">
+            <label for="f_severity">How bad is it? <span class="opt">(optional)</span></label>
+            <select id="f_severity" name="severity">
+              <option value="">—</option>
+              <option value="p0">P0 — down, or actively doing damage</option>
+              <option value="p1">P1 — bleeding: leaked keys, data or money at risk</option>
+              <option value="p2">P2 — unstable: flaky, hallucinating, creeping costs</option>
+              <option value="p3">P3 — chronic: slow, fragile, scary to change</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="f_incident">What&rsquo;s happening, and since when? <span class="opt">(optional)</span></label>
+            <textarea id="f_incident" name="incident" rows="3" maxlength="2000"
+              placeholder="e.g. since 2pm our support agent has been issuing refunds nobody approved..."></textarea>
+          </div>
+
+          <div class="field">
+            <label for="f_contained">What have you already tried or switched off? <span class="opt">(optional)</span></label>
+            <input type="text" id="f_contained" name="contained" enterkeyhint="next" maxlength="300" />
+          </div>
+
+          <div class="field">
+            <label for="f_access">Who can grant access, and how do we reach them fast?
+              <span class="opt">(optional)</span></label>
+            <input type="text" id="f_access" name="access_contact" enterkeyhint="next" maxlength="300"
+              placeholder="e.g. me, phone number, available all night" />
           </div>
         </div>
 
