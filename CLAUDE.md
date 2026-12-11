@@ -26,7 +26,7 @@ public/
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
-  img/                  favicons/, og-image.png.
+  img/                  favicons/, og-the-squeeze.png (share card).
   sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
 scripts/og-*.html       Share-card generators (screenshotted, not shipped).
