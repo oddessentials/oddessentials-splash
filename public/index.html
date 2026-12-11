@@ -305,7 +305,7 @@ figcaption b{color:var(--ink)}
 <h1>The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</h1>
 <p class="dateline"><time datetime="2026-12-10">December 2026</time></p>
 </header>
-<div class="video"><a href="https://www.youtube.com/watch?v=_R5GQLri8SY" target="_blank" rel="noopener noreferrer" data-yt="_R5GQLri8SY" aria-label="Play video"><img src="https://i.ytimg.com/vi/_R5GQLri8SY/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.5-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg></span></a></div>
+<div class="video"><a href="https://www.youtube.com/watch?v=if8olmURJlk" target="_blank" rel="noopener noreferrer" data-yt="if8olmURJlk" aria-label="Play video"><img src="https://i.ytimg.com/vi/if8olmURJlk/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.5-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg></span></a></div>
 <p class="lede">A paid AI subscription now buys two different kinds of work: conversation, where a person asks and reads, and autonomous execution, where a command-line agent reads files, runs commands and edits code until a task is done. For most of 2025 the major providers metered those two activities in different ways. By December 2026, most of them had moved toward a single allowance shared by both.</p>
 <p>That shift has two consequences. For investors, it shows the providers tightening how subscriptions are monetized. For developers, it turns a technical choice into a budget decision: when chat and agents draw on the same allowance, the software wrapped around the model, the <em>agent harness</em>, largely determines how quickly that allowance is spent.</p>
 <h2 id="what-an-agent-harness-is">What an agent harness is</h2>
@@ -475,6 +475,14 @@ figcaption b{color:var(--ink)}
 </article></main>
 <footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
 <script>
+var poster = document.querySelector(".video a img");
+function checkPoster() {
+  if (poster.naturalWidth > 120) return;
+  if (poster.src.indexOf("maxresdefault") > -1) poster.src = poster.src.replace("maxresdefault", "hqdefault");
+  else poster.style.visibility = "hidden";
+}
+poster.addEventListener("load", checkPoster);
+if (poster.complete) checkPoster();
 document.querySelector(".video a").addEventListener("click", function (e) {
   e.preventDefault();
   var f = document.createElement("iframe");
