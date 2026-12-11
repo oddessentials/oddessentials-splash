@@ -206,6 +206,8 @@ h2{font-size:clamp(24px,3vw,31px);line-height:1.15;margin:2.6em 0 .65em;scroll-m
 .play{position:absolute;inset:0;margin:auto;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:rgba(13,14,24,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
 .play svg{margin-left:3px}
 .video a:hover .play{transform:scale(1.06);background:rgba(13,14,24,.9)}
+.video.portrait{aspect-ratio:9/16;width:min(100%,340px);margin:0 auto}
+.short figcaption{text-align:center;margin-inline:auto}
 .lede{font-size:1.16em;line-height:1.55;letter-spacing:-.003em}
 p,ul{margin:0 0 1.05em}
 p{text-wrap:pretty;hanging-punctuation:first}
@@ -281,6 +283,12 @@ figcaption b{color:var(--ink)}
 .refs a{color:inherit}
 .refs a:hover{color:var(--link)}
 .refs li:target{background:var(--ownbg);color:var(--ink)}
+.more{list-style:none;padding:0;margin:1.4em 0;border-top:1px solid var(--rule)}
+.more li{display:grid;gap:3px;margin:0;padding:15px 0 16px;border-bottom:1px solid var(--rule)}
+.more a{justify-self:start;color:var(--ink);font-weight:650;line-height:1.35;text-decoration:none}
+.more a:hover{color:var(--link)}
+.more span{color:var(--mute);font-size:.92em;line-height:1.45}
+.more small{margin-top:3px;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
 .note{color:var(--mute);font-size:13.5px;margin-top:1.6em;padding-top:1.2em;border-top:1px solid var(--rule)}
 @media(max-width:600px){body{font-size:16px}.who{position:sticky;left:0;z-index:1;background:var(--surface)}figure.wide td,figure.wide tbody th{white-space:nowrap}.lane,.axis{grid-template-columns:104px minmax(0,1fr)}.lane small{display:none}.chart{min-width:700px}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px 10px 8px 0}}
 @media(min-width:900px){body{font-size:18px}}
@@ -356,6 +364,10 @@ figcaption b{color:var(--ink)}
 <p>The advantage reversed on lower-tier models; the README notes that “with weaker models, traditional harnesses still do better” <a class="cite" href="#ref-27">[27]</a>. And Freehand ships without safeguards: “Freehand has no sandbox: the model’s commands run with your permissions and nothing asks first” <a class="cite" href="#ref-27">[27]</a>.</p>
 <h2 id="for-developers-the-harness-decides-your-burn-rate">For developers: the harness decides your burn rate</h2>
 <p>Under separate allowances, an inefficient harness used up only the agent’s own quota. Under a shared allowance, it uses up the capacity a developer would otherwise spend on conversation. The Freehand results show the scale involved: the same model, on the same tasks, costing 45% less with a different harness <a class="cite" href="#ref-26">[26]</a>. Whether a subscriber can make that choice depends on the provider: since April 4, 2026, a Claude subscription covers Anthropic’s own harness but not third-party ones such as OpenClaw <a class="cite" href="#ref-23">[23]</a>, while Freehand offers sign-in with a ChatGPT Plus or Pro subscription <a class="cite" href="#ref-27">[27]</a>.</p>
+<figure class="short">
+<div class="video portrait"><iframe src="https://www.youtube-nocookie.com/embed/9DmX5tbvLmA?rel=0" title="How the Agent Harness Multiplies AI Costs" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption><b>Video.</b> How the Agent Harness Multiplies AI Costs.</figcaption>
+</figure>
 <p>Three properties of a harness drive that cost:</p>
 <ul><li><strong>Per-turn overhead.</strong> The prompt and tool definitions are sent on every turn, so their size multiplies across a long task <a class="cite" href="#ref-26">[26]</a>.</li>
 <li><strong>Context management.</strong> How history is kept, pruned or compacted determines how many input tokens each later turn carries <a class="cite" href="#ref-26">[26]</a>.</li>
@@ -447,6 +459,19 @@ figcaption b{color:var(--ink)}
 <li id="ref-38" value="38">Odd Essentials. terminal-ai-chat releases. GitHub. <a href="https://github.com/oddessentials/terminal-ai-chat-releases" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/terminal-ai-chat-releases</a></li>
 <li id="ref-39" value="39">Anthropic. “Manage usage credits for paid Claude plans.” Claude Help Center. <a href="https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans</a></li>
 </ol><p class="note">All sources accessed December 10, 2026.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>More writing by Pete Palles on building software with AI agents.</p>
+<ul class="more">
+<li><a href="https://medium.com/@pete.palles/build-like-an-onion-e7de331745ab" target="_blank" rel="noopener noreferrer">Build Like an Onion</a><span>Why the best software architectures make the next platform easier to build than the last.</span><small>Medium · October 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/four-crews-four-dialects-8df68b37c913" target="_blank" rel="noopener noreferrer">Four Crews, Four Dialects</a><span>What four AI coding agents taught me about the difference between stopping and finishing.</span><small>Level Up Coding · October 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/invisible-verification-does-not-travel-e35f00a9a5f2" target="_blank" rel="noopener noreferrer">Invisible Verification Does Not Travel</a><span>Why AI-era journalism needs evidence architecture, not better prompts.</span><small>Level Up Coding · August 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/navigating-the-event-horizon-expert-developer-to-orchestrator-9e50d10c11bd" target="_blank" rel="noopener noreferrer">Navigating the Event Horizon</a><span>From Expert Developer to Agentic Orchestrator</span><small>Level Up Coding · June 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/the-rise-concentration-of-the-humans-in-the-loop-hitl-class-bce21ae37b0f" target="_blank" rel="noopener noreferrer">The Rise &amp; Concentration of the Humans-In-The-Loop (HITL) Class</a><span>AI is compressing skills while concentrating leverage</span><small>Level Up Coding · March 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/the-renaissance-engineers-e3c1efa15572" target="_blank" rel="noopener noreferrer">The Renaissance Engineers</a><span>Dark Magic, Dog Food, Determinism, and the Humans in the Loop</span><small>Level Up Coding · December 2025</small></li>
+<li><a href="https://medium.com/@pete.palles/from-puppeteer-to-conductor-520c8f18e37f" target="_blank" rel="noopener noreferrer">From Puppeteer to Conductor</a><span>Designing Autonomous Systems Without Sacrificing Safety or Determinism</span><small>Medium · December 2025</small></li>
+<li><a href="https://medium.com/@pete.palles/the-future-of-software-engineering-51de53d2e45a" target="_blank" rel="noopener noreferrer">The Future of Software Engineering</a><span>Supercolonies: Where the Most Skilled Engineers Command Hives and Swarms</span><small>Medium · December 2025</small></li>
+</ul>
+<p>All articles are on <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer">Medium</a>. Connect with Pete on <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
 </article></main>
 <footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
 <script>
