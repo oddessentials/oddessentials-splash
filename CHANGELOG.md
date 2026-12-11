@@ -1,3 +1,21 @@
+# [2.0.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.27.0...v2.0.0) (2026-12-11)
+
+
+* feat!: replace the site with a static article on GitHub Pages ([7a3ebe1](https://github.com/oddessentials/oddessentials-splash/commit/7a3ebe17c63cf1dca97b319f8cdafb06565cc2d7))
+
+
+### Bug Fixes
+
+* publish the article with exact reference titles ([7d699b3](https://github.com/oddessentials/oddessentials-splash/commit/7d699b3ce85a8570ac678f8a398dccb1c32611c7))
+
+
+### BREAKING CHANGES
+
+* all routes other than / and /donate/ are removed, and the
+site no longer deploys to Cloudflare Pages.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+
 # [1.27.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.26.0...v1.27.0) (2026-10-25)
 
 
