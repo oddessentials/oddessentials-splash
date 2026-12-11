@@ -1,3 +1,12 @@
+# [2.2.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.1.0...v2.2.0) (2026-12-11)
+
+
+### Features
+
+* add a further reading section and an inline short on harness cost ([f358855](https://github.com/oddessentials/oddessentials-splash/commit/f3588550b4705e0624f55428c074508ac8dbb2bd))
+* polish the article design and add a video spot at the top ([5477bd5](https://github.com/oddessentials/oddessentials-splash/commit/5477bd5addc1aef68c7467b24847c8d521f0b8e9))
+* use the full video at the top of the article ([79fa74f](https://github.com/oddessentials/oddessentials-splash/commit/79fa74f7271d0ac7d7ee9ab4fadeaf5c40ce7b9a))
+
 # [2.1.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.0.0...v2.1.0) (2026-12-11)
 
 
