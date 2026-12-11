@@ -22,7 +22,7 @@ npx serve public        # preview locally
 
 ```
 public/
-  index.html            The article. Inline CSS, no JavaScript beyond GA4.
+  index.html            The article. Inline CSS and a click-to-play video script.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.

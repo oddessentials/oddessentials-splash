@@ -173,30 +173,42 @@ gtag('config', 'G-P3YPFPDG49');
 <link rel="manifest" href="/img/favicons/manifest.json">
 
 <style>
-:root{color-scheme:light dark;--bg:#fff;--ink:#14110f;--mute:#5b5f6b;--rule:#dcdde2;--link:#1d2bd8;--sep:#11865b;--sha:#cf3a2c;--none:#eeeff2;--own:#1d2bd8;--ownbg:#eef0ff;--rent:#6b7080;--rentbg:#f3f4f6;--gutter:max(5vw,18px);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#0d0e18;--ink:#ecebf2;--mute:#a3a6b4;--rule:#2a2c3c;--link:#9aa6ff;--sep:#3fbf8a;--sha:#f06a5c;--none:#1b1d2b;--own:#7f8cff;--ownbg:#171a3a;--rent:#8a8fa0;--rentbg:#181a26}}
+:root{color-scheme:light dark;--bg:#fff;--ink:#14110f;--mute:#5b5f6b;--rule:#dcdde2;--link:#1d2bd8;--sep:#11865b;--sha:#cf3a2c;--none:#eeeff2;--own:#1d2bd8;--ownbg:#eef0ff;--rent:#6b7080;--rentbg:#f3f4f6;--surface:#fafafc;--gutter:max(5vw,18px);--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0e18;--ink:#ecebf2;--mute:#a3a6b4;--rule:#2a2c3c;--link:#9aa6ff;--sep:#3fbf8a;--sha:#f06a5c;--none:#1b1d2b;--own:#7f8cff;--ownbg:#171a3a;--rent:#8a8fa0;--rentbg:#181a26;--surface:#11121e}}
 *{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scrollbar-color:var(--rule) transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 ::selection{background:var(--link);color:var(--bg)}
-a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.18em}
-a:hover{text-decoration-thickness:2px}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:.2em;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);transition:text-decoration-color .15s,color .15s}
+a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--link);outline-offset:2px;border-radius:2px}
-.site{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:calc(1100px + 2*var(--gutter));margin:0 auto;padding:18px var(--gutter);font-size:14px;color:var(--mute)}
+.site{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px max(var(--gutter),50vw - 550px);font-size:14px;color:var(--mute)}
 .site a{color:inherit;text-decoration:none}
 .site a:hover{color:var(--ink);text-decoration:underline}
-.site .brand{display:inline-flex;align-items:center;gap:9px;color:var(--ink);font-weight:650;letter-spacing:.01em}
-.site .brand svg{flex:none}
+.site .brand{display:inline-flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;font-weight:650;letter-spacing:.005em}
+.site .brand:hover{text-decoration:none}
+.site .brand svg{flex:none;width:26px;height:26px;transition:transform .9s cubic-bezier(.3,.7,.2,1)}
+.site .brand:hover svg,.site .brand:focus-visible svg{transform:rotate(360deg)}
 header.site{border-bottom:1px solid var(--rule)}
-footer.site{border-top:1px solid var(--rule);flex-wrap:wrap}
+footer.site{border-top:1px solid var(--rule);flex-wrap:wrap;padding-block:24px}
 main{padding:clamp(36px,6vw,80px) var(--gutter) clamp(48px,7vw,96px)}
 article{max-width:68ch;margin:0 auto}
 h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;text-wrap:balance}
 h1{font-size:clamp(32px,5vw,50px);line-height:1.08;margin:0 0 18px}
-h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:2.4em 0 .6em;scroll-margin-top:24px}
+h2{font-size:clamp(24px,3vw,31px);line-height:1.15;margin:2.6em 0 .65em;scroll-margin-top:28px}
 .head{margin:0 0 clamp(24px,3vw,36px);padding-bottom:clamp(20px,3vw,28px);border-bottom:1px solid var(--rule)}
 .dateline{margin:0;color:var(--mute);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
-.lede{font-size:1.14em;line-height:1.55}
+.video{aspect-ratio:16/9;margin:0 0 clamp(24px,3vw,36px);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--rule)}
+.video a{display:block;position:relative;height:100%}
+.video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.video img{transform:scale(1.012);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.video a:hover img{transform:scale(1.03);opacity:.92}
+.play{position:absolute;inset:0;margin:auto;width:72px;height:72px;display:grid;place-items:center;border-radius:50%;background:rgba(13,14,24,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
+.play svg{margin-left:3px}
+.video a:hover .play{transform:scale(1.06);background:rgba(13,14,24,.9)}
+.video.portrait{aspect-ratio:9/16;width:min(100%,340px);margin:0 auto}
+.short figcaption{text-align:center;margin-inline:auto}
+.lede{font-size:1.16em;line-height:1.55;letter-spacing:-.003em}
 p,ul{margin:0 0 1.05em}
 p{text-wrap:pretty;hanging-punctuation:first}
 ul{padding-left:1.3em}
@@ -205,7 +217,8 @@ li{margin:.35em 0}
 li::marker{color:var(--mute)}
 strong,b{font-weight:650}
 a.cite{text-decoration:none;font-size:.76em;font-weight:500;vertical-align:.2em;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 1px}
-a.cite:hover{text-decoration:underline}
+a.cite{border-radius:3px;transition:background-color .15s}
+a.cite:hover{background:var(--ownbg)}
 code{font:0.88em/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--rentbg);border:1px solid var(--rule);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
 .scroll{overflow-x:auto;scrollbar-width:thin}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 1.2em;font-variant-numeric:tabular-nums}
@@ -214,7 +227,8 @@ thead th{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.07em;t
 tbody th,tbody td:first-child{font-weight:650}
 tbody tr:last-child>*{border-bottom:0}
 figure{margin:2.4em 0}
-figure.wide{width:min(1100px,100vw - 2*var(--gutter));position:relative;left:50%;transform:translateX(-50%);padding:clamp(16px,2.4vw,28px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+figure{margin-block:2.8em}
+figure.wide{width:min(1100px,100vw - 2*var(--gutter));position:relative;left:50%;transform:translateX(-50%);padding:clamp(16px,2.6vw,32px);border:1px solid var(--rule);border-radius:14px;background:var(--surface)}
 figure.wide table{margin:0}
 figcaption{color:var(--mute);font-size:13.5px;line-height:1.5;margin-top:16px;max-width:80ch}
 figcaption b{color:var(--ink)}
@@ -223,7 +237,7 @@ figcaption b{color:var(--ink)}
 .sw{width:18px;height:12px;border-radius:2px;display:inline-block;flex:none}
 .sw.sep{background:var(--sep)}.sw.sha{background:var(--sha)}.sw.none{background:var(--none);box-shadow:inset 0 0 0 1px var(--rule)}
 .sw.own{background:var(--ownbg);border:2px solid var(--own)}.sw.rent{background:var(--rentbg);border:2px dashed var(--rent)}
-.sw.dotk{width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.sw.dotk{width:12px;height:12px;border-radius:50%;background:var(--surface);border:2.5px solid var(--ink)}
 .chart{min-width:760px}
 .lanes{border-top:1px solid var(--rule)}
 .lane,.axis{display:grid;grid-template-columns:168px minmax(0,1fr)}
@@ -236,7 +250,7 @@ figcaption b{color:var(--ink)}
 .seg:first-child{border-radius:4px 0 0 4px}
 .seg:last-of-type{border-top-right-radius:4px;border-bottom-right-radius:4px}
 .seg.sep{background:var(--sep)}.seg.sha{background:var(--sha)}
-.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.dot{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--surface);border:2.5px solid var(--ink)}
 .dl{position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);font-size:12px;line-height:1.2;font-style:normal;font-weight:600;white-space:nowrap;color:var(--ink)}
 .dl.r{left:auto;right:-6px;transform:none}
 .dl.l{left:-6px;transform:none}
@@ -253,10 +267,10 @@ figcaption b{color:var(--ink)}
 .meter.sep{color:var(--sep)}.meter.sha{color:var(--sha)}
 .stack{display:grid;gap:6px}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px}
-.name{padding:12px 14px;font-weight:650;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:6px;background:var(--rentbg)}
+.name{padding:12px 14px;font-weight:650;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:8px;background:var(--none)}
 .name small{font-weight:400;color:var(--mute);font-size:12.5px}
 .cells{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.cell{border:1.5px solid;border-radius:6px;padding:11px 14px 12px}
+.cell{border:1.5px solid;border-radius:8px;padding:11px 14px 12px}
 .cell.own{background:var(--ownbg);border-color:var(--own)}
 .cell.rent{background:var(--rentbg);border-color:var(--rent);border-style:dashed}
 .tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
@@ -266,11 +280,22 @@ figcaption b{color:var(--ink)}
 .chip{font-size:12.5px;line-height:1.5;padding:1px 9px;border-radius:999px;border:1px solid var(--rule);background:var(--bg);white-space:nowrap}
 .refs{font-size:13.5px;line-height:1.55;padding-left:2.4em;color:var(--mute);font-variant-numeric:tabular-nums}
 .refs li{margin:.55em 0;padding:2px 6px;margin-left:-6px;border-radius:4px;overflow-wrap:anywhere;scroll-margin-top:24px}
+.refs a{color:inherit}
+.refs a:hover{color:var(--link)}
 .refs li:target{background:var(--ownbg);color:var(--ink)}
+.more{list-style:none;padding:0;margin:1.4em 0;border-top:1px solid var(--rule)}
+.more li{display:grid;gap:3px;margin:0;padding:15px 0 16px;border-bottom:1px solid var(--rule)}
+.more a{justify-self:start;color:var(--ink);font-weight:650;line-height:1.35;text-decoration:none}
+.more a:hover{color:var(--link)}
+.more span{color:var(--mute);font-size:.92em;line-height:1.45}
+.more small{margin-top:3px;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
 .note{color:var(--mute);font-size:13.5px;margin-top:1.6em;padding-top:1.2em;border-top:1px solid var(--rule)}
-@media(max-width:600px){body{font-size:16px}.who{position:sticky;left:0;z-index:1;background:var(--bg)}figure.wide td,figure.wide tbody th{white-space:nowrap}.lane,.axis{grid-template-columns:104px minmax(0,1fr)}.lane small{display:none}.chart{min-width:700px}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px 10px 8px 0}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{.site{display:none}body{font-size:11pt}main{padding:0}figure.wide{width:100%;left:0;transform:none}.chart{min-width:0}.scroll{overflow:visible}figure,tr,.row,.refs li{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
+@media(max-width:600px){body{font-size:16px}.who{position:sticky;left:0;z-index:1;background:var(--surface)}figure.wide td,figure.wide tbody th{white-space:nowrap}.lane,.axis{grid-template-columns:104px minmax(0,1fr)}.lane small{display:none}.chart{min-width:700px}.row{grid-template-columns:minmax(0,1fr)}table{font-size:13.5px}th,td{padding:8px 10px 8px 0}}
+@media(min-width:900px){body{font-size:18px}}
+@keyframes progress{to{transform:scaleX(1)}}
+@supports (animation-timeline:scroll()){body::before{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:10;background:var(--link);transform-origin:0 50%;transform:scaleX(0);animation:progress linear both;animation-timeline:scroll(root)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site .brand svg,.video img,.play{transition:none}}
+@media print{.site,.video,body::before{display:none}figure.wide{border:0;padding:0;background:none}body{font-size:11pt}main{padding:0}figure.wide{width:100%;left:0;transform:none}.chart{min-width:0}.scroll{overflow:visible}figure,tr,.row,.refs li{break-inside:avoid}h2{break-after:avoid}a{color:inherit}}
 </style>
 </head>
 <body>
@@ -280,11 +305,12 @@ figcaption b{color:var(--ink)}
 <h1>The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</h1>
 <p class="dateline"><time datetime="2026-12-10">December 2026</time></p>
 </header>
+<div class="video"><a href="https://www.youtube.com/watch?v=if8olmURJlk" target="_blank" rel="noopener noreferrer" data-yt="if8olmURJlk" aria-label="Play video"><img src="https://i.ytimg.com/vi/if8olmURJlk/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.5-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg></span></a></div>
 <p class="lede">A paid AI subscription now buys two different kinds of work: conversation, where a person asks and reads, and autonomous execution, where a command-line agent reads files, runs commands and edits code until a task is done. For most of 2025 the major providers metered those two activities in different ways. By December 2026, most of them had moved toward a single allowance shared by both.</p>
 <p>That shift has two consequences. For investors, it shows the providers tightening how subscriptions are monetized. For developers, it turns a technical choice into a budget decision: when chat and agents draw on the same allowance, the software wrapped around the model, the <em>agent harness</em>, largely determines how quickly that allowance is spent.</p>
 <h2 id="what-an-agent-harness-is">What an agent harness is</h2>
-<p>"Harness" has become the common term for everything in an AI agent other than the model. Birgitta Böckeler of Thoughtworks summarizes it as "everything in an AI agent except the model itself - Agent = Model + Harness" <a class="cite" href="#ref-1">[1]</a>. A Thoughtworks guide describes the harness as "the software environment around an AI model that gives the agent the context, tools, rules, state, and feedback it needs to actually get work done" <a class="cite" href="#ref-2">[2]</a>.</p>
-<p>A June 2026 paper proposes four elements a system needs to qualify: an agent loop that interleaves reasoning, action and observation; a tool interface; context management; and control mechanisms such as limits and verification <a class="cite" href="#ref-3">[3]</a>. The command-line agents in this article (Claude Code, Codex CLI, Gemini CLI and its successor Antigravity CLI, Copilot CLI and Grok Build) are all harnesses in this sense. Anthropic describes its Agent SDK as "the agent harness that powers Claude Code" <a class="cite" href="#ref-4">[4]</a>.</p>
+<p>“Harness” has become the common term for everything in an AI agent other than the model. Birgitta Böckeler of Thoughtworks summarizes it as “everything in an AI agent except the model itself - Agent = Model + Harness” <a class="cite" href="#ref-1">[1]</a>. A Thoughtworks guide describes the harness as “the software environment around an AI model that gives the agent the context, tools, rules, state, and feedback it needs to actually get work done” <a class="cite" href="#ref-2">[2]</a>.</p>
+<p>A June 2026 paper proposes four elements a system needs to qualify: an agent loop that interleaves reasoning, action and observation; a tool interface; context management; and control mechanisms such as limits and verification <a class="cite" href="#ref-3">[3]</a>. The command-line agents in this article (Claude Code, Codex CLI, Gemini CLI and its successor Antigravity CLI, Copilot CLI and Grok Build) are all harnesses in this sense. Anthropic describes its Agent SDK as “the agent harness that powers Claude Code” <a class="cite" href="#ref-4">[4]</a>.</p>
 <h2 id="the-timeline-allowances-converge">The timeline: allowances converge</h2>
 <p>The accompanying timeline <a class="cite" href="#ref-5">[5]</a> tracks five providers from May 2025 to December 2026. They began in two groups.</p>
 <figure class="wide" id="fig-timeline">
@@ -301,17 +327,17 @@ figcaption b{color:var(--ink)}
 </div></div>
 <figcaption><b>Figure 1.</b> Whether chat and the CLI agent share one usage allowance, by provider, May 2025 to December 2026. Dots mark the milestones described in the text.</figcaption>
 </figure>
-<p><strong>Shared from the start.</strong> Anthropic's help center states that usage limits "are shared across Claude and Claude Code, meaning all activity in both tools counts against the same limits" <a class="cite" href="#ref-6">[6]</a>; Claude Code was documented for the Max plan by May 1, 2025 <a class="cite" href="#ref-7">[7]</a>. GitHub put Copilot CLI into public preview on September 25, 2025, for its Pro, Pro+, Business and Enterprise plans <a class="cite" href="#ref-8">[8]</a>. GitHub's documentation listed Copilot CLI and Copilot Chat in the same premium request allowance: "Each prompt to Copilot CLI uses one premium request" <a class="cite" href="#ref-9">[9]</a>.</p>
-<p><strong>Separate at first.</strong> On August 27, 2025, OpenAI let Plus and Pro subscribers sign in to Codex CLI with their ChatGPT plan <a class="cite" href="#ref-10">[10]</a>. Codex carried its own limits; for Plus, "30-150 messages every 5 hours with a weekly limit" <a class="cite" href="#ref-11">[11]</a>. Google gave Google AI Pro and Ultra subscribers higher Gemini CLI limits on September 24, 2025 <a class="cite" href="#ref-12">[12]</a>, set at 1,500 and 2,000 requests per day respectively <a class="cite" href="#ref-13">[13]</a>. xAI launched Grok Build in early beta for SuperGrok and X Premium Plus subscribers on May 25, 2026 <a class="cite" href="#ref-14">[14]</a>, when, by xAI's later account, "each Grok product had its own daily limits" <a class="cite" href="#ref-15">[15]</a>.</p>
+<p><strong>Shared from the start.</strong> Anthropic’s help center states that usage limits “are shared across Claude and Claude Code, meaning all activity in both tools counts against the same limits” <a class="cite" href="#ref-6">[6]</a>; Claude Code was documented for the Max plan by May 1, 2025 <a class="cite" href="#ref-7">[7]</a>. GitHub put Copilot CLI into public preview on September 25, 2025, for its Pro, Pro+, Business and Enterprise plans <a class="cite" href="#ref-8">[8]</a>. GitHub’s documentation listed Copilot CLI and Copilot Chat in the same premium request allowance: “Each prompt to Copilot CLI uses one premium request” <a class="cite" href="#ref-9">[9]</a>.</p>
+<p><strong>Separate at first.</strong> On August 27, 2025, OpenAI let Plus and Pro subscribers sign in to Codex CLI with their ChatGPT plan <a class="cite" href="#ref-10">[10]</a>. Codex carried its own limits; for Plus, “30-150 messages every 5 hours with a weekly limit” <a class="cite" href="#ref-11">[11]</a>. Google gave Google AI Pro and Ultra subscribers higher Gemini CLI limits on September 24, 2025 <a class="cite" href="#ref-12">[12]</a>, set at 1,500 and 2,000 requests per day respectively <a class="cite" href="#ref-13">[13]</a>. xAI launched Grok Build in early beta for SuperGrok and X Premium Plus subscribers on May 25, 2026 <a class="cite" href="#ref-14">[14]</a>, when, by xAI’s later account, “each Grok product had its own daily limits” <a class="cite" href="#ref-15">[15]</a>.</p>
 <p>Two of these three providers then began consolidating.</p>
-<ul><li><strong>xAI.</strong> Rolling out in June 2026, Grok replaced per-product daily limits with "one shared weekly usage pool that you can spend however you like across any Grok product" <a class="cite" href="#ref-15">[15]</a>.</li>
-<li><strong>OpenAI</strong>, in two steps:<ul><li><strong>July 9, 2026:</strong> OpenAI launched ChatGPT Work, which "follows the same usage structure as Codex" <a class="cite" href="#ref-16">[16]</a>. Its help center states that "Codex, ChatGPT Work, ChatGPT for Excel, and Workspace Agents use a shared allowance and credit pool" <a class="cite" href="#ref-17">[17]</a>, while regular ChatGPT conversations kept their own limits <a class="cite" href="#ref-17">[17]</a>, <a class="cite" href="#ref-18">[18]</a>.</li>
-<li><strong>December 2026:</strong> OpenAI announced that, "Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex" <a class="cite" href="#ref-19">[19]</a>. Instant chat is excluded: it "will not draw from your usage" <a class="cite" href="#ref-19">[19]</a>. The rollout began with a small group of Pro users on November 24, 2026 <a class="cite" href="#ref-18">[18]</a>.</li>
+<ul><li><strong>xAI.</strong> Rolling out in June 2026, Grok replaced per-product daily limits with “one shared weekly usage pool that you can spend however you like across any Grok product” <a class="cite" href="#ref-15">[15]</a>.</li>
+<li><strong>OpenAI</strong>, in two steps:<ul><li><strong>July 9, 2026:</strong> OpenAI launched ChatGPT Work, which “follows the same usage structure as Codex” <a class="cite" href="#ref-16">[16]</a>. Its help center states that “Codex, ChatGPT Work, ChatGPT for Excel, and Workspace Agents use a shared allowance and credit pool” <a class="cite" href="#ref-17">[17]</a>, while regular ChatGPT conversations kept their own limits <a class="cite" href="#ref-17">[17]</a>, <a class="cite" href="#ref-18">[18]</a>.</li>
+<li><strong>December 2026:</strong> OpenAI announced that, “Starting in December, Plus, Pro, and Business plans' usage allowance will be shared across ChatGPT and Codex” <a class="cite" href="#ref-19">[19]</a>. Instant chat is excluded: it “will not draw from your usage” <a class="cite" href="#ref-19">[19]</a>. The rollout began with a small group of Pro users on November 24, 2026 <a class="cite" href="#ref-18">[18]</a>.</li>
 </ul>
 </li>
 </ul>
-<p>Google is the exception. On June 18, 2026, Gemini CLI stopped serving Google AI Pro and Ultra subscribers, and Antigravity CLI, announced May 19, took its place <a class="cite" href="#ref-20">[20]</a>. Google's help center states that "Each product has its own AI usage limits", with separate quotas for the Gemini app and Antigravity <a class="cite" href="#ref-21">[21]</a>.</p>
-<p>Anthropic also limited which harnesses a subscription covers. In February 2026 it revised its terms to clarify that subscription credentials may not be used in third-party harnesses <a class="cite" href="#ref-22">[22]</a>. From April 4, 2026, according to an Anthropic email quoted by InfoWorld, "third-party harnesses like OpenClaw connected to your Claude account will draw from extra usage instead of from your subscription" <a class="cite" href="#ref-23">[23]</a>. Anthropic's documentation now states that it does not permit third-party developers "to route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users" <a class="cite" href="#ref-24">[24]</a>.</p>
+<p>Google is the exception. On June 18, 2026, Gemini CLI stopped serving Google AI Pro and Ultra subscribers, and Antigravity CLI, announced May 19, took its place <a class="cite" href="#ref-20">[20]</a>. Google’s help center states that “Each product has its own AI usage limits”, with separate quotas for the Gemini app and Antigravity <a class="cite" href="#ref-21">[21]</a>.</p>
+<p>Anthropic also limited which harnesses a subscription covers. In February 2026 it revised its terms to clarify that subscription credentials may not be used in third-party harnesses <a class="cite" href="#ref-22">[22]</a>. From April 4, 2026, according to an Anthropic email quoted by InfoWorld, “third-party harnesses like OpenClaw connected to your Claude account will draw from extra usage instead of from your subscription” <a class="cite" href="#ref-23">[23]</a>. Anthropic’s documentation now states that it does not permit third-party developers “to route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users” <a class="cite" href="#ref-24">[24]</a>.</p>
 <p>So of the three providers that began with separate allowances, two had begun consolidating them by December 2026. Google is the only one of the five that still keeps them separate <a class="cite" href="#ref-5">[5]</a>.</p>
 <figure class="wide" id="fig-convergence">
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th>Provider</th><th>Web chat</th><th>CLI agent</th><th>Initial</th><th>December 2026</th></tr></thead><tbody>
@@ -326,18 +352,22 @@ figcaption b{color:var(--ink)}
 <h2 id="for-investors-tighter-subscription-monetization">For investors: tighter subscription monetization</h2>
 <p>The timeline records two changes in how subscriptions are metered.</p>
 <p><strong>One meter instead of two.</strong> Where chat and agents share an allowance, heavy agent use is no longer funded alongside a separate chat quota. It draws on the same pool.</p>
-<p><strong>Tokens as the unit.</strong> GitHub replaced premium requests with GitHub AI Credits on June 1, 2026, with usage "calculated based on token consumption" <a class="cite" href="#ref-25">[25]</a>. OpenAI states that usage "will be measured in tokens" <a class="cite" href="#ref-19">[19]</a>. Token metering ties what subscribers consume to what the provider spends on compute.</p>
+<p><strong>Tokens as the unit.</strong> GitHub replaced premium requests with GitHub AI Credits on June 1, 2026, with usage “calculated based on token consumption” <a class="cite" href="#ref-25">[25]</a>. OpenAI states that usage “will be measured in tokens” <a class="cite" href="#ref-19">[19]</a>. Token metering ties what subscribers consume to what the provider spends on compute.</p>
 <p>Together, these changes point to better unit economics for the providers: less subsidy for the heaviest users.</p>
 <h2 id="why-the-harness-matters-the-freehand-evidence">Why the harness matters: the Freehand evidence</h2>
 <p>If the allowance is shared, the next question is what determines how fast an agent consumes it. Research published by Microsoft Research on December 1, 2026 suggests the harness itself is a large factor <a class="cite" href="#ref-26">[26]</a>.</p>
-<p>The paper introduces Freehand, an open-source harness released under the MIT license <a class="cite" href="#ref-27">[27]</a>, <a class="cite" href="#ref-28">[28]</a>. It is deliberately minimal: a prompt of about 200 words that prescribes no workflow, a single tool, <code>bash(command, timeout_s?)</code>, and a conversation history the model manages itself by editing a transcript file <a class="cite" href="#ref-26">[26]</a>. The authors compared it with each model's first-party harness (Codex for GPT-6-astra, Claude Code for Claude Opus 5.5, and Gemini CLI for Gemini 4 Carbon) across five benchmarks, 11 model-and-benchmark settings in all.</p>
-<p>Freehand scored higher than the first-party harness in all 11 settings, by 5.1 percentage points on average, while "cutting mean per-task cost by 45% ($3.89 vs. $7.14; −30% to −71% per setting)" <a class="cite" href="#ref-26">[26]</a>. On Terminal-Bench 4 with Claude Opus 5.5, for example, Freehand scored 61.9% at $3.38 per task, against Claude Code's 54.9% at $4.91 <a class="cite" href="#ref-27">[27]</a>. (Some press coverage reported the saving as 49% <a class="cite" href="#ref-29">[29]</a>; the paper and the project README both give 45% <a class="cite" href="#ref-26">[26]</a>, <a class="cite" href="#ref-27">[27]</a>.)</p>
-<p>Part of the difference is visible in each harness's fixed overhead: the prompt and tool definitions sent on every turn <a class="cite" href="#ref-26">[26]</a>.</p>
+<p>The paper introduces Freehand, an open-source harness released under the MIT license <a class="cite" href="#ref-27">[27]</a>, <a class="cite" href="#ref-28">[28]</a>. It is deliberately minimal: a prompt of about 200 words that prescribes no workflow, a single tool, <code>bash(command, timeout_s?)</code>, and a conversation history the model manages itself by editing a transcript file <a class="cite" href="#ref-26">[26]</a>. The authors compared it with each model’s first-party harness (Codex for GPT-6-astra, Claude Code for Claude Opus 5.5, and Gemini CLI for Gemini 4 Carbon) across five benchmarks, 11 model-and-benchmark settings in all.</p>
+<p>Freehand scored higher than the first-party harness in all 11 settings, by 5.1 percentage points on average, while “cutting mean per-task cost by 45% ($3.89 vs. $7.14; −30% to −71% per setting)” <a class="cite" href="#ref-26">[26]</a>. On Terminal-Bench 4 with Claude Opus 5.5, for example, Freehand scored 61.9% at $3.38 per task, against Claude Code’s 54.9% at $4.91 <a class="cite" href="#ref-27">[27]</a>. (Some press coverage reported the saving as 49% <a class="cite" href="#ref-29">[29]</a>; the paper and the project README both give 45% <a class="cite" href="#ref-26">[26]</a>, <a class="cite" href="#ref-27">[27]</a>.)</p>
+<p>Part of the difference is visible in each harness’s fixed overhead: the prompt and tool definitions sent on every turn <a class="cite" href="#ref-26">[26]</a>.</p>
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th>Harness</th><th>Default tools</th><th>Fixed overhead per turn</th></tr></thead><tbody><tr><td>Codex</td><td>23</td><td>~15.1K tokens</td></tr><tr><td>Gemini CLI</td><td>16</td><td>~9.5K tokens</td></tr><tr><td>Claude Code</td><td>22</td><td>~8.5K tokens</td></tr><tr><td>Freehand</td><td>1</td><td>~0.35K tokens</td></tr></tbody></table></div>
-<p>The authors attribute the accuracy gains to "removing prescribed workflows and tools, and further cost savings to self-managed memory" <a class="cite" href="#ref-26">[26]</a>. Smaller design choices matter too: in one run, a fixed 30-second command timeout "turns a single wait into 334 polling calls, at more than ten times the cost" <a class="cite" href="#ref-26">[26]</a>.</p>
-<p>The advantage reversed on lower-tier models; the README notes that "with weaker models, traditional harnesses still do better" <a class="cite" href="#ref-27">[27]</a>. And Freehand ships without safeguards: "Freehand has no sandbox: the model's commands run with your permissions and nothing asks first" <a class="cite" href="#ref-27">[27]</a>.</p>
+<p>The authors attribute the accuracy gains to “removing prescribed workflows and tools, and further cost savings to self-managed memory” <a class="cite" href="#ref-26">[26]</a>. Smaller design choices matter too: in one run, a fixed 30-second command timeout “turns a single wait into 334 polling calls, at more than ten times the cost” <a class="cite" href="#ref-26">[26]</a>.</p>
+<p>The advantage reversed on lower-tier models; the README notes that “with weaker models, traditional harnesses still do better” <a class="cite" href="#ref-27">[27]</a>. And Freehand ships without safeguards: “Freehand has no sandbox: the model’s commands run with your permissions and nothing asks first” <a class="cite" href="#ref-27">[27]</a>.</p>
 <h2 id="for-developers-the-harness-decides-your-burn-rate">For developers: the harness decides your burn rate</h2>
-<p>Under separate allowances, an inefficient harness used up only the agent's own quota. Under a shared allowance, it uses up the capacity a developer would otherwise spend on conversation. The Freehand results show the scale involved: the same model, on the same tasks, costing 45% less with a different harness <a class="cite" href="#ref-26">[26]</a>. Whether a subscriber can make that choice depends on the provider: since April 4, 2026, a Claude subscription covers Anthropic's own harness but not third-party ones such as OpenClaw <a class="cite" href="#ref-23">[23]</a>, while Freehand offers sign-in with a ChatGPT Plus or Pro subscription <a class="cite" href="#ref-27">[27]</a>.</p>
+<p>Under separate allowances, an inefficient harness used up only the agent’s own quota. Under a shared allowance, it uses up the capacity a developer would otherwise spend on conversation. The Freehand results show the scale involved: the same model, on the same tasks, costing 45% less with a different harness <a class="cite" href="#ref-26">[26]</a>. Whether a subscriber can make that choice depends on the provider: since April 4, 2026, a Claude subscription covers Anthropic’s own harness but not third-party ones such as OpenClaw <a class="cite" href="#ref-23">[23]</a>, while Freehand offers sign-in with a ChatGPT Plus or Pro subscription <a class="cite" href="#ref-27">[27]</a>.</p>
+<figure class="short">
+<div class="video portrait"><iframe src="https://www.youtube-nocookie.com/embed/9DmX5tbvLmA?rel=0" title="How the Agent Harness Multiplies AI Costs" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<figcaption><b>Video.</b> How the Agent Harness Multiplies AI Costs.</figcaption>
+</figure>
 <p>Three properties of a harness drive that cost:</p>
 <ul><li><strong>Per-turn overhead.</strong> The prompt and tool definitions are sent on every turn, so their size multiplies across a long task <a class="cite" href="#ref-26">[26]</a>.</li>
 <li><strong>Context management.</strong> How history is kept, pruned or compacted determines how many input tokens each later turn carries <a class="cite" href="#ref-26">[26]</a>.</li>
@@ -345,7 +375,7 @@ figcaption b{color:var(--ink)}
 </ul>
 <p>As allowances converge, every token spent on autonomous execution can reduce the capacity available for human-directed reasoning, research, planning and verification. The harness is now one of the main levers developers have over that trade-off.</p>
 <h2 id="looking-ahead">Looking ahead</h2>
-<p>Frontier labs sell yesterday's capabilities while using tomorrow's processes. The rest of us will always be behind, but we can learn from their successes and mistakes. Freehand did: the harnesses the labs sell were not the most cost-effective for users, and a harness built on that lesson scored higher at 45% lower cost <a class="cite" href="#ref-26">[26]</a>.</p>
+<p>Frontier labs sell yesterday’s capabilities while using tomorrow’s processes. The rest of us will always be behind, but we can learn from their successes and mistakes. Freehand did: the harnesses the labs sell were not the most cost-effective for users, and a harness built on that lesson scored higher at 45% lower cost <a class="cite" href="#ref-26">[26]</a>.</p>
 <p>2026 pushed agents to build and review code. 2027 will apply those lessons at scale and at lower cost.</p>
 <p>The labs lead on models, but not necessarily on the layer around the model. That layer is where the rest of us can compete, and cost is where it shows up. The question becomes which layers you own, and which you rent.</p>
 <figure class="wide" id="fig-layers">
@@ -376,7 +406,7 @@ figcaption b{color:var(--ink)}
 </figure>
 <h2 id="about-this-research">About this research</h2>
 <p>Through Odd Essentials, I have worked on the cost of AI-assisted development since late 2025.</p>
-<ul><li><strong>odd-hive-mind</strong> (November 26, 2025) was a multi-agent harness, with per-call cost tracking and budget limits, built before "harness engineering" had a name <a class="cite" href="#ref-31">[31]</a>.</li>
+<ul><li><strong>odd-hive-mind</strong> (November 26, 2025) was a multi-agent harness, with per-call cost tracking and budget limits, built before “harness engineering” had a name <a class="cite" href="#ref-31">[31]</a>.</li>
 <li><strong>repo-standards</strong> (December 7, 2025) defined repository quality standards as machine-readable rules for autonomous agents and CI <a class="cite" href="#ref-32">[32]</a>.</li>
 <li><strong>ado-git-repo-insights</strong> (January 7, 2026) extracts Azure DevOps pull request metrics, with optional AI analysis of bottlenecks <a class="cite" href="#ref-33">[33]</a>.</li>
 <li><strong>odd-ai-reviewers</strong> (January 19, 2026) ran free static analysis before any paid model and capped spending per pull request and per month <a class="cite" href="#ref-34">[34]</a>.</li>
@@ -389,36 +419,36 @@ figcaption b{color:var(--ink)}
 </ul>
 <p>Token-metered subscriptions, overage at API rates <a class="cite" href="#ref-39">[39]</a> and leaner harnesses <a class="cite" href="#ref-26">[26]</a> are shifting the trade-off again. I will be revisiting these archived projects.</p>
 <h2 id="references">References</h2>
-<ol class="refs"><li id="ref-1" value="1">Böckeler, B. "Harness engineering for coding agent users." martinfowler.com, April 2, 2026. <a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener noreferrer">https://martinfowler.com/articles/harness-engineering.html</a></li>
-<li id="ref-2" value="2">Sonawane, P. "What is an AI agent harness? A practical guide." Thoughtworks, October 14, 2026. <a href="https://www.thoughtworks.com/insights/blog/machine-learning-and-ai/ai-agent-harness" target="_blank" rel="noopener noreferrer">https://www.thoughtworks.com/insights/blog/machine-learning-and-ai/ai-agent-harness</a></li>
-<li id="ref-3" value="3">Oliveira de Macedo, S. "What makes a harness a harness: necessary and sufficient conditions for an agent harness." arXiv:2606.10106, June 8, 2026. <a href="https://arxiv.org/abs/2606.10106" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2606.10106</a></li>
-<li id="ref-4" value="4">Shihipar, T. "Building agents with the Claude Agent SDK." Anthropic, September 29, 2025. <a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener noreferrer">https://claude.com/blog/building-agents-with-the-claude-agent-sdk</a></li>
-<li id="ref-5" value="5">"AI subscription usage timeline." Timeline accompanying this article, December 2026. <a href="https://claude.ai/artifact/GmT8WdVtY9wbN9t4cyK71y" target="_blank" rel="noopener noreferrer">https://claude.ai/artifact/GmT8WdVtY9wbN9t4cyK71y</a></li>
-<li id="ref-6" value="6">Anthropic. "Use Claude Code with your Pro, Max, or Ultra plan." Claude Help Center. <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-max-plan" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/11145838-using-claude-code-with-your-max-plan</a></li>
-<li id="ref-7" value="7">Anthropic. "Using Claude Code with your Max plan." Claude Help Center, archived May 1, 2025. <a href="https://web.archive.org/web/20250501175239/https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-max-plan" target="_blank" rel="noopener noreferrer">https://web.archive.org/web/20250501175239/https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-max-plan</a></li>
-<li id="ref-8" value="8">GitHub. "GitHub Copilot CLI is now in public preview." GitHub Changelog, September 25, 2025. <a href="https://github.blog/changelog/2025-09-25-github-copilot-cli-is-now-in-public-preview/" target="_blank" rel="noopener noreferrer">https://github.blog/changelog/2025-09-25-github-copilot-cli-is-now-in-public-preview/</a></li>
-<li id="ref-9" value="9">GitHub. "Requests in GitHub Copilot." GitHub Docs, archived October 2, 2025. <a href="http://web.archive.org/web/20251002003756/https://docs.github.com/en/copilot/concepts/billing/copilot-requests" target="_blank" rel="noopener noreferrer">http://web.archive.org/web/20251002003756/https://docs.github.com/en/copilot/concepts/billing/copilot-requests</a></li>
-<li id="ref-10" value="10">OpenAI. "ChatGPT Release Notes," entry of August 27, 2025, "Updates to Codex (Plus/Pro)." OpenAI Help Center. <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/6825453-chatgpt-release-notes</a></li>
-<li id="ref-11" value="11">OpenAI. "Using Codex with your ChatGPT plan." OpenAI Help Center, archived September 2, 2025. <a href="http://web.archive.org/web/20250902200754/https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">http://web.archive.org/web/20250902200754/https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan</a></li>
-<li id="ref-12" value="12">Blascovich, M. "Google AI Pro and Ultra subscribers now get Gemini CLI and Gemini Code Assist with higher limits." Google Blog, September 24, 2025. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-cli-code-assist-higher-limits/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-cli-code-assist-higher-limits/</a></li>
-<li id="ref-13" value="13">Google. "Quota and pricing." Gemini CLI documentation, last updated June 18, 2026. <a href="https://geminicli.com/docs/resources/quota-and-pricing/" target="_blank" rel="noopener noreferrer">https://geminicli.com/docs/resources/quota-and-pricing/</a></li>
-<li id="ref-14" value="14">xAI. "Introducing Grok Build." Grok News, May 25, 2026. <a href="https://grok.com/news/grok-build-cli" target="_blank" rel="noopener noreferrer">https://grok.com/news/grok-build-cli</a></li>
-<li id="ref-15" value="15">xAI. "How do SuperGrok's weekly usage limits work?" Grok Help, June 2026. <a href="https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work" target="_blank" rel="noopener noreferrer">https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work</a></li>
-<li id="ref-16" value="16">OpenAI. "ChatGPT is now a partner for your most ambitious work." July 9, 2026. <a href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/" target="_blank" rel="noopener noreferrer">https://openai.com/index/chatgpt-for-your-most-ambitious-work/</a></li>
-<li id="ref-17" value="17">OpenAI. "Using Codex with your ChatGPT plan." OpenAI Help Center, current version. <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan</a></li>
-<li id="ref-18" value="18">Android Authority. "ChatGPT and Codex will share usage limits for paid users starting in December." November 25, 2026. <a href="https://www.androidauthority.com/chatgpt-codex-shared-usage-limits-3739254/" target="_blank" rel="noopener noreferrer">https://www.androidauthority.com/chatgpt-codex-shared-usage-limits-3739254/</a> (secondary source)</li>
-<li id="ref-19" value="19">OpenAI. "Understanding ChatGPT and Codex usage limits." OpenAI Help Center, updated December 2026. <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits</a></li>
-<li id="ref-20" value="20">Lyalin, D., and Mullen, T. "An important update: Transitioning Gemini CLI to Antigravity CLI." Google Developers Blog, May 19, 2026. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank" rel="noopener noreferrer">https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/</a></li>
-<li id="ref-21" value="21">Google. "Use Google AI Ultra benefits." Google One Help. <a href="https://support.google.com/googleone/answer/16286513" target="_blank" rel="noopener noreferrer">https://support.google.com/googleone/answer/16286513</a></li>
-<li id="ref-22" value="22">Claburn, T. "Anthropic: No, absolutely not, you may not use third-party harnesses with Claude subs." The Register, February 20, 2026. <a href="https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access" target="_blank" rel="noopener noreferrer">https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access</a> (secondary source)</li>
-<li id="ref-23" value="23">Swain, G. "Anthropic cuts OpenClaw access from Claude subscriptions, offers credits to ease transition." InfoWorld, April 6, 2026. <a href="https://www.infoworld.com/article/4154435/anthropic-cuts-openclaw-access-from-claude-subscriptions-offers-credits-to-ease-transition.html" target="_blank" rel="noopener noreferrer">https://www.infoworld.com/article/4154435/anthropic-cuts-openclaw-access-from-claude-subscriptions-offers-credits-to-ease-transition.html</a> (secondary source, quoting Anthropic's email to subscribers)</li>
-<li id="ref-24" value="24">Anthropic. "Legal and compliance." Claude Code documentation. <a href="https://code.claude.com/docs/en/legal-and-compliance" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/legal-and-compliance</a></li>
-<li id="ref-25" value="25">Rodriguez, M. "GitHub Copilot is moving to usage-based billing." The GitHub Blog, April 27, 2026. <a href="https://github.blog/news-insights/github-copilot-is-moving-to-usage-based-billing/" target="_blank" rel="noopener noreferrer">https://github.blog/news-insights/github-copilot-is-moving-to-usage-based-billing/</a></li>
-<li id="ref-26" value="26">Zeng, Z., Zhao, Y., Tian, M., et al. "Freehand: The Bitter Lesson Comes to Agent Harnesses." arXiv:2612.02442, December 1, 2026 (v2 December 9, 2026). <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2612.02442</a></li>
-<li id="ref-27" value="27">Microsoft. "Freehand." README, GitHub. <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">https://github.com/microsoft/FreeHand</a></li>
+<ol class="refs"><li id="ref-1" value="1">Böckeler, B. “Harness engineering for coding agent users.” martinfowler.com, April 2, 2026. <a href="https://martinfowler.com/articles/harness-engineering.html" target="_blank" rel="noopener noreferrer">https://martinfowler.com/articles/harness-engineering.html</a></li>
+<li id="ref-2" value="2">Sonawane, P. “What is an AI agent harness? A practical guide.” Thoughtworks, October 14, 2026. <a href="https://www.thoughtworks.com/insights/blog/machine-learning-and-ai/ai-agent-harness" target="_blank" rel="noopener noreferrer">https://www.thoughtworks.com/insights/blog/machine-learning-and-ai/ai-agent-harness</a></li>
+<li id="ref-3" value="3">Oliveira de Macedo, S. “What makes a harness a harness: necessary and sufficient conditions for an agent harness.” arXiv:2606.10106, June 8, 2026. <a href="https://arxiv.org/abs/2606.10106" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2606.10106</a></li>
+<li id="ref-4" value="4">Shihipar, T. “Building agents with the Claude Agent SDK.” Anthropic, September 29, 2025. <a href="https://claude.com/blog/building-agents-with-the-claude-agent-sdk" target="_blank" rel="noopener noreferrer">https://claude.com/blog/building-agents-with-the-claude-agent-sdk</a></li>
+<li id="ref-5" value="5">“AI subscription usage timeline.” Timeline accompanying this article, December 2026. <a href="https://claude.ai/artifact/GmT8WdVtY9wbN9t4cyK71y" target="_blank" rel="noopener noreferrer">https://claude.ai/artifact/GmT8WdVtY9wbN9t4cyK71y</a></li>
+<li id="ref-6" value="6">Anthropic. “Use Claude Code with your Pro, Max, or Ultra plan.” Claude Help Center. <a href="https://support.claude.com/en/articles/11145838-using-claude-code-with-your-max-plan" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/11145838-using-claude-code-with-your-max-plan</a></li>
+<li id="ref-7" value="7">Anthropic. “Using Claude Code with your Max plan.” Claude Help Center, archived May 1, 2025. <a href="https://web.archive.org/web/20250501175239/https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-max-plan" target="_blank" rel="noopener noreferrer">https://web.archive.org/web/20250501175239/https://support.anthropic.com/en/articles/11145838-using-claude-code-with-your-max-plan</a></li>
+<li id="ref-8" value="8">GitHub. “GitHub Copilot CLI is now in public preview.” GitHub Changelog, September 25, 2025. <a href="https://github.blog/changelog/2025-09-25-github-copilot-cli-is-now-in-public-preview/" target="_blank" rel="noopener noreferrer">https://github.blog/changelog/2025-09-25-github-copilot-cli-is-now-in-public-preview/</a></li>
+<li id="ref-9" value="9">GitHub. “Requests in GitHub Copilot.” GitHub Docs, archived October 2, 2025. <a href="http://web.archive.org/web/20251002003756/https://docs.github.com/en/copilot/concepts/billing/copilot-requests" target="_blank" rel="noopener noreferrer">http://web.archive.org/web/20251002003756/https://docs.github.com/en/copilot/concepts/billing/copilot-requests</a></li>
+<li id="ref-10" value="10">OpenAI. “ChatGPT Release Notes,” entry of August 27, 2025, “Updates to Codex (Plus/Pro).” OpenAI Help Center. <a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/6825453-chatgpt-release-notes</a></li>
+<li id="ref-11" value="11">OpenAI. “Using Codex with your ChatGPT plan.” OpenAI Help Center, archived September 2, 2025. <a href="http://web.archive.org/web/20250902200754/https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">http://web.archive.org/web/20250902200754/https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan</a></li>
+<li id="ref-12" value="12">Blascovich, M. “Google AI Pro and Ultra subscribers now get Gemini CLI and Gemini Code Assist with higher limits.” Google Blog, September 24, 2025. <a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-cli-code-assist-higher-limits/" target="_blank" rel="noopener noreferrer">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-cli-code-assist-higher-limits/</a></li>
+<li id="ref-13" value="13">Google. “Quota and pricing.” Gemini CLI documentation, last updated June 18, 2026. <a href="https://geminicli.com/docs/resources/quota-and-pricing/" target="_blank" rel="noopener noreferrer">https://geminicli.com/docs/resources/quota-and-pricing/</a></li>
+<li id="ref-14" value="14">xAI. “Introducing Grok Build.” Grok News, May 25, 2026. <a href="https://grok.com/news/grok-build-cli" target="_blank" rel="noopener noreferrer">https://grok.com/news/grok-build-cli</a></li>
+<li id="ref-15" value="15">xAI. “How do SuperGrok’s weekly usage limits work?” Grok Help, June 2026. <a href="https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work" target="_blank" rel="noopener noreferrer">https://grok.com/help/usage-and-limits/how-do-supergroks-weekly-usage-limits-work</a></li>
+<li id="ref-16" value="16">OpenAI. “ChatGPT is now a partner for your most ambitious work.” July 9, 2026. <a href="https://openai.com/index/chatgpt-for-your-most-ambitious-work/" target="_blank" rel="noopener noreferrer">https://openai.com/index/chatgpt-for-your-most-ambitious-work/</a></li>
+<li id="ref-17" value="17">OpenAI. “Using Codex with your ChatGPT plan.” OpenAI Help Center, current version. <a href="https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan</a></li>
+<li id="ref-18" value="18">Android Authority. “ChatGPT and Codex will share usage limits for paid users starting in December.” November 25, 2026. <a href="https://www.androidauthority.com/chatgpt-codex-shared-usage-limits-3739254/" target="_blank" rel="noopener noreferrer">https://www.androidauthority.com/chatgpt-codex-shared-usage-limits-3739254/</a> (secondary source)</li>
+<li id="ref-19" value="19">OpenAI. “Understanding ChatGPT and Codex usage limits.” OpenAI Help Center, updated December 2026. <a href="https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits" target="_blank" rel="noopener noreferrer">https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits</a></li>
+<li id="ref-20" value="20">Lyalin, D., and Mullen, T. “An important update: Transitioning Gemini CLI to Antigravity CLI.” Google Developers Blog, May 19, 2026. <a href="https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/" target="_blank" rel="noopener noreferrer">https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/</a></li>
+<li id="ref-21" value="21">Google. “Use Google AI Ultra benefits.” Google One Help. <a href="https://support.google.com/googleone/answer/16286513" target="_blank" rel="noopener noreferrer">https://support.google.com/googleone/answer/16286513</a></li>
+<li id="ref-22" value="22">Claburn, T. “Anthropic: No, absolutely not, you may not use third-party harnesses with Claude subs.” The Register, February 20, 2026. <a href="https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access" target="_blank" rel="noopener noreferrer">https://www.theregister.com/2026/02/20/anthropic_clarifies_ban_third_party_claude_access</a> (secondary source)</li>
+<li id="ref-23" value="23">Swain, G. “Anthropic cuts OpenClaw access from Claude subscriptions, offers credits to ease transition.” InfoWorld, April 6, 2026. <a href="https://www.infoworld.com/article/4154435/anthropic-cuts-openclaw-access-from-claude-subscriptions-offers-credits-to-ease-transition.html" target="_blank" rel="noopener noreferrer">https://www.infoworld.com/article/4154435/anthropic-cuts-openclaw-access-from-claude-subscriptions-offers-credits-to-ease-transition.html</a> (secondary source, quoting Anthropic’s email to subscribers)</li>
+<li id="ref-24" value="24">Anthropic. “Legal and compliance.” Claude Code documentation. <a href="https://code.claude.com/docs/en/legal-and-compliance" target="_blank" rel="noopener noreferrer">https://code.claude.com/docs/en/legal-and-compliance</a></li>
+<li id="ref-25" value="25">Rodriguez, M. “GitHub Copilot is moving to usage-based billing.” The GitHub Blog, April 27, 2026. <a href="https://github.blog/news-insights/github-copilot-is-moving-to-usage-based-billing/" target="_blank" rel="noopener noreferrer">https://github.blog/news-insights/github-copilot-is-moving-to-usage-based-billing/</a></li>
+<li id="ref-26" value="26">Zeng, Z., Zhao, Y., Tian, M., et al. “Freehand: The Bitter Lesson Comes to Agent Harnesses.” arXiv:2612.02442, December 1, 2026 (v2 December 9, 2026). <a href="https://arxiv.org/abs/2612.02442" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2612.02442</a></li>
+<li id="ref-27" value="27">Microsoft. “Freehand.” README, GitHub. <a href="https://github.com/microsoft/FreeHand" target="_blank" rel="noopener noreferrer">https://github.com/microsoft/FreeHand</a></li>
 <li id="ref-28" value="28">Microsoft. Freehand LICENSE (MIT). GitHub. <a href="https://github.com/microsoft/FreeHand/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">https://github.com/microsoft/FreeHand/blob/main/LICENSE</a></li>
-<li id="ref-29" value="29">Emergent. "Microsoft Freehand Agent Harness Cuts Cost 49%." <a href="https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49" target="_blank" rel="noopener noreferrer">https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49</a> (secondary source)</li>
-<li id="ref-30" value="30">Hashimoto, M. "My AI adoption journey." February 5, 2026. <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener noreferrer">https://mitchellh.com/writing/my-ai-adoption-journey</a></li>
+<li id="ref-29" value="29">Emergent. “Microsoft Freehand Agent Harness Cuts Cost 49%.” <a href="https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49" target="_blank" rel="noopener noreferrer">https://emergent.sh/news/microsoft-freehand-agent-harness-cuts-cost-49</a> (secondary source)</li>
+<li id="ref-30" value="30">Hashimoto, M. “My AI adoption journey.” February 5, 2026. <a href="https://mitchellh.com/writing/my-ai-adoption-journey" target="_blank" rel="noopener noreferrer">https://mitchellh.com/writing/my-ai-adoption-journey</a></li>
 <li id="ref-31" value="31">Odd Essentials. odd-hive-mind. GitHub. <a href="https://github.com/oddessentials/odd-hive-mind" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/odd-hive-mind</a></li>
 <li id="ref-32" value="32">Odd Essentials. repo-standards. GitHub. <a href="https://github.com/oddessentials/repo-standards" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/repo-standards</a></li>
 <li id="ref-33" value="33">Odd Essentials. ado-git-repo-insights. GitHub. <a href="https://github.com/oddessentials/ado-git-repo-insights" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/ado-git-repo-insights</a></li>
@@ -427,9 +457,42 @@ figcaption b{color:var(--ink)}
 <li id="ref-36" value="36">Odd Essentials. odd-bot-moltbook. GitHub. <a href="https://github.com/oddessentials/odd-bot-moltbook" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/odd-bot-moltbook</a></li>
 <li id="ref-37" value="37">Odd Essentials. Agent Guild. GitHub. <a href="https://github.com/oddessentials/agent-guild" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/agent-guild</a></li>
 <li id="ref-38" value="38">Odd Essentials. terminal-ai-chat releases. GitHub. <a href="https://github.com/oddessentials/terminal-ai-chat-releases" target="_blank" rel="noopener noreferrer">https://github.com/oddessentials/terminal-ai-chat-releases</a></li>
-<li id="ref-39" value="39">Anthropic. "Manage usage credits for paid Claude plans." Claude Help Center. <a href="https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans</a></li>
+<li id="ref-39" value="39">Anthropic. “Manage usage credits for paid Claude plans.” Claude Help Center. <a href="https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans" target="_blank" rel="noopener noreferrer">https://support.claude.com/en/articles/12429409-extra-usage-for-paid-claude-plans</a></li>
 </ol><p class="note">All sources accessed December 10, 2026.</p>
+<h2 id="further-reading">Further reading</h2>
+<p>More writing by Pete Palles on building software with AI agents.</p>
+<ul class="more">
+<li><a href="https://medium.com/@pete.palles/build-like-an-onion-e7de331745ab" target="_blank" rel="noopener noreferrer">Build Like an Onion</a><span>Why the best software architectures make the next platform easier to build than the last.</span><small>Medium · October 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/four-crews-four-dialects-8df68b37c913" target="_blank" rel="noopener noreferrer">Four Crews, Four Dialects</a><span>What four AI coding agents taught me about the difference between stopping and finishing.</span><small>Level Up Coding · October 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/invisible-verification-does-not-travel-e35f00a9a5f2" target="_blank" rel="noopener noreferrer">Invisible Verification Does Not Travel</a><span>Why AI-era journalism needs evidence architecture, not better prompts.</span><small>Level Up Coding · August 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/navigating-the-event-horizon-expert-developer-to-orchestrator-9e50d10c11bd" target="_blank" rel="noopener noreferrer">Navigating the Event Horizon</a><span>From Expert Developer to Agentic Orchestrator</span><small>Level Up Coding · June 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/the-rise-concentration-of-the-humans-in-the-loop-hitl-class-bce21ae37b0f" target="_blank" rel="noopener noreferrer">The Rise &amp; Concentration of the Humans-In-The-Loop (HITL) Class</a><span>AI is compressing skills while concentrating leverage</span><small>Level Up Coding · March 2026</small></li>
+<li><a href="https://levelup.gitconnected.com/the-renaissance-engineers-e3c1efa15572" target="_blank" rel="noopener noreferrer">The Renaissance Engineers</a><span>Dark Magic, Dog Food, Determinism, and the Humans in the Loop</span><small>Level Up Coding · December 2025</small></li>
+<li><a href="https://medium.com/@pete.palles/from-puppeteer-to-conductor-520c8f18e37f" target="_blank" rel="noopener noreferrer">From Puppeteer to Conductor</a><span>Designing Autonomous Systems Without Sacrificing Safety or Determinism</span><small>Medium · December 2025</small></li>
+<li><a href="https://medium.com/@pete.palles/the-future-of-software-engineering-51de53d2e45a" target="_blank" rel="noopener noreferrer">The Future of Software Engineering</a><span>Supercolonies: Where the Most Skilled Engineers Command Hives and Swarms</span><small>Medium · December 2025</small></li>
+</ul>
+<p>All articles are on <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer">Medium</a>. Connect with Pete on <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
 </article></main>
 <footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<script>
+var poster = document.querySelector(".video a img");
+function checkPoster() {
+  if (poster.naturalWidth > 120) return;
+  if (poster.src.indexOf("maxresdefault") > -1) poster.src = poster.src.replace("maxresdefault", "hqdefault");
+  else poster.style.visibility = "hidden";
+}
+poster.addEventListener("load", checkPoster);
+if (poster.complete) checkPoster();
+document.querySelector(".video a").addEventListener("click", function (e) {
+  e.preventDefault();
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + this.dataset.yt + "?autoplay=1&rel=0";
+  f.title = "Video";
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  this.replaceWith(f);
+});
+</script>
 </body>
 </html>
