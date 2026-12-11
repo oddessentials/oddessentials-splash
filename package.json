@@ -1,7 +1,7 @@
 {
   "name": "oddessentials-splash",
   "version": "1.26.0",
-  "description": "ASCII cube for OddEssentials.ai built with Vite and Three.js.",
+  "description": "Static site for oddessentials.ai: a single article plus the /donate/ tip jar, hosted on GitHub Pages.",
   "author": "Odd Essentials LLC",
   "license": "SEE LICENSE IN LICENSE.txt",
   "repository": {
@@ -16,31 +16,15 @@
     "npm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "vite",
-    "build": "npm run build:svgo && vite build && node obfuscate.mjs",
     "validate": "node scripts/validate.mjs",
-    "validate:lint": "node scripts/validate.mjs --lint-only",
     "prepare": "git config core.hooksPath .githooks",
-    "build:svgo": "svgo -f public/img --config=svgo.config.cjs",
-    "preview": "vite preview",
-    "clean": "rm -rf dist node_modules",
-    "semantic-release": "semantic-release",
-    "build:preview": "npm run build:svgo && vite build --outDir dist-preview && OE_DIST_DIR=./dist-preview OE_PREVIEW=1 node obfuscate.mjs",
-    "test:e2e": "playwright test"
+    "semantic-release": "semantic-release"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^6.0.3",
     "@semantic-release/git": "^10.0.1",
     "@semantic-release/github": "^11.0.6",
     "@semantic-release/npm": "^12.0.2",
-    "javascript-obfuscator": "^4.1.0",
-    "semantic-release": "^24.2.9",
-    "svgo": "^4.0.0",
-    "terser": "^5.44.1",
-    "vite": "^7.2.4",
-    "@playwright/test": "^1.55.0"
-  },
-  "dependencies": {
-    "three": "^0.181.2"
+    "semantic-release": "^24.2.9"
   }
 }

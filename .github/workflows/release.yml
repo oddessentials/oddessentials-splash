@@ -5,13 +5,22 @@ on:
     branches: ["main"]
 
 permissions:
-  contents: write      # allow pushing tags & commits (CHANGELOG, package.json)
-  issues: write        # allow semantic-release git plugin to touch issues if needed
-  pull-requests: write # optional but handy for future integrations
+  contents: write
+  issues: write
+  pull-requests: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
 
     steps:
       - name: Checkout repo
@@ -25,201 +34,36 @@ jobs:
           node-version: 20
           cache: npm
 
+      - name: Run validation suite
+        run: node scripts/validate.mjs
+
       - name: Install dependencies
         run: npm ci
 
-      # 1) BUILD FIRST — if this fails, no release, no deploy
-      - name: Build project
-        run: npm run build
-
-      # 2) VALIDATION SUITE — FR-009 chunk structure, SC-008 headers, CSS lint bans.
-      # Same script as the CI validate job and the local git hooks, so the
-      # release gate can never drift from what CI and pre-push already enforce.
-      # (Inline copies of these checks lived here until the duplicated blanket
-      # backdrop-filter grep wrongly blocked a release on usage that the
-      # GLASS_ALLOWLIST in scripts/validate.mjs had already approved.)
-      - name: Run validation suite (FR-009, SC-008, lint bans)
-        run: node scripts/validate.mjs
-
-      # 3) VERIFY BUILD DETERMINISM — build again and diff (FR-015, FR-016, T011)
-      - name: Verify build determinism
-        run: |
-          rm -rf dist-first
-          mv dist dist-first
-          npm run build
-
-          # FR-015: Reference-derived whitelist via node -e (NOT shell grep)
-          # Attribute-order-independent: extracts src from <script> + href from <link rel="stylesheet">
-          # filtered to /assets/*, sorted lexicographically, duplicates rejected
-          node -e "
-            const fs = require('fs');
-            function extractRefs(htmlFile) {
-              const html = fs.readFileSync(htmlFile, 'utf8');
-              const refs = [];
-              const scriptRe = /<script\b[^>]*>/gi;
-              let sm;
-              while ((sm = scriptRe.exec(html)) !== null) {
-                const tag = sm[0];
-                const srcM = /\bsrc=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-                if (srcM) {
-                  const src = srcM[1] !== undefined ? srcM[1] : srcM[2];
-                  if (src && src.startsWith('/assets/')) refs.push(src);
-                }
-              }
-              const linkRe = /<link\b[^>]*>/gi;
-              let lm;
-              while ((lm = linkRe.exec(html)) !== null) {
-                const tag = lm[0];
-                // Match <link rel="stylesheet"> (CSS) and <link rel="modulepreload"> (vendor JS)
-                const isStylesheet = /\brel=(?:\"stylesheet\"|'stylesheet')/i.test(tag);
-                const isModulepreload = /\brel=(?:\"modulepreload\"|'modulepreload')/i.test(tag);
-                if (!isStylesheet && !isModulepreload) continue;
-                const hrefM = /\bhref=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-                if (hrefM) {
-                  const href = hrefM[1] !== undefined ? hrefM[1] : hrefM[2];
-                  if (href && href.startsWith('/assets/')) refs.push(href);
-                }
-              }
-              refs.sort();
-              const unique = [...new Set(refs)];
-              if (unique.length !== refs.length) {
-                const dupes = refs.filter((r, i) => refs.indexOf(r) !== i);
-                console.error('DETERMINISM FAILURE: duplicate asset references in ' + htmlFile + ': ' + dupes.join(', '));
-                process.exit(1);
-              }
-              return unique;
-            }
-
-            const refsFirst = extractRefs('dist-first/index.html');
-            const refsSecond = extractRefs('dist/index.html');
-
-            if (JSON.stringify(refsFirst) !== JSON.stringify(refsSecond)) {
-              console.error('DETERMINISM FAILURE: Referenced asset sets differ between builds');
-              console.error('  First build refs:  ' + refsFirst.join(', '));
-              console.error('  Second build refs: ' + refsSecond.join(', '));
-              process.exit(1);
-            }
-
-            const { execSync } = require('child_process');
-            function filesMatch(a, b) {
-              try { execSync('diff -q ' + JSON.stringify(a) + ' ' + JSON.stringify(b), { stdio: 'pipe' }); return true; }
-              catch { return false; }
-            }
-
-            let diffFound = false;
-            if (!filesMatch('dist-first/index.html', 'dist/index.html')) {
-              console.error('DETERMINISM FAILURE: index.html differs between builds');
-              diffFound = true;
-            }
-            for (const assetPath of refsSecond) {
-              const rel = assetPath.replace(/^\//, '');
-              if (!filesMatch('dist-first/' + rel, 'dist/' + rel)) {
-                console.error('DETERMINISM FAILURE: ' + rel + ' differs between builds');
-                diffFound = true;
-              }
-            }
-            if (diffFound) {
-              console.error('Build determinism check FAILED. See above for differing files.');
-              process.exit(1);
-            }
-            console.log('Build determinism check PASSED — all HTML-referenced artifacts are byte-identical.');
-          "
-
-          rm -rf dist-first
-
-      # 4) SEMANTIC-RELEASE — decides if there is a new release
       - name: Run semantic-release
         id: semantic
         uses: cycjimmy/semantic-release-action@v5
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # 5) REBUILD WITH CORRECT VERSION (only when a new release is published)
-      # semantic-release bumps package.json locally; this rebuild reads the correct version
-      - name: Rebuild with correct version
-        if: steps.semantic.outputs.new_release_published == 'true'
-        run: npm run build
-
-      # 6) DISCORD NOTIFICATION (only when a new release is published)
       - name: Notify Discord of new release
         if: steps.semantic.outputs.new_release_published == 'true'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: |
-          payload=$(cat <<EOF
+          payload=$(cat <<JSON
           {
-            "content": "🚀 **OddEssentials Splash** released **v${{ steps.semantic.outputs.new_release_version }}** on \`main\`.\nGit tag: https://github.com/${{ github.repository }}/tree/${{ steps.semantic.outputs.new_release_git_tag }}"
+            "content": "🚀 **oddessentials.ai** released **v${{ steps.semantic.outputs.new_release_version }}** on \`main\`.\nGit tag: https://github.com/${{ github.repository }}/tree/${{ steps.semantic.outputs.new_release_git_tag }}"
           }
-          EOF
+          JSON
           )
           curl -X POST -H "Content-Type: application/json" --data "$payload" "$DISCORD_WEBHOOK_URL"
 
-      # 7) DEPLOY TO CLOUDFLARE PAGES (only when a new release is published)
-      - name: Deploy to Cloudflare Pages
-        if: steps.semantic.outputs.new_release_published == 'true'
-        id: deploy
-        uses: cloudflare/wrangler-action@v4
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v4
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=oddessentials-splash
+          path: public
 
-      # 8) POST-DEPLOY HEADER CHECK — verify CSS asset has immutable caching headers (SC-008 tier 2, T014)
-      # Production releases only (new_release_published == 'true')
-      - name: Post-deploy header check
-        if: steps.semantic.outputs.new_release_published == 'true'
-        run: |
-          # Extract the deployment URL from wrangler output
-          DEPLOY_URL="${{ steps.deploy.outputs.pages-deployment-alias-url }}"
-          if [ -z "$DEPLOY_URL" ]; then
-            DEPLOY_URL="${{ steps.deploy.outputs.deployment-url }}"
-          fi
-          if [ -z "$DEPLOY_URL" ]; then
-            echo "POST-DEPLOY CHECK SKIPPED: could not determine deployment URL from wrangler outputs"
-            exit 0
-          fi
-
-          # Extract CSS asset path from dist/index.html using same node -e parser as T011
-          CSS_PATH=$(node -e "
-            const fs = require('fs');
-            const html = fs.readFileSync('dist/index.html', 'utf8');
-            const cssRefs = [];
-            const linkRe = /<link\b[^>]*>/gi;
-            let lm;
-            while ((lm = linkRe.exec(html)) !== null) {
-              const tag = lm[0];
-              if (!/\brel=(?:\"stylesheet\"|'stylesheet')/i.test(tag)) continue;
-              const hrefM = /\bhref=(?:\"([^\"]*)\"|'([^']*)')/i.exec(tag);
-              if (hrefM) {
-                const href = hrefM[1] !== undefined ? hrefM[1] : hrefM[2];
-                if (href && href.startsWith('/assets/') && href.endsWith('.css')) cssRefs.push(href);
-              }
-            }
-            if (cssRefs.length === 0) { console.error('POST-DEPLOY CHECK: no CSS asset found in dist/index.html'); process.exit(1); }
-            process.stdout.write(cssRefs[0]);
-          ")
-
-          # Construct full URL and curl -I headers
-          FULL_URL="${DEPLOY_URL%/}${CSS_PATH}"
-          echo "Checking cache headers for: $FULL_URL"
-          HEADERS=$(curl -sI "$FULL_URL")
-          echo "$HEADERS"
-
-          # Order-independent token check for max-age=31536000 AND immutable
-          CACHE_CONTROL=$(echo "$HEADERS" | grep -i "^cache-control:" | tr -d '\r')
-          if [ -z "$CACHE_CONTROL" ]; then
-            echo "POST-DEPLOY HEADER CHECK FAILED (SC-008): cache-control header not present in response"
-            exit 1
-          fi
-
-          MISSING=""
-          echo "$CACHE_CONTROL" | grep -qi "max-age=31536000" || MISSING="$MISSING max-age=31536000"
-          echo "$CACHE_CONTROL" | grep -qi "immutable" || MISSING="$MISSING immutable"
-
-          if [ -n "$MISSING" ]; then
-            echo "POST-DEPLOY HEADER CHECK FAILED (SC-008): cache-control header missing token(s):$MISSING"
-            echo "  Actual: $CACHE_CONTROL"
-            exit 1
-          fi
-
-          echo "Post-deploy header check PASSED (SC-008 tier 2): $CACHE_CONTROL"
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
