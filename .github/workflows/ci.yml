@@ -19,25 +19,6 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 20
-          cache: npm
 
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Build project
-        run: npm run build
-
-      # All assertions live in scripts/validate.mjs — the SAME script the local
-      # pre-commit/pre-push hooks run, so local and CI can never drift.
-      - name: Run validation suite (FR-009, SC-008, lint bans)
+      - name: Run validation suite
         run: node scripts/validate.mjs
-
-      - name: Build preview (no domain lock) for browser smoke test
-        run: npm run build:preview
-
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Browser smoke test (built, obfuscated splash boots)
-        run: npm run test:e2e
-

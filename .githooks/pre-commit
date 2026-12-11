@@ -1,8 +1,5 @@
 #!/bin/sh
-# Fast source lints — identical code to CI (scripts/validate.mjs).
-# Full build + chunk assertions run in the pre-push hook.
-echo "[pre-commit] running source lints (scripts/validate.mjs --lint-only)..."
-node scripts/validate.mjs --lint-only || {
-  echo "[pre-commit] FAILED — fix the lint errors above (CI would reject this too)."
+node scripts/validate.mjs || {
+  echo "[pre-commit] FAILED — fix the errors above (CI would reject this too)."
   exit 1
 }
