@@ -1,3 +1,10 @@
+# [2.1.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.0.0...v2.1.0) (2026-12-11)
+
+
+### Features
+
+* **seo:** new share card, tighter title and richer structured data ([70d15d3](https://github.com/oddessentials/oddessentials-splash/commit/70d15d3d64dff07e85eaa1da904e3f6d41fbdd3d))
+
 # [2.0.0](https://github.com/oddessentials/oddessentials-splash/compare/v1.27.0...v2.0.0) (2026-12-11)
 
 
