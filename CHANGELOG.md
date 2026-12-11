@@ -1,3 +1,10 @@
+## [2.2.1](https://github.com/oddessentials/oddessentials-splash/compare/v2.2.0...v2.2.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **mobile:** fit the figures on phones and enlarge tap targets ([d72ac5f](https://github.com/oddessentials/oddessentials-splash/commit/d72ac5f87e4eac8eb72cd80e8f89c381053a68ac))
+
 # [2.2.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.1.0...v2.2.0) (2026-12-11)
 
 
