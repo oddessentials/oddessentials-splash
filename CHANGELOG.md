@@ -1,3 +1,17 @@
+# [2.4.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.3.0...v2.4.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* drop the email address from the site and add the AI certificate to About ([aedd4ba](https://github.com/oddessentials/oddessentials-splash/commit/aedd4ba971a58d2bd03f5ef68d52760ec5948bfb))
+
+
+### Features
+
+* add advisory, about and the inquiry form ([ad59b75](https://github.com/oddessentials/oddessentials-splash/commit/ad59b7558cbc4b80c895b64770ba2a771379edee))
+* embed the 91% AI cost shift video and byline Peter M. Palles ([ce75579](https://github.com/oddessentials/oddessentials-splash/commit/ce75579935c76e9c9e7f921bbb9785c6e8084295))
+* redesign the site in one light, monochrome system ([c509f58](https://github.com/oddessentials/oddessentials-splash/commit/c509f582fc40dbb660c05303c1decf9f545cfb41))
+
 # [2.3.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.2.1...v2.3.0) (2026-12-13)
 
 
