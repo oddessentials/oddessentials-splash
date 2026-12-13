@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Practitioner’s Guide to Managing AI Costs | Odd Essentials</title>
+<meta name="description" content="How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Pete Palles">
+<link rel="canonical" href="https://oddessentials.ai/managing-ai-costs/">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://oddessentials.ai/managing-ai-costs/">
+<meta property="og:title" content="A Practitioner’s Guide to Managing AI Costs">
+<meta property="og:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
+<meta property="og:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Practitioner’s Guide to Managing AI Costs: annual AI service spend falls 91%, from $2,692 in 2026 to $240 in 2027.">
+<meta property="og:site_name" content="Odd Essentials">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-12T00:00:00-05:00">
+<meta property="article:modified_time" content="2026-12-12T00:00:00-05:00">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="Local AI">
+<meta property="article:tag" content="AI costs">
+<meta property="article:tag" content="Agent orchestration">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@odd_essentials">
+<meta name="twitter:title" content="A Practitioner’s Guide to Managing AI Costs">
+<meta name="twitter:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta name="twitter:image:alt" content="A Practitioner’s Guide to Managing AI Costs: annual AI service spend falls 91%, from $2,692 in 2026 to $240 in 2027.">
+
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3YPFPDG49"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-P3YPFPDG49');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://oddessentials.ai/managing-ai-costs/#article",
+      "headline": "A Practitioner’s Guide to Managing AI Costs",
+      "alternativeHeadline": "How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.",
+      "description": "How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.",
+      "datePublished": "2026-12-12T00:00:00-05:00",
+      "dateModified": "2026-12-12T00:00:00-05:00",
+      "inLanguage": "en-US",
+      "articleSection": "AI",
+      "wordCount": 797,
+      "keywords": [
+        "local AI",
+        "local inference",
+        "GPU",
+        "AI costs",
+        "AI agents",
+        "agent orchestration",
+        "MCP",
+        "Agent Guild",
+        "open-weight models",
+        "enterprise AI"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@id": "https://oddessentials.ai/managing-ai-costs/#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://oddessentials.ai/#website"
+      },
+      "author": {
+        "@id": "https://oddessentials.ai/#pete-palles"
+      },
+      "publisher": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://oddessentials.ai/managing-ai-costs/#webpage",
+      "url": "https://oddessentials.ai/managing-ai-costs/",
+      "name": "A Practitioner’s Guide to Managing AI Costs",
+      "description": "How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://oddessentials.ai/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-12T00:00:00-05:00",
+      "dateModified": "2026-12-12T00:00:00-05:00"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://oddessentials.ai/#pete-palles",
+      "name": "Pete Palles",
+      "url": "https://www.linkedin.com/in/petepalles/",
+      "sameAs": [
+        "https://www.linkedin.com/in/petepalles/",
+        "https://medium.com/@pete.palles"
+      ],
+      "worksFor": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://oddessentials.ai/#organization",
+      "name": "Odd Essentials, LLC",
+      "alternateName": [
+        "Odd Essentials",
+        "OddEssentials"
+      ],
+      "url": "https://oddessentials.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/favicons/android-icon-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "AI lab and incubator. Force multipliers for small businesses.",
+      "slogan": "Force multipliers for small businesses.",
+      "sameAs": [
+        "https://github.com/oddessentials",
+        "https://www.linkedin.com/in/petepalles/",
+        "https://x.com/odd_essentials",
+        "https://www.youtube.com/@odd_essentials",
+        "https://www.facebook.com/oddessentials",
+        "https://oddessentials.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://oddessentials.ai/#website",
+      "name": "Odd Essentials",
+      "alternateName": "oddessentials.ai",
+      "url": "https://oddessentials.ai/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/x-icon" href="/img/favicons/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/img/favicons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicons/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicons/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicons/favicon-16x16.png">
+<link rel="manifest" href="/img/favicons/manifest.json">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+:root{--plane:var(--rentbg);--axis:#c4c6cf;--s1:#257de0;--s2:#f47230;--good:#006c10;--cal-0:#ebedf0;--cal-1:#b6d5f8;--cal-2:#6aabf1;--cal-3:#2370cd;--cal-4:#0e3d7e}
+@media(prefers-color-scheme:dark){:root{--axis:#474a5c;--s1:#338ced;--s2:#e76624;--good:#53c556;--cal-0:#1f2131;--cal-1:#0f4a96;--cal-2:#1b64be;--cal-3:#338ced;--cal-4:#9dc8f7}}
+.dek{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.4;letter-spacing:-.005em;color:var(--mute);margin:0 0 18px;text-wrap:balance}
+blockquote.prompt{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--link);font-family:var(--serif);font-style:italic;font-size:1.25em;line-height:1.45}
+blockquote.prompt p{margin:0}
+ul.studios{list-style:none;padding:0;margin:0 0 1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+ul.studios li{margin:0;font:14px/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--plane);border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+.lever{font-family:var(--serif);font-size:1.35em;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:1.6em 0 .7em}
+.closer p{font-family:var(--serif);font-size:1.3em;line-height:1.45}
+hr{border:0;border-top:1px solid var(--rule);margin:3em 0 0}
+.refs{font-size:13.5px;line-height:1.55;color:var(--mute)}
+.refs h3{font:600 12px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:2em 0 .4em}
+.refs ol{padding-left:2.4em;margin:0;font-variant-numeric:tabular-nums}
+.refs li{margin:.55em 0;overflow-wrap:anywhere}
+.refs a{color:var(--ink)}
+.refs a:hover{color:var(--link)}
+.refs .note{display:block}
+figure.fig{width:min(1000px,100vw - 2*var(--gutter));position:relative;left:50%;transform:translateX(-50%)}
+.fig-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:24px 0 8px}
+figure.fig figcaption{margin-inline:4px}
+.fig-head{padding:0 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.fig-eyebrow{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 4px}
+.fig-title{font:600 clamp(19px,2vw,22px)/1.25 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 24px 18px}
+.tile{background:var(--plane);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.tile .label{font-size:12.5px;color:var(--mute);line-height:1.3;margin-bottom:4px}
+.tile .value{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.tile.hero .value{color:var(--good)}
+.fig table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.fig thead th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;letter-spacing:.07em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--axis)}
+.fig thead th.num{text-align:right}
+.fig th:first-child,.fig td:first-child{padding-left:24px}
+.fig th:last-child,.fig td:last-child{padding-right:24px}
+.fig tbody tr{border-bottom:1px solid var(--rule);outline:none}
+.fig tbody tr:last-child{border-bottom:0}
+#rows tr:hover,#rows tr:focus-within{background:var(--ownbg)}
+.fig td{padding:10px 12px;vertical-align:middle}
+.svc{font-weight:650;white-space:nowrap}
+.desc{color:var(--mute);font-size:13.5px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.v{font-weight:600}
+.per{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.dropped{color:var(--mute);font-weight:400}
+.tag{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--bg);background:var(--ink);border-radius:999px;padding:1px 9px;white-space:nowrap;letter-spacing:.01em}
+.bars{width:30%;min-width:160px}
+.track{display:flex;flex-direction:column;gap:3px}
+.bar{height:9px;border-radius:0 4px 4px 0;min-width:2px}
+.b26{background:var(--s1)}
+.b27{background:var(--s2)}
+.fig tfoot td{border-top:1px solid var(--axis);padding-top:12px;padding-bottom:12px;font-weight:650}
+.heat-wrap{overflow-x:auto;padding:0 24px 6px;scrollbar-width:thin}
+table.heat{min-width:860px;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:12px}
+table.heat thead th.svc-h{width:124px}
+table.heat thead th.tot-h{width:84px;text-align:left;padding-left:8px}
+table.heat thead th{border-bottom:0;padding:4px 2px 6px;text-align:center;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+table.heat thead th small{display:block;font-weight:400;color:var(--mute);min-height:1.2em}
+table.heat th:first-child,table.heat td:first-child{padding-left:0}
+table.heat th:last-child,table.heat td:last-child{padding-right:0}
+table.heat tbody tr{border-bottom:0}
+table.heat tbody th{text-align:left;font-weight:600;white-space:nowrap;padding:0 8px 0 0;font-size:13px}
+table.heat td.cell{text-align:center;font-variant-numeric:tabular-nums;padding:7px 1px;border-radius:4px;min-width:30px;color:var(--ink)}
+table.heat td.cell.zero{color:var(--axis)}
+table.heat td.cell.dark{color:#fff}
+table.heat td.launch-edge,table.heat th.launch-edge{border-left:1.5px dashed var(--mute)}
+table.heat thead th.launch-edge small{color:var(--ink);font-weight:600;text-align:left;padding-left:4px}
+table.heat td.tot{white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
+table.heat td.tot i{display:inline-block;height:9px;border-radius:0 4px 4px 0;background:var(--s1);vertical-align:middle;margin-right:6px}
+table.heat td.tot b{font-weight:600}
+table.heat tfoot th,table.heat tfoot td{border-top:1px solid var(--axis);padding-top:8px;font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+table.heat tfoot th{text-align:left}
+table.heat tfoot td.tot{text-align:left}
+.heat-key,.launch-key{display:inline-flex;align-items:center;gap:6px}
+.heat-key i{width:72px;height:9px;border-radius:3px;background:linear-gradient(90deg,color-mix(in oklab,var(--s1) 12%,var(--surface)),var(--s1))}
+.launch-key i{width:0;height:12px;border-left:1.5px dashed var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;padding:2px;background:var(--plane)}
+.seg button{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.view-legend{display:flex;gap:18px;font-size:13px;color:var(--mute);padding:0 24px 14px;flex-wrap:wrap}
+.view[hidden],.cap[hidden]{display:none}
+table.models td,table.models th{vertical-align:top}
+table.models td{padding-top:7px;padding-bottom:7px;font-size:14px}
+table.models td.model{font-weight:600;white-space:nowrap;width:34%}
+table.models code{font-size:13px;background:none;border:0;padding:0}
+table.models td.what{color:var(--mute)}
+table.models tr.group th{text-align:left;padding:18px 24px 8px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--axis);background:var(--surface)}
+table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0}
+.cal-wrap{overflow-x:auto;padding:0 24px 4px;scrollbar-width:thin}
+.cal{display:grid;grid-template-columns:30px 1fr;column-gap:6px;min-width:760px}
+.cal-months{grid-column:2;position:relative;height:18px;font-size:11.5px;color:var(--mute)}
+.cal-months span{position:absolute;top:0;white-space:nowrap}
+.cal-days{display:grid;grid-template-rows:repeat(7,1fr);row-gap:3px;font-size:11px;color:var(--mute)}
+.cal-days span{line-height:12px;height:12px}
+.cal-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;justify-content:space-between}
+.cal-grid i{display:block;width:12px;height:12px;border-radius:3px;background:var(--cal-0)}
+.cal-grid i.l1{background:var(--cal-1)}.cal-grid i.l2{background:var(--cal-2)}.cal-grid i.l3{background:var(--cal-3)}.cal-grid i.l4{background:var(--cal-4)}
+.cal-grid i.out{background:transparent}
+.cal-grid i.launch{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--s2)}
+.cal-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:12px 24px 4px}
+.cal-scale{display:inline-flex;align-items:center;gap:3px}
+.cal-scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.cal-launch-key{display:inline-flex;align-items:center;gap:8px}
+.cal-launch-key i{width:10px;height:10px;border-radius:3px;background:var(--cal-2);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--s2)}
+.stats.three{padding-top:18px}
+#tip{position:fixed;pointer-events:none;z-index:10;opacity:0;transition:opacity .12s;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:13px;min-width:200px;line-height:1.5}
+#tip.on{opacity:1}
+#tip .t{font-weight:650;margin-bottom:4px}
+#tip .r{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+#tip .r span:first-child{color:var(--mute)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.desc-col,td.desc{display:none}table.models td.model{white-space:normal}.fig-head,.view-legend,.cal-foot,.stats{padding-inline:16px}.cal-wrap,.heat-wrap{padding-inline:16px}.fig th:first-child,.fig td:first-child{padding-left:16px}.fig th:last-child,.fig td:last-child{padding-right:16px}table.models tr.group th{padding-inline:16px}.bars{width:auto;min-width:48px}.svc{white-space:normal}#rows td,.fig tfoot td,.fig thead th{padding-inline:6px}}
+@media(max-width:400px){.view[data-view="year"] table tr>:nth-child(3){display:none}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media print{figure.fig{width:100%;left:0;transform:none;break-inside:avoid}.seg,#tip{display:none}}
+</style>
+</head>
+<body>
+<header class="site"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>Odd Essentials</a></header>
+<main>
+<article>
+<header class="head">
+<h1>A Practitioner’s Guide to Managing AI Costs</h1>
+<p class="dek">How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</p>
+<p class="dateline"><time datetime="2026-12-12">December 2026</time> · Pete Palles</p>
+</header>
+
+  <figure class="fig" aria-labelledby="fig1-cal-title">
+    <div class="fig-card">
+      <div class="fig-head">
+        <div>
+          <p class="fig-eyebrow">GitHub activity</p>
+          <p class="fig-title" id="fig1-cal-title"><span id="cal-total">12,114</span> contributions, November 2025 to November 2026</p>
+        </div>
+      </div>
+      <div class="cal-wrap"><div class="cal" id="cal" role="img" aria-label="Daily GitHub contributions calendar"><div class="cal-months"><span style="left:0.00%">Nov 2025</span><span style="left:8.62%">Dec</span><span style="left:15.52%">Jan 2026</span><span style="left:24.14%">Feb</span><span style="left:31.03%">Mar</span><span style="left:37.93%">Apr</span><span style="left:44.83%">May</span><span style="left:53.45%">Jun</span><span style="left:60.34%">Jul</span><span style="left:67.24%">Aug</span><span style="left:75.86%">Sep</span><span style="left:82.76%">Oct</span><span style="left:91.38%">Nov</span></div><div class="cal-days"><span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span></div><div class="cal-grid"><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="out"></i><i class="l0" title="Nov 1, 2025: 0 contributions"></i><i class="l0" title="Nov 2, 2025: 0 contributions"></i><i class="l1" title="Nov 3, 2025: 4 contributions"></i><i class="l0" title="Nov 4, 2025: 0 contributions"></i><i class="l0" title="Nov 5, 2025: 0 contributions"></i><i class="l2" title="Nov 6, 2025: 20 contributions"></i><i class="l1" title="Nov 7, 2025: 10 contributions"></i><i class="l3" title="Nov 8, 2025: 28 contributions"></i><i class="l2" title="Nov 9, 2025: 22 contributions"></i><i class="l1" title="Nov 10, 2025: 3 contributions"></i><i class="l2" title="Nov 11, 2025: 18 contributions"></i><i class="l0" title="Nov 12, 2025: 0 contributions"></i><i class="l2" title="Nov 13, 2025: 12 contributions"></i><i class="l1" title="Nov 14, 2025: 10 contributions"></i><i class="l2" title="Nov 15, 2025: 14 contributions"></i><i class="l1" title="Nov 16, 2025: 4 contributions"></i><i class="l1" title="Nov 17, 2025: 2 contributions"></i><i class="l2" title="Nov 18, 2025: 19 contributions"></i><i class="l1" title="Nov 19, 2025: 8 contributions"></i><i class="l1" title="Nov 20, 2025: 2 contributions"></i><i class="l1" title="Nov 21, 2025: 7 contributions"></i><i class="l3" title="Nov 22, 2025: 28 contributions"></i><i class="l0" title="Nov 23, 2025: 0 contributions"></i><i class="l1" title="Nov 24, 2025: 8 contributions"></i><i class="l1" title="Nov 25, 2025: 10 contributions"></i><i class="l2" title="Nov 26, 2025: 18 contributions"></i><i class="l2" title="Nov 27, 2025: 13 contributions"></i><i class="l2" title="Nov 28, 2025: 21 contributions"></i><i class="l3" title="Nov 29, 2025: 30 contributions"></i><i class="l2" title="Nov 30, 2025: 22 contributions"></i><i class="l1" title="Dec 1, 2025: 9 contributions"></i><i class="l0" title="Dec 2, 2025: 0 contributions"></i><i class="l0" title="Dec 3, 2025: 0 contributions"></i><i class="l0" title="Dec 4, 2025: 0 contributions"></i><i class="l1" title="Dec 5, 2025: 2 contributions"></i><i class="l1" title="Dec 6, 2025: 6 contributions"></i><i class="l1" title="Dec 7, 2025: 10 contributions"></i><i class="l2" title="Dec 8, 2025: 14 contributions"></i><i class="l3" title="Dec 9, 2025: 32 contributions"></i><i class="l4" title="Dec 10, 2025: 61 contributions"></i><i class="l3" title="Dec 11, 2025: 45 contributions"></i><i class="l4" title="Dec 12, 2025: 46 contributions"></i><i class="l0" title="Dec 13, 2025: 0 contributions"></i><i class="l0" title="Dec 14, 2025: 0 contributions"></i><i class="l1" title="Dec 15, 2025: 6 contributions"></i><i class="l2" title="Dec 16, 2025: 15 contributions"></i><i class="l3" title="Dec 17, 2025: 36 contributions"></i><i class="l4" title="Dec 18, 2025: 51 contributions"></i><i class="l3" title="Dec 19, 2025: 34 contributions"></i><i class="l1" title="Dec 20, 2025: 11 contributions"></i><i class="l2" title="Dec 21, 2025: 14 contributions"></i><i class="l1" title="Dec 22, 2025: 9 contributions"></i><i class="l3" title="Dec 23, 2025: 31 contributions"></i><i class="l4" title="Dec 24, 2025: 54 contributions"></i><i class="l2" title="Dec 25, 2025: 21 contributions"></i><i class="l2" title="Dec 26, 2025: 25 contributions"></i><i class="l2" title="Dec 27, 2025: 20 contributions"></i><i class="l2" title="Dec 28, 2025: 23 contributions"></i><i class="l0" title="Dec 29, 2025: 0 contributions"></i><i class="l1" title="Dec 30, 2025: 5 contributions"></i><i class="l1" title="Dec 31, 2025: 11 contributions"></i><i class="l3" title="Jan 1, 2026: 31 contributions"></i><i class="l3" title="Jan 2, 2026: 34 contributions"></i><i class="l3" title="Jan 3, 2026: 41 contributions"></i><i class="l1" title="Jan 4, 2026: 10 contributions"></i><i class="l3" title="Jan 5, 2026: 27 contributions"></i><i class="l4" title="Jan 6, 2026: 107 contributions"></i><i class="l3" title="Jan 7, 2026: 36 contributions"></i><i class="l0" title="Jan 8, 2026: 0 contributions"></i><i class="l0" title="Jan 9, 2026: 0 contributions"></i><i class="l3" title="Jan 10, 2026: 33 contributions"></i><i class="l0" title="Jan 11, 2026: 0 contributions"></i><i class="l3" title="Jan 12, 2026: 30 contributions"></i><i class="l4" title="Jan 13, 2026: 88 contributions"></i><i class="l4" title="Jan 14, 2026: 51 contributions"></i><i class="l4" title="Jan 15, 2026: 67 contributions"></i><i class="l4" title="Jan 16, 2026: 67 contributions"></i><i class="l2" title="Jan 17, 2026: 23 contributions"></i><i class="l3" title="Jan 18, 2026: 33 contributions"></i><i class="l4" title="Jan 19, 2026: 74 contributions"></i><i class="l4" title="Jan 20, 2026: 110 contributions"></i><i class="l4" title="Jan 21, 2026: 87 contributions"></i><i class="l4" title="Jan 22, 2026: 66 contributions"></i><i class="l4" title="Jan 23, 2026: 90 contributions"></i><i class="l4" title="Jan 24, 2026: 93 contributions"></i><i class="l4" title="Jan 25, 2026: 71 contributions"></i><i class="l4" title="Jan 26, 2026: 68 contributions"></i><i class="l4" title="Jan 27, 2026: 55 contributions"></i><i class="l4" title="Jan 28, 2026: 82 contributions"></i><i class="l4" title="Jan 29, 2026: 141 contributions"></i><i class="l4" title="Jan 30, 2026: 74 contributions"></i><i class="l3" title="Jan 31, 2026: 43 contributions"></i><i class="l3" title="Feb 1, 2026: 31 contributions"></i><i class="l3" title="Feb 2, 2026: 39 contributions"></i><i class="l2" title="Feb 3, 2026: 22 contributions"></i><i class="l3" title="Feb 4, 2026: 33 contributions"></i><i class="l2" title="Feb 5, 2026: 20 contributions"></i><i class="l3" title="Feb 6, 2026: 43 contributions"></i><i class="l4" title="Feb 7, 2026: 47 contributions"></i><i class="l3" title="Feb 8, 2026: 41 contributions"></i><i class="l1" title="Feb 9, 2026: 5 contributions"></i><i class="l3" title="Feb 10, 2026: 35 contributions"></i><i class="l1" title="Feb 11, 2026: 2 contributions"></i><i class="l1" title="Feb 12, 2026: 5 contributions"></i><i class="l0" title="Feb 13, 2026: 0 contributions"></i><i class="l0" title="Feb 14, 2026: 0 contributions"></i><i class="l0" title="Feb 15, 2026: 0 contributions"></i><i class="l0" title="Feb 16, 2026: 0 contributions"></i><i class="l1" title="Feb 17, 2026: 1 contribution"></i><i class="l0" title="Feb 18, 2026: 0 contributions"></i><i class="l0" title="Feb 19, 2026: 0 contributions"></i><i class="l0" title="Feb 20, 2026: 0 contributions"></i><i class="l2" title="Feb 21, 2026: 13 contributions"></i><i class="l1" title="Feb 22, 2026: 11 contributions"></i><i class="l1" title="Feb 23, 2026: 9 contributions"></i><i class="l3" title="Feb 24, 2026: 40 contributions"></i><i class="l4" title="Feb 25, 2026: 95 contributions"></i><i class="l4" title="Feb 26, 2026: 95 contributions"></i><i class="l4" title="Feb 27, 2026: 107 contributions"></i><i class="l3" title="Feb 28, 2026: 30 contributions"></i><i class="l2" title="Mar 1, 2026: 21 contributions"></i><i class="l4" title="Mar 2, 2026: 90 contributions"></i><i class="l4" title="Mar 3, 2026: 108 contributions"></i><i class="l4" title="Mar 4, 2026: 59 contributions"></i><i class="l2" title="Mar 5, 2026: 22 contributions"></i><i class="l4" title="Mar 6, 2026: 47 contributions"></i><i class="l2" title="Mar 7, 2026: 26 contributions"></i><i class="l3" title="Mar 8, 2026: 30 contributions"></i><i class="l1" title="Mar 9, 2026: 7 contributions"></i><i class="l2" title="Mar 10, 2026: 21 contributions"></i><i class="l2" title="Mar 11, 2026: 24 contributions"></i><i class="l1" title="Mar 12, 2026: 6 contributions"></i><i class="l1" title="Mar 13, 2026: 1 contribution"></i><i class="l1" title="Mar 14, 2026: 7 contributions"></i><i class="l1" title="Mar 15, 2026: 2 contributions"></i><i class="l1" title="Mar 16, 2026: 3 contributions"></i><i class="l2" title="Mar 17, 2026: 12 contributions"></i><i class="l1" title="Mar 18, 2026: 11 contributions"></i><i class="l1" title="Mar 19, 2026: 10 contributions"></i><i class="l3" title="Mar 20, 2026: 31 contributions"></i><i class="l2" title="Mar 21, 2026: 23 contributions"></i><i class="l2" title="Mar 22, 2026: 16 contributions"></i><i class="l1" title="Mar 23, 2026: 10 contributions"></i><i class="l2" title="Mar 24, 2026: 23 contributions"></i><i class="l3" title="Mar 25, 2026: 31 contributions"></i><i class="l2" title="Mar 26, 2026: 19 contributions"></i><i class="l2" title="Mar 27, 2026: 20 contributions"></i><i class="l3" title="Mar 28, 2026: 39 contributions"></i><i class="l4" title="Mar 29, 2026: 67 contributions"></i><i class="l3" title="Mar 30, 2026: 33 contributions"></i><i class="l2" title="Mar 31, 2026: 15 contributions"></i><i class="l3" title="Apr 1, 2026: 29 contributions"></i><i class="l4" title="Apr 2, 2026: 48 contributions"></i><i class="l4" title="Apr 3, 2026: 65 contributions"></i><i class="l4" title="Apr 4, 2026: 51 contributions"></i><i class="l1" title="Apr 5, 2026: 11 contributions"></i><i class="l1" title="Apr 6, 2026: 11 contributions"></i><i class="l1" title="Apr 7, 2026: 3 contributions"></i><i class="l1" title="Apr 8, 2026: 9 contributions"></i><i class="l2" title="Apr 9, 2026: 14 contributions"></i><i class="l0" title="Apr 10, 2026: 0 contributions"></i><i class="l0" title="Apr 11, 2026: 0 contributions"></i><i class="l1" title="Apr 12, 2026: 1 contribution"></i><i class="l3" title="Apr 13, 2026: 45 contributions"></i><i class="l4" title="Apr 14, 2026: 58 contributions"></i><i class="l4" title="Apr 15, 2026: 49 contributions"></i><i class="l4" title="Apr 16, 2026: 67 contributions"></i><i class="l3" title="Apr 17, 2026: 43 contributions"></i><i class="l3" title="Apr 18, 2026: 39 contributions"></i><i class="l3" title="Apr 19, 2026: 35 contributions"></i><i class="l4" title="Apr 20, 2026: 78 contributions"></i><i class="l2" title="Apr 21, 2026: 17 contributions"></i><i class="l2" title="Apr 22, 2026: 25 contributions"></i><i class="l2" title="Apr 23, 2026: 25 contributions"></i><i class="l3" title="Apr 24, 2026: 35 contributions"></i><i class="l4" title="Apr 25, 2026: 49 contributions"></i><i class="l3" title="Apr 26, 2026: 31 contributions"></i><i class="l2" title="Apr 27, 2026: 26 contributions"></i><i class="l3" title="Apr 28, 2026: 42 contributions"></i><i class="l4" title="Apr 29, 2026: 59 contributions"></i><i class="l2" title="Apr 30, 2026: 13 contributions"></i><i class="l1" title="May 1, 2026: 9 contributions"></i><i class="l2" title="May 2, 2026: 13 contributions"></i><i class="l2" title="May 3, 2026: 17 contributions"></i><i class="l1" title="May 4, 2026: 6 contributions"></i><i class="l2" title="May 5, 2026: 13 contributions"></i><i class="l1" title="May 6, 2026: 1 contribution"></i><i class="l1" title="May 7, 2026: 2 contributions"></i><i class="l1" title="May 8, 2026: 8 contributions"></i><i class="l1" title="May 9, 2026: 4 contributions"></i><i class="l2" title="May 10, 2026: 13 contributions"></i><i class="l1" title="May 11, 2026: 3 contributions"></i><i class="l1" title="May 12, 2026: 2 contributions"></i><i class="l1" title="May 13, 2026: 3 contributions"></i><i class="l1" title="May 14, 2026: 1 contribution"></i><i class="l1" title="May 15, 2026: 1 contribution"></i><i class="l1" title="May 16, 2026: 2 contributions"></i><i class="l3" title="May 17, 2026: 36 contributions"></i><i class="l2" title="May 18, 2026: 15 contributions"></i><i class="l2" title="May 19, 2026: 25 contributions"></i><i class="l2" title="May 20, 2026: 20 contributions"></i><i class="l4" title="May 21, 2026: 61 contributions"></i><i class="l3" title="May 22, 2026: 28 contributions"></i><i class="l3" title="May 23, 2026: 45 contributions"></i><i class="l4" title="May 24, 2026: 61 contributions"></i><i class="l4" title="May 25, 2026: 63 contributions"></i><i class="l3" title="May 26, 2026: 31 contributions"></i><i class="l2" title="May 27, 2026: 20 contributions"></i><i class="l3" title="May 28, 2026: 27 contributions"></i><i class="l2" title="May 29, 2026: 17 contributions"></i><i class="l1" title="May 30, 2026: 8 contributions"></i><i class="l3" title="May 31, 2026: 42 contributions"></i><i class="l3" title="Jun 1, 2026: 36 contributions"></i><i class="l2" title="Jun 2, 2026: 23 contributions"></i><i class="l3" title="Jun 3, 2026: 33 contributions"></i><i class="l2" title="Jun 4, 2026: 15 contributions"></i><i class="l1" title="Jun 5, 2026: 7 contributions"></i><i class="l2" title="Jun 6, 2026: 12 contributions"></i><i class="l1" title="Jun 7, 2026: 5 contributions"></i><i class="l1" title="Jun 8, 2026: 8 contributions"></i><i class="l1" title="Jun 9, 2026: 6 contributions"></i><i class="l2" title="Jun 10, 2026: 13 contributions"></i><i class="l4" title="Jun 11, 2026: 46 contributions"></i><i class="l4" title="Jun 12, 2026: 48 contributions"></i><i class="l3" title="Jun 13, 2026: 45 contributions"></i><i class="l3" title="Jun 14, 2026: 36 contributions"></i><i class="l3" title="Jun 15, 2026: 29 contributions"></i><i class="l1" title="Jun 16, 2026: 3 contributions"></i><i class="l1" title="Jun 17, 2026: 4 contributions"></i><i class="l2" title="Jun 18, 2026: 21 contributions"></i><i class="l1" title="Jun 19, 2026: 2 contributions"></i><i class="l1" title="Jun 20, 2026: 1 contribution"></i><i class="l1" title="Jun 21, 2026: 1 contribution"></i><i class="l1" title="Jun 22, 2026: 6 contributions"></i><i class="l2" title="Jun 23, 2026: 14 contributions"></i><i class="l4" title="Jun 24, 2026: 49 contributions"></i><i class="l3" title="Jun 25, 2026: 37 contributions"></i><i class="l4" title="Jun 26, 2026: 61 contributions"></i><i class="l4" title="Jun 27, 2026: 69 contributions"></i><i class="l4" title="Jun 28, 2026: 50 contributions"></i><i class="l4" title="Jun 29, 2026: 79 contributions"></i><i class="l4" title="Jun 30, 2026: 78 contributions"></i><i class="l4" title="Jul 1, 2026: 46 contributions"></i><i class="l3" title="Jul 2, 2026: 35 contributions"></i><i class="l4" title="Jul 3, 2026: 55 contributions"></i><i class="l2" title="Jul 4, 2026: 16 contributions"></i><i class="l3" title="Jul 5, 2026: 30 contributions"></i><i class="l4" title="Jul 6, 2026: 68 contributions"></i><i class="l3" title="Jul 7, 2026: 38 contributions"></i><i class="l4" title="Jul 8, 2026: 77 contributions"></i><i class="l4" title="Jul 9, 2026: 66 contributions"></i><i class="l3" title="Jul 10, 2026: 35 contributions"></i><i class="l3" title="Jul 11, 2026: 45 contributions"></i><i class="l2" title="Jul 12, 2026: 24 contributions"></i><i class="l2" title="Jul 13, 2026: 18 contributions"></i><i class="l3" title="Jul 14, 2026: 45 contributions"></i><i class="l4" title="Jul 15, 2026: 48 contributions"></i><i class="l3" title="Jul 16, 2026: 44 contributions"></i><i class="l3" title="Jul 17, 2026: 30 contributions"></i><i class="l4" title="Jul 18, 2026: 58 contributions"></i><i class="l4" title="Jul 19, 2026: 64 contributions"></i><i class="l4" title="Jul 20, 2026: 111 contributions"></i><i class="l4" title="Jul 21, 2026: 73 contributions"></i><i class="l3" title="Jul 22, 2026: 36 contributions"></i><i class="l2" title="Jul 23, 2026: 24 contributions"></i><i class="l4" title="Jul 24, 2026: 94 contributions"></i><i class="l3" title="Jul 25, 2026: 42 contributions"></i><i class="l3" title="Jul 26, 2026: 43 contributions"></i><i class="l4" title="Jul 27, 2026: 55 contributions"></i><i class="l4" title="Jul 28, 2026: 67 contributions"></i><i class="l2" title="Jul 29, 2026: 23 contributions"></i><i class="l3" title="Jul 30, 2026: 39 contributions"></i><i class="l2" title="Jul 31, 2026: 23 contributions"></i><i class="l2" title="Aug 1, 2026: 26 contributions"></i><i class="l2" title="Aug 2, 2026: 18 contributions"></i><i class="l2" title="Aug 3, 2026: 15 contributions"></i><i class="l3" title="Aug 4, 2026: 28 contributions"></i><i class="l2" title="Aug 5, 2026: 22 contributions"></i><i class="l2" title="Aug 6, 2026: 20 contributions"></i><i class="l3" title="Aug 7, 2026: 42 contributions"></i><i class="l1" title="Aug 8, 2026: 7 contributions"></i><i class="l3" title="Aug 9, 2026: 27 contributions"></i><i class="l3" title="Aug 10, 2026: 33 contributions"></i><i class="l2" title="Aug 11, 2026: 14 contributions"></i><i class="l2" title="Aug 12, 2026: 24 contributions"></i><i class="l4" title="Aug 13, 2026: 46 contributions"></i><i class="l2" title="Aug 14, 2026: 16 contributions"></i><i class="l2" title="Aug 15, 2026: 16 contributions"></i><i class="l2" title="Aug 16, 2026: 18 contributions"></i><i class="l2" title="Aug 17, 2026: 14 contributions"></i><i class="l1" title="Aug 18, 2026: 11 contributions"></i><i class="l1" title="Aug 19, 2026: 5 contributions"></i><i class="l1" title="Aug 20, 2026: 1 contribution"></i><i class="l1" title="Aug 21, 2026: 2 contributions"></i><i class="l1" title="Aug 22, 2026: 2 contributions"></i><i class="l1" title="Aug 23, 2026: 1 contribution"></i><i class="l1" title="Aug 24, 2026: 1 contribution"></i><i class="l1" title="Aug 25, 2026: 1 contribution"></i><i class="l4" title="Aug 26, 2026: 59 contributions"></i><i class="l4" title="Aug 27, 2026: 161 contributions"></i><i class="l4" title="Aug 28, 2026: 86 contributions"></i><i class="l4" title="Aug 29, 2026: 68 contributions"></i><i class="l4" title="Aug 30, 2026: 97 contributions"></i><i class="l4" title="Aug 31, 2026: 88 contributions"></i><i class="l4" title="Sep 1, 2026: 57 contributions"></i><i class="l4" title="Sep 2, 2026: 67 contributions"></i><i class="l4" title="Sep 3, 2026: 101 contributions"></i><i class="l4" title="Sep 4, 2026: 92 contributions"></i><i class="l4" title="Sep 5, 2026: 66 contributions"></i><i class="l3" title="Sep 6, 2026: 42 contributions"></i><i class="l4" title="Sep 7, 2026: 108 contributions"></i><i class="l3" title="Sep 8, 2026: 37 contributions"></i><i class="l3" title="Sep 9, 2026: 32 contributions"></i><i class="l3" title="Sep 10, 2026: 32 contributions"></i><i class="l4" title="Sep 11, 2026: 106 contributions"></i><i class="l2" title="Sep 12, 2026: 21 contributions"></i><i class="l3" title="Sep 13, 2026: 34 contributions"></i><i class="l2" title="Sep 14, 2026: 26 contributions"></i><i class="l1" title="Sep 15, 2026: 4 contributions"></i><i class="l0" title="Sep 16, 2026: 0 contributions"></i><i class="l1" title="Sep 17, 2026: 5 contributions"></i><i class="l1" title="Sep 18, 2026: 10 contributions"></i><i class="l1" title="Sep 19, 2026: 3 contributions"></i><i class="l1" title="Sep 20, 2026: 10 contributions"></i><i class="l1" title="Sep 21, 2026: 10 contributions"></i><i class="l0" title="Sep 22, 2026: 0 contributions"></i><i class="l2" title="Sep 23, 2026: 24 contributions"></i><i class="l4" title="Sep 24, 2026: 74 contributions"></i><i class="l2" title="Sep 25, 2026: 23 contributions"></i><i class="l3" title="Sep 26, 2026: 31 contributions"></i><i class="l2" title="Sep 27, 2026: 22 contributions"></i><i class="l4" title="Sep 28, 2026: 191 contributions"></i><i class="l4" title="Sep 29, 2026: 73 contributions"></i><i class="l4 launch" title="Sep 30, 2026: 78 contributions. Local image model went live"></i><i class="l3 launch" title="Oct 1, 2026: 44 contributions. Local video model went live"></i><i class="l2" title="Oct 2, 2026: 19 contributions"></i><i class="l3" title="Oct 3, 2026: 42 contributions"></i><i class="l3 launch" title="Oct 4, 2026: 30 contributions. Local music model went live"></i><i class="l3" title="Oct 5, 2026: 36 contributions"></i><i class="l2" title="Oct 6, 2026: 17 contributions"></i><i class="l2" title="Oct 7, 2026: 15 contributions"></i><i class="l2" title="Oct 8, 2026: 18 contributions"></i><i class="l3" title="Oct 9, 2026: 31 contributions"></i><i class="l3" title="Oct 10, 2026: 37 contributions"></i><i class="l2" title="Oct 11, 2026: 19 contributions"></i><i class="l4" title="Oct 12, 2026: 53 contributions"></i><i class="l3" title="Oct 13, 2026: 39 contributions"></i><i class="l3" title="Oct 14, 2026: 30 contributions"></i><i class="l3" title="Oct 15, 2026: 33 contributions"></i><i class="l3" title="Oct 16, 2026: 37 contributions"></i><i class="l3" title="Oct 17, 2026: 44 contributions"></i><i class="l3" title="Oct 18, 2026: 28 contributions"></i><i class="l3" title="Oct 19, 2026: 37 contributions"></i><i class="l3" title="Oct 20, 2026: 32 contributions"></i><i class="l4" title="Oct 21, 2026: 51 contributions"></i><i class="l2" title="Oct 22, 2026: 25 contributions"></i><i class="l3" title="Oct 23, 2026: 38 contributions"></i><i class="l3" title="Oct 24, 2026: 34 contributions"></i><i class="l3" title="Oct 25, 2026: 34 contributions"></i><i class="l3" title="Oct 26, 2026: 33 contributions"></i><i class="l2" title="Oct 27, 2026: 25 contributions"></i><i class="l2" title="Oct 28, 2026: 17 contributions"></i><i class="l3" title="Oct 29, 2026: 30 contributions"></i><i class="l2" title="Oct 30, 2026: 18 contributions"></i><i class="l2" title="Oct 31, 2026: 21 contributions"></i><i class="l4" title="Nov 1, 2026: 95 contributions"></i><i class="l4" title="Nov 2, 2026: 69 contributions"></i><i class="l4" title="Nov 3, 2026: 93 contributions"></i><i class="l4" title="Nov 4, 2026: 75 contributions"></i><i class="l4" title="Nov 5, 2026: 62 contributions"></i><i class="l3" title="Nov 6, 2026: 43 contributions"></i><i class="l1" title="Nov 7, 2026: 1 contribution"></i><i class="l1" title="Nov 8, 2026: 10 contributions"></i><i class="l4" title="Nov 9, 2026: 56 contributions"></i><i class="l2" title="Nov 10, 2026: 14 contributions"></i><i class="l4" title="Nov 11, 2026: 54 contributions"></i><i class="l4" title="Nov 12, 2026: 53 contributions"></i><i class="l2" title="Nov 13, 2026: 22 contributions"></i><i class="l1" title="Nov 14, 2026: 4 contributions"></i><i class="l1" title="Nov 15, 2026: 4 contributions"></i><i class="l0" title="Nov 16, 2026: 0 contributions"></i><i class="l0" title="Nov 17, 2026: 0 contributions"></i><i class="l1" title="Nov 18, 2026: 3 contributions"></i><i class="l2" title="Nov 19, 2026: 19 contributions"></i><i class="l1" title="Nov 20, 2026: 6 contributions"></i><i class="l1" title="Nov 21, 2026: 2 contributions"></i><i class="l0" title="Nov 22, 2026: 0 contributions"></i><i class="l0" title="Nov 23, 2026: 0 contributions"></i><i class="l0" title="Nov 24, 2026: 0 contributions"></i><i class="l0" title="Nov 25, 2026: 0 contributions"></i><i class="l0" title="Nov 26, 2026: 0 contributions"></i><i class="l0" title="Nov 27, 2026: 0 contributions"></i><i class="l1" title="Nov 28, 2026: 2 contributions"></i><i class="l1" title="Nov 29, 2026: 1 contribution"></i><i class="l2" title="Nov 30, 2026: 13 contributions"></i></div></div></div>
+      <div class="cal-foot">
+        <span class="cal-launch-key"><i></i>Local models go live</span>
+        <span class="cal-scale" aria-hidden="true">Less <i style="background:var(--cal-0)"></i><i style="background:var(--cal-1)"></i><i style="background:var(--cal-2)"></i><i style="background:var(--cal-3)"></i><i style="background:var(--cal-4)"></i> More</span>
+      </div>
+      <div class="stats three">
+        <div class="tile"><div class="label">Total contributions</div><div class="value" id="cal-t">12,114</div></div>
+        <div class="tile"><div class="label">Active days</div><div class="value" id="cal-a">361</div><div class="sub" id="cal-as">of 395 days (91%)</div></div>
+        <div class="tile"><div class="label">Busiest day</div><div class="value" id="cal-b">191</div><div class="sub" id="cal-bs">Sep 28, 2026</div></div>
+        <div class="tile"><div class="label">Longest streak</div><div class="value" id="cal-s">157 days</div><div class="sub" id="cal-ss">Apr 12 to Sep 15, 2026</div></div>
+      </div>
+    </div>
+    <figcaption><strong>Figure 1.</strong> Daily GitHub contributions across two accounts, November 1, 2025 to November 30, 2026. Stronger color means more contributions that day. Outlined days mark when the local image, video and music models went live, September 30 to October 4, 2026. Days are in UTC, as GitHub records them.</figcaption>
+  </figure>
+
+  <h2>Let the frontier model drive local tools</h2>
+  <p>I’ve always encouraged the software engineers I coach to become proficient with the command-line interface (CLI). Historically, that advice was about what an engineer could accomplish from a terminal. Today, it’s equally about what an engineer can enable an AI agent to accomplish from one.</p>
+  <p>When you launch an AI agent from a terminal, its capabilities are a function of three things. The underlying model, the software through which you invoke it (the agent harness), and everything you connect that harness to.</p>
+  <p>The more intimately you understand your operating system, its resources, and the software available to it, the more control you have over how an agent accomplishes a task and, consequently, how much that task costs.</p>
+
+  <figure class="fig" aria-labelledby="fig-tools-title">
+    <div class="fig-card">
+      <div class="fig-head">
+        <div>
+          <p class="fig-eyebrow">Local tools</p>
+          <p class="fig-title" id="fig-tools-title">A sample of a local agent tool inventory</p>
+        </div>
+      </div>
+      <table class="models tools">
+        <thead><tr><th scope="col">Tool</th><th scope="col">Delegated capability</th></tr></thead>
+        <tbody>
+          <tr><td class="model">FFmpeg</td><td class="what">Audio and video processing, conversion, encoding</td></tr>
+          <tr><td class="model">ffprobe</td><td class="what">Media inspection and metadata extraction</td></tr>
+          <tr><td class="model">Python + Pillow</td><td class="what">Programmatic image manipulation</td></tr>
+          <tr><td class="model">Node.js + Puppeteer</td><td class="what">Browser automation and headless rendering</td></tr>
+          <tr><td class="model">R</td><td class="what">Statistical analysis and data visualization</td></tr>
+          <tr><td class="model">Rust (<code>cargo</code>)</td><td class="what">Compiled, high-performance command-line tools</td></tr>
+          <tr><td class="model">Go</td><td class="what">Compiled tools and network services</td></tr>
+          <tr><td class="model">.NET SDK (<code>dotnet</code>)</td><td class="what">C# applications and tooling</td></tr>
+          <tr><td class="model">Blender</td><td class="what">3D modeling, animation, and rendering</td></tr>
+          <tr><td class="model">Godot</td><td class="what">Game development and simulation</td></tr>
+          <tr><td class="model">OpenCV</td><td class="what">Computer vision and image analysis</td></tr>
+          <tr><td class="model">NumPy</td><td class="what">Numerical computation</td></tr>
+          <tr><td class="model">Whisper</td><td class="what">Speech transcription and verification</td></tr>
+          <tr><td class="model">Inkscape</td><td class="what">Vector graphics manipulation</td></tr>
+          <tr><td class="model">yt-dlp</td><td class="what">Media retrieval</td></tr>
+          <tr><td class="model">ImageMagick</td><td class="what">Batch image processing and conversion</td></tr>
+          <tr><td class="model">Pandoc</td><td class="what">Document format conversion</td></tr>
+          <tr><td class="model">Docker</td><td class="what">Isolated, reproducible runtime environments</td></tr>
+          <tr><td class="model">Kubernetes (<code>kubectl</code>)</td><td class="what">Container orchestration and scheduling</td></tr>
+          <tr><td class="model">GitHub CLI (<code>gh</code>)</td><td class="what">Repository and development workflow management</td></tr>
+          <tr><td class="model">Wrangler (Cloudflare)</td><td class="what">Edge deployment: Workers, Pages, and storage</td></tr>
+          <tr><td class="model">Azure CLI (<code>az</code>)</td><td class="what">Cloud infrastructure management</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption><strong>Figure 2.</strong> A non-exhaustive inventory of tools available to agents through the local command-line environment.</figcaption>
+  </figure>
+
+  <h2>I asked AI to build its own replacement</h2>
+  <p>Paid AI services accumulate, often one for each type of work. For example:</p>
+
+  <figure class="fig" aria-labelledby="fig1-title">
+    <div class="fig-card">
+      <div class="fig-head">
+        <div>
+          <p class="fig-eyebrow">Example</p>
+          <p class="fig-title" id="fig1-title">Going local: frontier models for thinking, your own GPU for the work</p>
+        </div>
+        <div class="seg" role="group" aria-label="Figure 3 view">
+          <button type="button" data-view="year" aria-pressed="true">By year</button>
+          <button type="button" data-view="month" aria-pressed="false">By month</button>
+        </div>
+      </div>
+
+      <div class="view" data-view="year">
+        <div class="view-legend" aria-hidden="true">
+          <span><span class="key" style="background:var(--s1)"></span>2026</span>
+          <span><span class="key" style="background:var(--s2)"></span>2027 (annualized)</span>
+        </div>
+        <div class="stats">
+          <div class="tile hero"><div class="label">Change in annual spend</div><div class="value" id="pct">−91%</div><div class="sub">2026 vs. 2027</div></div>
+          <div class="tile"><div class="label"><span class="key" style="background:var(--s1)"></span>2026</div><div class="value" id="t26">$2,692</div><div class="sub" id="n26">13 services</div></div>
+          <div class="tile"><div class="label"><span class="key" style="background:var(--s2)"></span>2027</div><div class="value" id="t27">$240</div><div class="sub" id="t27m">$20 a month</div></div>
+          <div class="tile"><div class="label">Services kept</div><div class="value" id="kept">1 of 13</div><div class="sub" id="dropped">12 replaced or dropped</div></div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col" class="desc-col">What it does</th>
+              <th scope="col"><span class="sr-only">Annual spend, drawn to scale</span></th>
+              <th scope="col" class="num">2026</th>
+              <th scope="col" class="num">2027</th>
+            </tr>
+          </thead>
+          <tbody id="rows"><tr tabindex="0" data-i="0" aria-label="OpenAI: $1,644 in 2026; $240 in 2027 ($20 a month)"><td><div class="svc">OpenAI</div><span class="tag">Orchestration vs. Chat</span></td><td class="desc">ChatGPT and GPT models for chat, writing, images and code</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:100.00%"></div><div class="bar b27" style="width:14.60%"></div></div></td><td class="num v">$1,644</td><td class="num v">$240<span class="per">$20/mo</span></td></tr><tr tabindex="0" data-i="1" aria-label="Runway: $239 in 2026; dropped in 2027"><td><div class="svc">Runway</div></td><td class="desc">AI video generation and editing</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:14.54%"></div></div></td><td class="num v">$239</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="2" aria-label="xAI: $230 in 2026; dropped in 2027"><td><div class="svc">xAI</div></td><td class="desc">Grok models for chat and reasoning</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:13.99%"></div></div></td><td class="num v">$230</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="3" aria-label="Hedra: $155 in 2026; dropped in 2027"><td><div class="svc">Hedra</div></td><td class="desc">Talking-character videos from an image and a voice track</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:9.43%"></div></div></td><td class="num v">$155</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="4" aria-label="ElevenLabs: $105 in 2026; dropped in 2027"><td><div class="svc">ElevenLabs</div></td><td class="desc">Text-to-speech, voice cloning and dubbing</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:6.39%"></div></div></td><td class="num v">$105</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="5" aria-label="Suno: $96 in 2026; dropped in 2027"><td><div class="svc">Suno</div></td><td class="desc">AI song and music generation</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:5.84%"></div></div></td><td class="num v">$96</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="6" aria-label="fal: $71 in 2026; dropped in 2027"><td><div class="svc">fal</div></td><td class="desc">Pay-per-use API for running image, video and audio models</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:4.32%"></div></div></td><td class="num v">$71</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="7" aria-label="Martian: $50 in 2026; dropped in 2027"><td><div class="svc">Martian</div></td><td class="desc">Router that sends each prompt to the best-value AI model</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:3.04%"></div></div></td><td class="num v">$50</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="8" aria-label="EditGPT: $30 in 2026; dropped in 2027"><td><div class="svc">EditGPT</div></td><td class="desc">AI proofreading and editing for written text</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:1.82%"></div></div></td><td class="num v">$30</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="9" aria-label="Ideogram: $21 in 2026; dropped in 2027"><td><div class="svc">Ideogram</div></td><td class="desc">AI image generation, good at text inside images</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:1.28%"></div></div></td><td class="num v">$21</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="10" aria-label="Black Forest Labs: $20 in 2026; dropped in 2027"><td><div class="svc">Black Forest Labs</div></td><td class="desc">FLUX image generation models</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:1.22%"></div></div></td><td class="num v">$20</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="11" aria-label="Together AI: $20 in 2026; dropped in 2027"><td><div class="svc">Together AI</div></td><td class="desc">Cloud API for running and fine-tuning open-source models</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:1.22%"></div></div></td><td class="num v">$20</td><td class="num v"><span class="dropped">Dropped</span></td></tr><tr tabindex="0" data-i="12" aria-label="Perplexity: $11 in 2026; dropped in 2027"><td><div class="svc">Perplexity</div></td><td class="desc">AI search engine that answers with cited sources</td><td class="bars"><div class="track" aria-hidden="true"><div class="bar b26" style="width:0.67%"></div></div></td><td class="num v">$11</td><td class="num v"><span class="dropped">Dropped</span></td></tr></tbody>
+          <tfoot>
+            <tr><td>Total</td><td class="desc"></td><td></td><td class="num" id="f26">$2,692</td><td class="num" id="f27">$240</td></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="view" data-view="month" hidden="">
+        <div class="view-legend" aria-hidden="true">
+          <span class="heat-key">less <i></i> more</span>
+          <span class="launch-key"><i></i>Local models go live</span>
+        </div>
+        <div class="heat-wrap"><table class="heat" id="heat">
+<thead><tr><th scope="col" class="svc-h"><span class="sr-only">Service</span></th><th scope="col"><small>2025</small>Nov</th><th scope="col"><small></small>Dec</th><th scope="col"><small>2026</small>Jan</th><th scope="col"><small></small>Feb</th><th scope="col"><small></small>Mar</th><th scope="col"><small></small>Apr</th><th scope="col"><small></small>May</th><th scope="col"><small></small>Jun</th><th scope="col"><small></small>Jul</th><th scope="col"><small></small>Aug</th><th scope="col"><small></small>Sep</th><th scope="col" class="launch-edge"><small>Live</small>Oct</th><th scope="col"><small></small>Nov</th><th scope="col"><small></small>Dec</th><th scope="col"><small>2027</small>Jan</th><th scope="col" class="tot-h">Total</th></tr></thead>
+<tbody><tr><th scope="row">OpenAI</th><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, Nov 2025: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 39%, var(--surface))" title="OpenAI, Dec 2025: $84.80">$85</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 49%, var(--surface))" title="OpenAI, Jan 2026: $116.60">$117</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, Feb 2026: $21.20">$21</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 80%, var(--surface))" title="OpenAI, Mar 2026: $212.22">$212</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 85%, var(--surface))" title="OpenAI, Apr 2026: $228.19">$228</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, May 2026: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 53%, var(--surface))" title="OpenAI, Jun 2026: $127.20">$127</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 53%, var(--surface))" title="OpenAI, Jul 2026: $127.20">$127</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 70%, var(--surface))" title="OpenAI, Aug 2026: $180.20">$180</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 75%, var(--surface))" title="OpenAI, Sep 2026: $196.98">$197</td><td class="cell dark launch-edge" style="background:color-mix(in oklab, var(--s1) 62%, var(--surface))" title="OpenAI, Oct 2026: $156.55">$157</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 60%, var(--surface))" title="OpenAI, Nov 2026: $150.00">$150</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="OpenAI, Dec 2026: $20.00">$20</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="OpenAI, Jan 2027: $20.00">$20</td><td class="tot"><i style="width:30.0px"></i><b>$1,684</b></td></tr>
+<tr><th scope="row">Runway</th><td class="cell zero" title="Runway, Nov 2025: $0.00">–</td><td class="cell zero" title="Runway, Dec 2025: $0.00">–</td><td class="cell zero" title="Runway, Jan 2026: $0.00">–</td><td class="cell zero" title="Runway, Feb 2026: $0.00">–</td><td class="cell zero" title="Runway, Mar 2026: $0.00">–</td><td class="cell zero" title="Runway, Apr 2026: $0.00">–</td><td class="cell zero" title="Runway, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 24%, var(--surface))" title="Runway, Jun 2026: $37.10">$37</td><td class="cell zero" title="Runway, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="Runway, Aug 2026: $100.70">$101</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="Runway, Sep 2026: $100.70">$101</td><td class="cell zero launch-edge" title="Runway, Oct 2026: $0.00">–</td><td class="cell zero" title="Runway, Nov 2026: $0.00">–</td><td class="cell zero" title="Runway, Dec 2026: $0.00">–</td><td class="cell zero" title="Runway, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.2px"></i><b>$239</b></td></tr>
+<tr><th scope="row">xAI</th><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="xAI, Nov 2025: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 23%, var(--surface))" title="xAI, Dec 2025: $35.00">$35</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="xAI, Jan 2026: $50.00">$50</td><td class="cell zero" title="xAI, Feb 2026: $0.00">–</td><td class="cell zero" title="xAI, Mar 2026: $0.00">–</td><td class="cell zero" title="xAI, Apr 2026: $0.00">–</td><td class="cell zero" title="xAI, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="xAI, Jun 2026: $98.99">$99</td><td class="cell zero" title="xAI, Jul 2026: $0.00">–</td><td class="cell zero" title="xAI, Aug 2026: $0.00">–</td><td class="cell zero" title="xAI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="xAI, Oct 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="xAI, Nov 2026: $15.90">$16</td><td class="cell zero" title="xAI, Dec 2026: $0.00">–</td><td class="cell zero" title="xAI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.1px"></i><b>$230</b></td></tr>
+<tr><th scope="row">Hedra</th><td class="cell zero" title="Hedra, Nov 2025: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2025: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2026: $0.00">–</td><td class="cell zero" title="Hedra, Feb 2026: $0.00">–</td><td class="cell zero" title="Hedra, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Apr 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, May 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Jun 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Jul 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Aug 2026: $31.80">$32</td><td class="cell zero" title="Hedra, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Hedra, Oct 2026: $0.00">–</td><td class="cell zero" title="Hedra, Nov 2026: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2026: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.8px"></i><b>$155</b></td></tr>
+<tr><th scope="row">ElevenLabs</th><td class="cell zero" title="ElevenLabs, Nov 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Feb 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 16%, var(--surface))" title="ElevenLabs, Apr 2026: $11.66">$12</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, May 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Jun 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Jul 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Aug 2026: $23.32">$23</td><td class="cell zero" title="ElevenLabs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="ElevenLabs, Oct 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Nov 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$105</b></td></tr>
+<tr><th scope="row">Suno</th><td class="cell zero" title="Suno, Nov 2025: $0.00">–</td><td class="cell zero" title="Suno, Dec 2025: $0.00">–</td><td class="cell zero" title="Suno, Jan 2026: $0.00">–</td><td class="cell zero" title="Suno, Feb 2026: $0.00">–</td><td class="cell zero" title="Suno, Mar 2026: $0.00">–</td><td class="cell zero" title="Suno, Apr 2026: $0.00">–</td><td class="cell zero" title="Suno, May 2026: $0.00">–</td><td class="cell zero" title="Suno, Jun 2026: $0.00">–</td><td class="cell zero" title="Suno, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 43%, var(--surface))" title="Suno, Aug 2026: $96.00">$96</td><td class="cell zero" title="Suno, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Suno, Oct 2026: $0.00">–</td><td class="cell zero" title="Suno, Nov 2026: $0.00">–</td><td class="cell zero" title="Suno, Dec 2026: $0.00">–</td><td class="cell zero" title="Suno, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$96</b></td></tr>
+<tr><th scope="row">fal</th><td class="cell zero" title="fal, Nov 2025: $0.00">–</td><td class="cell zero" title="fal, Dec 2025: $0.00">–</td><td class="cell zero" title="fal, Jan 2026: $0.00">–</td><td class="cell zero" title="fal, Feb 2026: $0.00">–</td><td class="cell zero" title="fal, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="fal, Apr 2026: $21.20">$21</td><td class="cell zero" title="fal, May 2026: $0.00">–</td><td class="cell zero" title="fal, Jun 2026: $0.00">–</td><td class="cell zero" title="fal, Jul 2026: $0.00">–</td><td class="cell zero" title="fal, Aug 2026: $0.00">–</td><td class="cell zero" title="fal, Sep 2026: $0.00">–</td><td class="cell launch-edge" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="fal, Oct 2026: $50.00">$50</td><td class="cell zero" title="fal, Nov 2026: $0.00">–</td><td class="cell zero" title="fal, Dec 2026: $0.00">–</td><td class="cell zero" title="fal, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$71</b></td></tr>
+<tr><th scope="row">Martian</th><td class="cell zero" title="Martian, Nov 2025: $0.00">–</td><td class="cell zero" title="Martian, Dec 2025: $0.00">–</td><td class="cell zero" title="Martian, Jan 2026: $0.00">–</td><td class="cell zero" title="Martian, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="Martian, Mar 2026: $50.00">$50</td><td class="cell zero" title="Martian, Apr 2026: $0.00">–</td><td class="cell zero" title="Martian, May 2026: $0.00">–</td><td class="cell zero" title="Martian, Jun 2026: $0.00">–</td><td class="cell zero" title="Martian, Jul 2026: $0.00">–</td><td class="cell zero" title="Martian, Aug 2026: $0.00">–</td><td class="cell zero" title="Martian, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Martian, Oct 2026: $0.00">–</td><td class="cell zero" title="Martian, Nov 2026: $0.00">–</td><td class="cell zero" title="Martian, Dec 2026: $0.00">–</td><td class="cell zero" title="Martian, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$50</b></td></tr>
+<tr><th scope="row">EditGPT</th><td class="cell zero" title="EditGPT, Nov 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Feb 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Mar 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Apr 2026: $0.00">–</td><td class="cell zero" title="EditGPT, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="EditGPT, Jun 2026: $15.00">$15</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="EditGPT, Jul 2026: $15.00">$15</td><td class="cell zero" title="EditGPT, Aug 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="EditGPT, Oct 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Nov 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$30</b></td></tr>
+<tr><th scope="row">Ideogram</th><td class="cell zero" title="Ideogram, Nov 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="Ideogram, Mar 2026: $21.20">$21</td><td class="cell zero" title="Ideogram, Apr 2026: $0.00">–</td><td class="cell zero" title="Ideogram, May 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jun 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jul 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Aug 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Ideogram, Oct 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Nov 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$21</b></td></tr>
+<tr><th scope="row">Black Forest Labs</th><td class="cell zero" title="Black Forest Labs, Nov 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Feb 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="Black Forest Labs, Apr 2026: $20.00">$20</td><td class="cell zero" title="Black Forest Labs, May 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jun 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jul 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Aug 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Black Forest Labs, Oct 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Nov 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
+<tr><th scope="row">Together AI</th><td class="cell zero" title="Together AI, Nov 2025: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2025: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2026: $0.00">–</td><td class="cell zero" title="Together AI, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="Together AI, Mar 2026: $20.00">$20</td><td class="cell zero" title="Together AI, Apr 2026: $0.00">–</td><td class="cell zero" title="Together AI, May 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jun 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jul 2026: $0.00">–</td><td class="cell zero" title="Together AI, Aug 2026: $0.00">–</td><td class="cell zero" title="Together AI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Together AI, Oct 2026: $0.00">–</td><td class="cell zero" title="Together AI, Nov 2026: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
+<tr><th scope="row">Perplexity</th><td class="cell zero" title="Perplexity, Nov 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 15%, var(--surface))" title="Perplexity, Mar 2026: $10.60">$11</td><td class="cell zero" title="Perplexity, Apr 2026: $0.00">–</td><td class="cell zero" title="Perplexity, May 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jun 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jul 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Aug 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Perplexity, Oct 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Nov 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$11</b></td></tr></tbody>
+<tfoot><tr><th scope="row">All services</th><td>$51</td><td>$120</td><td>$167</td><td>$21</td><td>$314</td><td>$311</td><td>$75</td><td>$333</td><td>$197</td><td>$432</td><td>$298</td><td class="launch-edge">$207</td><td>$166</td><td>$20</td><td>$20</td><td class="tot"><b>$2,732</b></td></tr></tfoot></table></div>
+      </div>
+    </div>
+    <figcaption>
+      <span class="cap" data-view="year"><strong>Figure 3.</strong> An example of AI services before and after moving generation work onto local hardware. Figures are illustrative. The one subscription kept drops to its lowest tier. Chat and orchestration draw on the same shared allowance, so it now goes to directing agents while local studios do the generation. 2027 amounts are monthly subscription prices, annualized (× 12) for comparison.</span>
+      <span class="cap" data-view="month" hidden=""><strong>Figure 3, by month.</strong> The same example as monthly spend by service, November 2025 to January 2027. Each cell is one month's spend; stronger color means more. The dashed line marks when the local models went live, September 30 to October 4, 2026.</span>
+    </figcaption>
+  </figure>
+
+  <p>I started by identifying the activities where AI delivered the greatest productivity gains.</p>
+  <p>Image generation was one of them, and it was consuming a large share of my AI allowance. So I gave a frontier model a different assignment.</p>
+  <blockquote class="prompt"><p>Build me a local image generation studio that utilizes my GPU.</p></blockquote>
+  <p>Then I had it create a repository-level skill that teaches other AI agents how to operate that studio.</p>
+  <p>I repeated the process. A few examples:</p>
+  <ul class="studios">
+    <li>Image</li>
+    <li>Image editing</li>
+    <li>Upscaling</li>
+    <li>Background removal</li>
+    <li>3D</li>
+    <li>Video</li>
+    <li>Music</li>
+    <li>Stem separation</li>
+    <li>Voice</li>
+    <li>TTS</li>
+    <li>STT</li>
+    <li>OCR</li>
+    <li>Code</li>
+  </ul>
+  <p>Each one runs in its own Docker container, built around current models that run well on local hardware. The orchestrator starts a container when work arrives and shuts it down when the work is done.</p>
+  <p>I can still ask a frontier agent to generate an image. What changed is whose GPU generates it.</p>
+
+  <figure class="fig" aria-labelledby="fig2-title">
+    <div class="fig-card">
+      <div class="fig-head">
+        <div>
+          <p class="fig-eyebrow">Inventory</p>
+          <p class="fig-title" id="fig2-title">The local models I run</p>
+        </div>
+      </div>
+      <table class="models" id="models">
+        <thead><tr><th scope="col">Model</th><th scope="col">What it does</th></tr></thead>
+      
+<tbody><tr class="group"><th colspan="2" scope="rowgroup">Image<span class="count">8 models</span></th></tr>
+<tr><td class="model">Z-Image Turbo</td><td class="what">Fast draft images from a text prompt</td></tr>
+<tr><td class="model">HiDream-O1</td><td class="what">Highest-quality final images from a text prompt</td></tr>
+<tr><td class="model">Qwen-Image 2512</td><td class="what">Images with readable text: layouts and posters</td></tr>
+<tr><td class="model">Qwen-Image-Edit 2511</td><td class="what">Edits an existing image from a written instruction</td></tr>
+<tr><td class="model">SeedVR2 7B</td><td class="what">Upscales images</td></tr>
+<tr><td class="model">BiRefNet</td><td class="what">Removes image backgrounds (transparent cut-outs)</td></tr>
+<tr><td class="model">TRELLIS 2</td><td class="what">Makes 3D models from an image</td></tr>
+<tr><td class="model">DINOv3 ViT-L</td><td class="what">Image understanding model used by TRELLIS 2</td></tr></tbody>
+<tbody><tr class="group"><th colspan="2" scope="rowgroup">Video<span class="count">2 models</span></th></tr>
+<tr><td class="model">LTX-2.5 22B</td><td class="what">Fast video clips with sound (text-to-video, image-to-video, first/last frame); also adds score or foley to existing video</td></tr>
+<tr><td class="model">MiniMax H3</td><td class="what">Higher-quality video clips with sound (same three jobs as LTX-2.5)</td></tr></tbody>
+<tbody><tr class="group"><th colspan="2" scope="rowgroup">Music<span class="count">7 models</span></th></tr>
+<tr><td class="model">Stable Audio 3 Medium</td><td class="what">Instrumental music and sound effects from text; restyles existing audio</td></tr>
+<tr><td class="model">ACE-Step 1.5 XL</td><td class="what">Music at an exact tempo/key/time signature; songs with sung lyrics; covers</td></tr>
+<tr><td class="model">BS-RoFormer-SW</td><td class="what">Splits audio into stems (vocals, drums, bass, guitar, piano, other)</td></tr>
+<tr><td class="model">NVIDIA Music Flamingo</td><td class="what">Describes a track in words (genre, instruments, mood)</td></tr>
+<tr><td class="model">Whisper large-v3-turbo</td><td class="what">Transcribes sung vocals to check the lyrics</td></tr>
+<tr><td class="model">Beat This! (small)</td><td class="what">Finds beats and downbeats (tempo check and loop cutting)</td></tr>
+<tr><td class="model">YingMusic-Singer</td><td class="what">Changes the lyrics of a sung clip while keeping melody and timbre</td></tr></tbody>
+<tbody><tr class="group"><th colspan="2" scope="rowgroup">Voice<span class="count">12 models</span></th></tr>
+<tr><td class="model">Qwen3-TTS 1.7B Base</td><td class="what">Speech in a voice cloned from a recording (default narrator)</td></tr>
+<tr><td class="model">Qwen3-TTS 1.7B CustomVoice</td><td class="what">Speech from nine built-in voices that follow style instructions</td></tr>
+<tr><td class="model">Qwen3-TTS 1.7B VoiceDesign</td><td class="what">Creates a new voice from a written description</td></tr>
+<tr><td class="model">Chatterbox VC</td><td class="what">Changes the voice in existing speech (re-voicing)</td></tr>
+<tr><td class="model">Chatterbox Multilingual v2</td><td class="what">Voice-cloning speech in 23 languages (comparison)</td></tr>
+<tr><td class="model">PerTh watermarker</td><td class="what">Adds an inaudible watermark to Chatterbox output</td></tr>
+<tr><td class="model">VoxCPM2 2B</td><td class="what">Voice cloning and voice design in 30 languages (comparison)</td></tr>
+<tr><td class="model">Breeze-TTS 2 3B</td><td class="what">Voice cloning and design in English and Chinese (comparison; non-commercial licence)</td></tr>
+<tr><td class="model">faster-whisper large-v3-turbo</td><td class="what">Transcribes speech takes to measure word errors (quality check)</td></tr>
+<tr><td class="model">WavLM-base-plus-sv</td><td class="what">Scores how closely a take matches the target speaker (quality check)</td></tr>
+<tr><td class="model">MelBandRoformer (Kim vocals)</td><td class="what">Separates vocals from accompaniment</td></tr>
+<tr><td class="model">MelBandRoformer Karaoke (becruily)</td><td class="what">Separates lead vocals from backing</td></tr></tbody>
+<tbody><tr class="group"><th colspan="2" scope="rowgroup">Other local models<span class="count">4 models</span></th></tr>
+<tr><td class="model">Qwen2.5-VL 7B Instruct (AWQ)</td><td class="what">Reads text from scanned documents and images (OCR), served by vLLM</td></tr>
+<tr><td class="model">CodeLlama 7B</td><td class="what">Code generation and completion (served by Ollama)</td></tr>
+<tr><td class="model">Kokoro</td><td class="what">Text-to-speech (GPU server)</td></tr>
+<tr><td class="model">MeloTTS</td><td class="what">Text-to-speech (CPU server)</td></tr></tbody></table>
+    </div>
+    <figcaption><strong>Figure 4.</strong> The local models I run, grouped by the kind of work they do.</figcaption>
+  </figure>
+
+  <h2>The power of shared resources</h2>
+  <p>In my implementation, Agent Guild facilitates communication between agents through a local Model Context Protocol (MCP) server, allowing them to coordinate workloads, manage queues, and negotiate access to computing resources.</p>
+  <p>The underlying mechanisms are elementary. Job queues, resource allocation, service discovery, and concurrency management are concepts software engineers have understood for decades.</p>
+  <p>Things get considerably more interesting when you introduce another participant.</p>
+  <p>I might have the software. You might have idle GPU capacity. A third person might have an entirely different collection of specialized models and tools.</p>
+  <p>Each participant can now benefit from the collective resources of the group.</p>
+  <p>Sharing resources introduces additional engineering considerations: security boundaries, accounting for resource consumption, skill versioning, and failure isolation so that one participant's workload doesn't compromise another's.</p>
+
+  <h2>Now imagine an enterprise</h2>
+  <p>Thousands of employees. Existing computing infrastructure. Specialized engineering teams. Countless repetitive AI-assisted workflows.</p>
+  <p>An engineering team could develop a capability once, package it in a container, expose it through a reusable skill, and make it available to authorized agents throughout the organization.</p>
+  <p class="lever">But here's the real lever.</p>
+  <p>Even the agents responsible for writing and reviewing the software that makes all of this possible can now run on infrastructure you own.</p>
+  <p>On December 1, 2026, Amazon released Ergo, a 1.1 trillion-parameter open-weight model designed for software engineering and agentic workflows. According to Amazon, Ergo ranked first among U.S. open-weight models across all seven coding benchmarks it reported. On DeepSWE specifically, Ergo scored 74.2%, outperforming both Claude Opus 5.5 (71.3%) and GPT-6 Astra (71.2%). <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">www.aboutamazon.com</a></p>
+  <p>Independent testing has also demonstrated competitive code-review capabilities. <a href="https://codereviewbench.com/" target="_blank" rel="noopener noreferrer">codereviewbench.com</a></p>
+  <p>Consider the implications.</p>
+  <p>The same infrastructure that executes your organization's AI capabilities can also host the intelligence responsible for developing, reviewing, maintaining, and expanding those capabilities.</p>
+  <p>The reduction shown here covers subscription spending alone. An enterprise evaluating the economics of this approach must account for electricity, hardware acquisition and depreciation or cloud instance time, and the engineering hours required to develop and maintain the studios and orchestration infrastructure.</p>
+  <p>Ultimately, the metric that matters is the total cost of accomplishing a task at an acceptable level of quality.</p>
+  <p>My bet is that organizations willing to put the models on their own metal, develop the necessary orchestration, and achieve sufficient utilization will be able to accelerate just as quickly as their competitors at a fraction of the cost.</p>
+
+  <h2>And that's only the beginning</h2>
+  <p>Consider what happens when these capabilities operate within secure, containerized, isolated environments architected from the ground up for autonomous agents.</p>
+  <p>Agents can develop new capabilities, review one another's work, execute tests, and continuously improve the very infrastructure that enables their productivity.</p>
+  <p>Every improvement becomes available to subsequent projects. Every new capability expands what the organization can accomplish with its existing resources.</p>
+  <p class="lever">The productivity gains compound.</p>
+  <div class="closer">
+    <p>The question is no longer which model to rent, but <a href="/the-squeeze/#looking-ahead">how much of the stack to own</a>.</p>
+  </div>
+
+  <hr>
+  <section class="refs" aria-labelledby="refs-title">
+    <h2 id="refs-title">References</h2>
+
+    <h3>Open-weight models and performance</h3>
+    <ol start="1">
+      <li>Amazon Frontier Model Research. (2026, December 1). <a href="https://www.aboutamazon.com/amazon-ergo" target="_blank" rel="noopener noreferrer">Introducing Amazon Ergo</a>. Amazon.<span class="note">Official announcement, architecture, performance benchmarks, and comparisons with proprietary frontier models.</span></li>
+      <li>Amazon Frontier Model Research. (2026). <a href="https://huggingface.co/Amazon-FMR/Ergo" target="_blank" rel="noopener noreferrer">Amazon Ergo — Model Card</a>. Hugging Face.<span class="note">Model weights, hardware requirements, licensing, and self-hosted inference.</span></li>
+      <li>Kodus. (2026). <a href="https://codereviewbench.com/model/amazon-ergo-1.0" target="_blank" rel="noopener noreferrer">Amazon Ergo 1.0 — AI Code Review Benchmark Results</a>. CodeReviewBench.<span class="note">Independent evaluation of code-review accuracy, defect detection, and cost.</span></li>
+      <li>Kodus. (2026). <a href="https://codereviewbench.com/leaderboard" target="_blank" rel="noopener noreferrer">AI Code Review Benchmark Leaderboard</a>. CodeReviewBench.<span class="note">Comparative code-review performance across open-weight and proprietary models.</span></li>
+    </ol>
+
+    <h3>Agent orchestration and local inference</h3>
+    <ol start="5">
+      <li>Agent Skills. <a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills Specification</a>.<span class="note">The open specification for packaging reusable instructions, scripts, and resources for AI agents.</span></li>
+      <li>Model Context Protocol. <a href="https://modelcontextprotocol.io/docs/learn/architecture" target="_blank" rel="noopener noreferrer">Architecture Overview</a>.<span class="note">The architecture underlying standardized communication between AI applications, tools, and local or remote servers.</span></li>
+      <li>Odd Essentials. <a href="https://github.com/oddessentials/agent-guild/blob/main/docs/mcp.md" target="_blank" rel="noopener noreferrer">Agent Guild for Agents (MCP)</a>. GitHub.<span class="note">Implementation of local MCP-based agent communication and session management.</span></li>
+      <li>Docker. <a href="https://docs.docker.com/ai/model-runner/" target="_blank" rel="noopener noreferrer">Docker Model Runner</a>. Docker Documentation.<span class="note">Local model inference, GPU acceleration, and on-demand model loading and unloading.</span></li>
+      <li>Docker. <a href="https://docs.docker.com/compose/how-tos/gpu-support/" target="_blank" rel="noopener noreferrer">Run Docker Compose Services with GPU Access</a>. Docker Documentation.<span class="note">GPU allocation and hardware acceleration within containerized environments.</span></li>
+    </ol>
+
+    <h3>Enterprise infrastructure, security, and economics</h3>
+    <ol start="10">
+      <li>Kubernetes SIG Scheduling. <a href="https://kueue.sigs.k8s.io/docs/overview/" target="_blank" rel="noopener noreferrer">Kueue — Overview</a>. Kubernetes.<span class="note">Workload scheduling, resource quotas, job admission, and shared computing capacity.</span></li>
+      <li>Souppaya, M., Morello, J., &amp; Scarfone, K. (2017). <a href="https://doi.org/10.6028/NIST.SP.800-190" target="_blank" rel="noopener noreferrer">Application Container Security Guide</a>. National Institute of Standards and Technology. NIST SP 800-190.<span class="note">Container isolation, security risks, and recommended security controls.</span></li>
+      <li>FinOps Foundation. <a href="https://www.finops.org/wg/finops-for-ai-overview/" target="_blank" rel="noopener noreferrer">AI FinOps Overview</a>.<span class="note">AI infrastructure economics, GPU utilization, cost allocation, and cost per successful outcome.</span></li>
+    </ol>
+  </section>
+</article>
+<aside class="next" aria-labelledby="next-title">
+<h2 id="next-title">More from Odd Essentials</h2>
+<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Odd Essentials · December 2026</small></li></ul>
+</aside>
+</main>
+<footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<div id="tip" role="status" aria-live="polite"></div>
+<script>
+var tip = document.getElementById("tip");
+var rows = document.getElementById("rows");
+function show(tr, x, y) {
+  var c = tr.cells, per = c[4].querySelector(".per");
+  tip.innerHTML = '<div class="t">' + tr.querySelector(".svc").textContent + '</div>' +
+    '<div class="r"><span><span class="key" style="background:var(--s1)"></span>2026</span><span>' + c[3].textContent + '</span></div>' +
+    '<div class="r"><span><span class="key" style="background:var(--s2)"></span>2027</span><span>' + (per ? c[4].firstChild.textContent + " (" + per.textContent + ")" : "Dropped") + '</span></div>';
+  tip.classList.add("on");
+  var w = tip.offsetWidth, h = tip.offsetHeight, left = x + 16, top = y + 16;
+  if (left + w > innerWidth - 8) left = x - w - 16;
+  if (top + h > innerHeight - 8) top = y - h - 16;
+  tip.style.left = left + "px";
+  tip.style.top = top + "px";
+}
+function hide() { tip.classList.remove("on"); }
+rows.addEventListener("mousemove", function (e) { var tr = e.target.closest("tr"); tr ? show(tr, e.clientX, e.clientY) : hide(); });
+rows.addEventListener("mouseleave", hide);
+rows.addEventListener("focusin", function (e) { var tr = e.target.closest("tr"); if (!tr) return; var b = tr.getBoundingClientRect(); show(tr, b.left + b.width * 0.55, b.top + b.height / 2); });
+rows.addEventListener("focusout", hide);
+rows.addEventListener("keydown", function (e) {
+  var tr = e.target.closest("tr"); if (!tr) return;
+  if (e.key === "ArrowDown" && tr.nextElementSibling) { e.preventDefault(); tr.nextElementSibling.focus(); }
+  if (e.key === "ArrowUp" && tr.previousElementSibling) { e.preventDefault(); tr.previousElementSibling.focus(); }
+  if (e.key === "Escape") hide();
+});
+document.querySelectorAll(".seg button").forEach(function (btn) {
+  btn.addEventListener("click", function () {
+    var fig = btn.closest("figure"), v = btn.dataset.view;
+    fig.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+    fig.querySelectorAll(".view, .cap").forEach(function (el) { el.hidden = el.dataset.view !== v; });
+  });
+});
+</script>
+</body>
+</html>

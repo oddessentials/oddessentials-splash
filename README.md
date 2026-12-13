@@ -1,7 +1,7 @@
 # oddessentials.ai
 
-The static site for [oddessentials.ai](https://oddessentials.ai/): a single
-article at `/` and the tip jar at `/donate/`.
+The static site for [oddessentials.ai](https://oddessentials.ai/): an index
+at `/`, articles at `/<slug>/` and the tip jar at `/donate/`.
 
 There is no build. Everything under `public/` is deployed as-is to GitHub
 Pages.
