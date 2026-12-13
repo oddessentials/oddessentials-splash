@@ -51,8 +51,12 @@
         "url": "https://oddessentials.ai/donate/",
         "name": "Buy the Lab a Beer — Odd Essentials",
         "description": "A tip jar for the free and open-source tools Odd Essentials publishes. One-time contributions, processed by Stripe. Odd Essentials is an LLC, not a charity; contributions are not tax-deductible.",
-        "isPartOf": { "@id": "https://oddessentials.ai/#website" },
-        "about": { "@id": "https://oddessentials.ai/#organization" },
+        "isPartOf": {
+          "@id": "https://oddessentials.ai/#website"
+        },
+        "about": {
+          "@id": "https://oddessentials.ai/#organization"
+        },
         "primaryImageOfPage": "https://oddessentials.ai/donate/assets/og-donate.png",
         "inLanguage": "en-US"
       },
@@ -60,25 +64,43 @@
         "@type": "WebSite",
         "@id": "https://oddessentials.ai/#website",
         "name": "Odd Essentials",
+        "alternateName": "oddessentials.ai",
         "url": "https://oddessentials.ai/",
-        "publisher": { "@id": "https://oddessentials.ai/#organization" }
+        "inLanguage": "en-US",
+        "publisher": {
+          "@id": "https://oddessentials.ai/#organization"
+        }
       },
       {
         "@type": "Organization",
         "@id": "https://oddessentials.ai/#organization",
         "name": "Odd Essentials, LLC",
+        "alternateName": [
+          "Odd Essentials",
+          "OddEssentials"
+        ],
         "url": "https://oddessentials.ai/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://oddessentials.ai/img/favicons/android-icon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
+        "description": "AI lab and incubator. Force multipliers for small businesses.",
         "slogan": "Force multipliers for small businesses.",
         "sameAs": [
-          "https://oddessentials.com",
-          "https://github.com/oddessentials"
+          "https://github.com/oddessentials",
+          "https://www.linkedin.com/in/petepalles/",
+          "https://x.com/odd_essentials",
+          "https://www.youtube.com/@odd_essentials",
+          "https://www.facebook.com/oddessentials",
+          "https://oddessentials.com"
         ]
       }
     ]
   }
   </script>
 
-  <!-- Favicons (self-hosted, shared with the splash) -->
   <link rel="icon" type="image/x-icon" href="/img/favicons/favicon.ico">
   <link rel="icon" type="image/svg+xml" href="/img/favicons/favicon.svg">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/favicons/apple-icon-180x180.png">
@@ -86,14 +108,6 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/img/favicons/favicon-16x16.png">
 
 <style>
-/* ============================================================
-   DONATE — Odd Essentials tip jar (native terminal)
-   A single static passthrough page under public/donate/.
-   Self-contained: design tokens + terminal chrome inlined.
-   No webfonts, no WebGL, no app JS. Checkout is hosted by
-   Stripe, so no payment SDK and no CSP change.
-   ============================================================ */
-
 /* ——— Design tokens (bundled from the OE design system) ——— */
 :root {
   --black: #000000;

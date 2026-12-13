@@ -7,9 +7,10 @@ two disagree, the constitution wins, and this file should be updated to match.
 
 ## What this is
 
-The static site for **oddessentials.ai**: one article at `/` and the tip jar
-at `/donate/`. No build step, no runtime dependencies. Hosted on **GitHub
-Pages**, deployed from `public/` by the release workflow.
+The static site for **oddessentials.ai**: an index at `/`, articles at
+`/<slug>/` and the tip jar at `/donate/`. No build step, no runtime
+dependencies. Hosted on **GitHub Pages**, deployed from `public/` by the
+release workflow.
 
 ## Commands
 
@@ -22,11 +23,14 @@ npx serve public        # preview locally
 
 ```
 public/
-  index.html            The article. Inline CSS and a click-to-play video script.
+  index.html            Index of articles.
+  the-squeeze/          Article (click-to-play video script).
+  managing-ai-costs/    Article (spend tooltip and figure view switch).
+  css/site.css          Shared by the index and the articles; figure CSS stays inline.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
-  img/                  favicons/, og-the-squeeze.png (share card).
+  img/                  favicons/, og-*.png (share cards).
   sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
 scripts/og-*.html       Share-card generators (screenshotted, not shipped).
@@ -37,8 +41,8 @@ scripts/og-*.html       Share-card generators (screenshotted, not shipped).
 
 For every page (`public/index.html` and `public/<slug>/index.html`):
 
-1. SEO head matter: `<title>`, meta description, `canonical` =
-   `https://oddessentials.ai<route>`, OG/Twitter images, JSON-LD.
+1. SEO head matter: unique `<title>`, meta description, `canonical` and
+   `og:url` = `https://oddessentials.ai<route>`, OG/Twitter images, JSON-LD that parses.
 2. Social images are self-hosted and resolve on disk.
 3. Every local `href`/`src`/`url()` resolves under `public/`
    (case-sensitive — GitHub Pages is, Windows is not).

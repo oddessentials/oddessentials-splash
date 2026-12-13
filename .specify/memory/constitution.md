@@ -2,6 +2,11 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
+  Version change: 3.0.0 -> 3.1.0
+  Bump rationale: MINOR — the site holds several articles at /<slug>/
+                  with an index at /, and the index and articles share
+                  /css/site.css.
+  ------------------------------------------------------------
   Version change: 2.0.0 -> 3.0.0
   Bump rationale: MAJOR — the site was replaced. The WebGL splash, the
                   /apply/ incubation form, the Pages Functions and every
@@ -27,16 +32,17 @@
 
 - The site is the contents of `public/`, deployed byte-for-byte. There is
   no build step, bundler or runtime dependency.
-- Pages are `public/index.html` (the article) and
-  `public/<slug>/index.html`. Each page is self-contained: its CSS and any
-  JavaScript are inline or live in its own `assets/` folder.
+- Pages are `public/index.html` (the index of articles) and
+  `public/<slug>/index.html`. The index and the articles share
+  `/css/site.css`; any other CSS and JavaScript a page needs is inline or
+  lives in its own `assets/` folder.
 - Content that can be static markup MUST be static markup. JavaScript is
   for progressive enhancement only; a page MUST be readable without it.
 
 ### II. Design
 
-- The article uses system font stacks only (serif headings, sans text).
-  No webfonts on the article.
+- The index and the articles use system font stacks only (serif
+  headings, sans text). No webfonts.
 - Pages MUST follow the reader's light/dark preference or be legible in
   both, MUST be responsive down to 320px without horizontal page scroll,
   and MUST honour `prefers-reduced-motion`.
@@ -85,4 +91,4 @@
   clarifications.
 - `CLAUDE.md` is derivative of this file and MUST stay in sync.
 
-**Version**: 3.0.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-10
+**Version**: 3.1.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-12

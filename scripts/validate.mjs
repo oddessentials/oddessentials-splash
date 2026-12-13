@@ -58,6 +58,7 @@ const pages = [
 
 const sitemap = fs.readFileSync(`${ROOT}/sitemap.xml`, "utf8");
 const llms = fs.readFileSync(`${ROOT}/llms.txt`, "utf8");
+const titles = new Map();
 
 for (const { route, file } of pages) {
   if (!fs.existsSync(file)) {
@@ -68,12 +69,21 @@ for (const { route, file } of pages) {
   const bad = msg => fail(`${file} — ${msg}`);
   const url = ORIGIN + route;
 
-  if (!/<title>[^<]+<\/title>/i.test(html)) bad("missing non-empty <title>");
+  const title = /<title>([^<]+)<\/title>/i.exec(html);
+  if (!title) bad("missing non-empty <title>");
+  else if (titles.has(title[1])) bad(`<title> duplicates ${titles.get(title[1])}`);
+  else titles.set(title[1], file);
   if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) bad("missing meta description");
   const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
   if (!canonical) bad("missing canonical link");
   else if (canonical[1] !== url) bad(`canonical is ${canonical[1]}, expected ${url}`);
-  if (!/<script\s+type="application\/ld\+json">/i.test(html)) bad("missing JSON-LD structured data");
+  const ogUrl = /<meta\s+property="og:url"\s+content="([^"]+)"/i.exec(html);
+  if (!ogUrl || ogUrl[1] !== url) bad(`og:url must be ${url}`);
+  const jsonLd = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+  if (!jsonLd.length) bad("missing JSON-LD structured data");
+  for (const m of jsonLd) {
+    try { JSON.parse(m[1]); } catch (e) { bad(`JSON-LD does not parse: ${e.message}`); }
+  }
   if (/REPLACE[-_]WITH/i.test(html)) bad("contains an unreplaced REPLACE-WITH placeholder");
 
   const images = [...html.matchAll(/<meta\s+(?:property="og:image"|name="twitter:image")\s+content="([^"]+)"/gi)].map(m => m[1]);
