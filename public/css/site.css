@@ -92,7 +92,7 @@ figcaption b,figcaption strong{color:var(--ink);font-weight:600}
 .night ::selection{background:var(--gold-3);color:var(--ink)}
 .num{font:400 1em/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums;color:var(--gold-2)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:600px){:root{--b:16.5px}header.site .bar{height:calc(var(--b)*3.33019)}.site nav a{padding:var(--s-3) var(--s-2)}.brand span{display:none}.play{right:14px;bottom:14px;width:52px;height:52px}.play svg{width:22px;height:22px}}
+@media(max-width:600px){:root{--b:16.5px}header.site .bar{height:calc(var(--b)*3.33019)}.site nav a{padding:var(--s-3) var(--s-2)}.brand span{display:none}}
 @media(min-width:900px){:root{--b:18px}}
 @keyframes progress{to{transform:scaleX(1)}}
 @supports (animation-timeline:scroll()){body:has(article)::before{content:"";position:fixed;inset:0 0 auto;height:2px;z-index:10;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);animation:progress linear both;animation-timeline:scroll(root)}}
@@ -114,3 +114,4 @@ figcaption b,figcaption strong{color:var(--ink);font-weight:600}
 .play{position:absolute;right:20px;bottom:20px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(11,11,12,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
 .play svg{margin-left:3px}
 .video a:hover .play{transform:scale(1.06);background:rgba(11,11,12,.92)}
+@media(max-width:600px){.play{right:14px;bottom:14px;width:52px;height:52px}.play svg{width:22px;height:22px}}

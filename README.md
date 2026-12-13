@@ -21,6 +21,4 @@ custom domain is configured in the repository's Pages settings.
 
 ## Governance
 
-Principles live in
-[`.specify/memory/constitution.md`](.specify/memory/constitution.md);
-[`CLAUDE.md`](CLAUDE.md) is the working summary.
+[`CLAUDE.md`](CLAUDE.md) holds the working rules.

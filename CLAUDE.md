@@ -1,9 +1,6 @@
 # CLAUDE.md
 
 Guidance for Claude Code (and other agents) working in this repository.
-This file is **derivative of the constitution** at
-[`.specify/memory/constitution.md`](.specify/memory/constitution.md) — when the
-two disagree, the constitution wins, and this file should be updated to match.
 
 ## What this is
 
@@ -38,7 +35,6 @@ worker/                 Inquiry Worker on api.oddessentials.ai (D1 + Resend), de
                         with wrangler from this folder, separately from Pages.
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
 scripts/og-*.html       Share-card generators (screenshotted, not shipped).
-.specify/               Constitution.
 ```
 
 ## Invariants `validate.mjs` enforces
