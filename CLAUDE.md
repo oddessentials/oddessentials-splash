@@ -26,11 +26,11 @@ public/
   index.html            Index of articles.
   the-squeeze/          Article (click-to-play video script).
   managing-ai-costs/    Article (spend tooltip and figure view switch).
-  css/site.css          Shared by the index and the articles; figure CSS stays inline.
+  css/site.css          Shared by every page; figure CSS stays inline.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
-  img/                  favicons/, og-*.png (share cards).
+  img/                  favicons/, og/ (share cards).
   sitemap.xml llms.txt robots.txt
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
 scripts/og-*.html       Share-card generators (screenshotted, not shipped).

@@ -6,16 +6,15 @@
 <title>The Squeeze: Shared AI Usage Limits and the Agent Harness</title>
 <meta name="description" content="Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="author" content="Odd Essentials">
+<meta name="author" content="Pete Palles">
 <link rel="canonical" href="https://oddessentials.ai/the-squeeze/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://oddessentials.ai/the-squeeze/">
 <meta property="og:title" content="The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision">
 <meta property="og:description" content="Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.">
-<meta property="og:image" content="https://oddessentials.ai/img/og-the-squeeze.png">
+<meta property="og:image" content="https://oddessentials.ai/img/og/the-squeeze.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +32,7 @@
 <meta name="twitter:site" content="@odd_essentials">
 <meta name="twitter:title" content="The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision">
 <meta name="twitter:description" content="Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.">
-<meta name="twitter:image" content="https://oddessentials.ai/img/og-the-squeeze.png">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og/the-squeeze.png">
 <meta name="twitter:image:alt" content="The Squeeze: shared AI allowances make the agent harness a cost decision. A timeline of Anthropic, OpenAI, Google, GitHub and xAI moving from separate limits to a shared allowance.">
 
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -87,7 +86,7 @@ gtag('config', 'G-P3YPFPDG49');
       ],
       "image": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-the-squeeze.png",
+        "url": "https://oddessentials.ai/img/og/the-squeeze.png",
         "width": 1200,
         "height": 630
       },
@@ -98,7 +97,7 @@ gtag('config', 'G-P3YPFPDG49');
         "@id": "https://oddessentials.ai/#website"
       },
       "author": {
-        "@id": "https://oddessentials.ai/#organization"
+        "@id": "https://oddessentials.ai/#pete-palles"
       },
       "publisher": {
         "@id": "https://oddessentials.ai/#organization"
@@ -116,12 +115,25 @@ gtag('config', 'G-P3YPFPDG49');
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-the-squeeze.png",
+        "url": "https://oddessentials.ai/img/og/the-squeeze.png",
         "width": 1200,
         "height": 630
       },
       "datePublished": "2026-12-10T00:00:00-05:00",
       "dateModified": "2026-12-10T00:00:00-05:00"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://oddessentials.ai/#pete-palles",
+      "name": "Pete Palles",
+      "url": "https://www.linkedin.com/in/petepalles/",
+      "sameAs": [
+        "https://www.linkedin.com/in/petepalles/",
+        "https://medium.com/@pete.palles"
+      ],
+      "worksFor": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
     },
     {
       "@type": "Organization",
@@ -174,24 +186,25 @@ gtag('config', 'G-P3YPFPDG49');
 
 <link rel="stylesheet" href="/css/site.css">
 <style>
-.video{aspect-ratio:16/9;margin:0 0 clamp(24px,3vw,36px);border-radius:14px;overflow:hidden;background:#000;box-shadow:0 0 0 1px var(--rule)}
+:root{--rentbg:#fff}
+.video{aspect-ratio:16/9;margin:0 0 clamp(32px,4vw,48px);border-radius:20px;overflow:hidden;background:#000}
 .video a{display:block;position:relative;height:100%}
 .video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
 .video img{transform:scale(1.012);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s}
 .video a:hover img{transform:scale(1.03);opacity:.92}
-.play{position:absolute;right:20px;bottom:20px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(13,14,24,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
+.play{position:absolute;right:20px;bottom:20px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(11,11,12,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
 .play svg{margin-left:3px}
-.video a:hover .play{transform:scale(1.06);background:rgba(13,14,24,.9)}
+.video a:hover .play{transform:scale(1.06);background:rgba(11,11,12,.92)}
 .video.portrait{aspect-ratio:9/16;width:min(100%,340px);margin:0 auto}
 .short figcaption{text-align:center;margin-inline:auto}
-a.cite{text-decoration:none;font-size:.76em;font-weight:500;vertical-align:.2em;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 1px}
+a.cite{color:var(--mute);text-decoration:none;font-size:.74em;font-weight:500;vertical-align:.2em;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 1px}
 a.cite{position:relative;border-radius:3px;transition:background-color .15s}
 a.cite::after{content:"";position:absolute;inset:-9px -5px}
-a.cite:hover{background:var(--ownbg)}
+a.cite:hover{background:var(--surface);color:var(--ink)}
 .scroll{overflow-x:auto;scrollbar-width:thin}
 table{border-collapse:collapse;width:100%;font-size:15px;margin:0 0 1.2em;font-variant-numeric:tabular-nums}
 th,td{text-align:left;padding:10px 16px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
-thead th{font-weight:600;color:var(--mute);font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-bottom-color:var(--ink);white-space:nowrap;vertical-align:bottom}
+thead th{font-weight:600;color:var(--mute);font-size:13px;letter-spacing:0;border-bottom-color:var(--ink);white-space:nowrap;vertical-align:bottom}
 tbody th,tbody td:first-child{font-weight:650}
 tbody tr:last-child>*{border-bottom:0}
 .key{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 16px;font-size:13.5px;color:var(--mute)}
@@ -229,13 +242,13 @@ tbody tr:last-child>*{border-bottom:0}
 .meter.sep{color:var(--sep)}.meter.sha{color:var(--sha)}
 .stack{display:grid;gap:6px}
 .row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:6px}
-.name{padding:12px 14px;font-weight:650;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:8px;background:var(--none)}
+.name{padding:12px 14px;font-weight:650;font-size:15px;line-height:1.35;display:flex;flex-direction:column;justify-content:center;gap:2px;border-radius:10px;background:#fff}
 .name small{font-weight:400;color:var(--mute);font-size:12.5px}
 .cells{display:grid;gap:6px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.cell{border:1.5px solid;border-radius:8px;padding:11px 14px 12px}
+.cell{border:1.5px solid;border-radius:10px;padding:11px 14px 12px}
 .cell.own{background:var(--ownbg);border-color:var(--own)}
 .cell.rent{background:var(--rentbg);border-color:var(--rent);border-style:dashed}
-.tag{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+.tag{font-size:12.5px;font-weight:650;letter-spacing:0}
 .own .tag{color:var(--own)}.rent .tag{color:var(--rent)}
 .cell p{margin:4px 0 0;font-size:14px;line-height:1.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
@@ -260,11 +273,11 @@ tbody tr:last-child>*{border-bottom:0}
 </style>
 </head>
 <body>
-<header class="site"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>Odd Essentials</a></header>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="Odd Essentials home"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Primary"><a href="/#writing">Writing</a><a class="cta" href="mailto:hello@oddessentials.ai">Contact</a></nav></div></header>
 <main><article>
 <header class="head">
 <h1>The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</h1>
-<p class="dateline"><time datetime="2026-12-10">December 2026</time></p>
+<p class="byline"><b>Pete Palles</b><time datetime="2026-12-10">December 2026</time></p>
 </header>
 <div class="video"><a href="https://www.youtube.com/watch?v=if8olmURJlk" target="_blank" rel="noopener noreferrer" data-yt="if8olmURJlk" aria-label="Play video"><img src="https://i.ytimg.com/vi/if8olmURJlk/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.5-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg></span></a></div>
 <p class="lede">A paid AI subscription now buys two different kinds of work: conversation, where a person asks and reads, and autonomous execution, where a command-line agent reads files, runs commands and edits code until a task is done. For most of 2025 the major providers metered those two activities in different ways. By December 2026, most of them had moved toward a single allowance shared by both.</p>
@@ -275,6 +288,7 @@ tbody tr:last-child>*{border-bottom:0}
 <h2 id="the-timeline-allowances-converge">The timeline: allowances converge</h2>
 <p>The accompanying timeline&nbsp;<a class="cite" href="#ref-5">[5]</a> tracks five providers from May 2025 to December 2026. They began in two groups.</p>
 <figure class="wide" id="fig-timeline">
+<div class="fig-card">
 <div class="key"><span><i aria-hidden="true" class="sw sep"></i>Separate: chat and CLI have independent limits</span><span><i aria-hidden="true" class="sw sha"></i>Shared: one allowance for both</span><span><i aria-hidden="true" class="sw none"></i>Before the CLI was included</span><span class="wide-only"><i aria-hidden="true" class="sw dotk"></i>Milestone, named above it</span><span class="phone-only"><i aria-hidden="true" class="sw dotk"></i>Milestone, named below it</span></div>
 <div class="scroll" tabindex="0" role="group" aria-label="Timeline chart"><div class="chart">
 <div class="lanes">
@@ -286,6 +300,7 @@ tbody tr:last-child>*{border-bottom:0}
 </div>
 <div class="axis"><span></span><div class="ticks"><span style="left:0%">May 2025</span><span style="left:20.197%">Sep</span><span style="left:40.23%">Jan 2026</span><span style="left:59.934%">May</span><span style="left:80.131%">Sep</span><span class="today" style="left:96.552%">Dec 10</span></div></div>
 </div></div>
+</div>
 <figcaption><b>Figure 1.</b> Whether chat and the CLI agent share one usage allowance, by provider, May 2025 to December 2026. Dots mark the milestones described in the text.</figcaption>
 </figure>
 <p><strong>Shared from the start.</strong> Anthropic’s help center states that usage limits “are shared across Claude and Claude Code, meaning all activity in both tools counts against the same limits”&nbsp;<a class="cite" href="#ref-6">[6]</a>; Claude Code was documented for the Max plan by May 1, 2025&nbsp;<a class="cite" href="#ref-7">[7]</a>. GitHub put Copilot CLI into public preview on September 25, 2025, for its Pro, Pro+, Business and Enterprise plans&nbsp;<a class="cite" href="#ref-8">[8]</a>. GitHub’s documentation listed Copilot CLI and Copilot Chat in the same premium request allowance: “Each prompt to Copilot CLI uses one premium request”&nbsp;<a class="cite" href="#ref-9">[9]</a>.</p>
@@ -301,6 +316,7 @@ tbody tr:last-child>*{border-bottom:0}
 <p>Anthropic also limited which harnesses a subscription covers. In February 2026 it revised its terms to clarify that subscription credentials may not be used in third-party harnesses&nbsp;<a class="cite" href="#ref-22">[22]</a>. From April 4, 2026, according to an Anthropic email quoted by InfoWorld, “third-party harnesses like OpenClaw connected to your Claude account will draw from extra usage instead of from your subscription”&nbsp;<a class="cite" href="#ref-23">[23]</a>. Anthropic’s documentation now states that it does not permit third-party developers “to route requests through Free, Pro, Max, or Ultra plan credentials on behalf of their users”&nbsp;<a class="cite" href="#ref-24">[24]</a>.</p>
 <p>So of the three providers that began with separate allowances, two had begun consolidating them by December 2026. Google is the only one of the five that still keeps them separate&nbsp;<a class="cite" href="#ref-5">[5]</a>.</p>
 <figure class="wide" id="fig-convergence">
+<div class="fig-card">
 <div class="scroll" tabindex="0" role="group" aria-label="Table"><table><thead><tr><th>Provider</th><th>Web chat</th><th>CLI agent</th><th>Initial</th><th>December 2026</th></tr></thead><tbody>
 <tr><th scope="row">Anthropic</th><td>Claude</td><td>Claude Code</td><td><span class="meter sha">Shared</span></td><td><span class="meter sha">Shared</span></td></tr>
 <tr><th scope="row">OpenAI</th><td>ChatGPT</td><td>Codex CLI</td><td><span class="meter sep">Separate</span></td><td><span class="meter sha">Shared*</span></td></tr>
@@ -308,6 +324,7 @@ tbody tr:last-child>*{border-bottom:0}
 <tr><th scope="row">GitHub</th><td>Copilot Chat</td><td>Copilot CLI</td><td><span class="meter sha">Shared</span></td><td><span class="meter sha">Shared</span></td></tr>
 <tr><th scope="row">xAI</th><td>Grok</td><td>Grok Build</td><td><span class="meter sep">Separate</span></td><td><span class="meter sha">Shared</span></td></tr>
 </tbody></table></div>
+</div>
 <figcaption><b>Figure 2.</b> The convergence. * Plus, Pro and Business plans, rolling out from December 2026.</figcaption>
 </figure>
 <h2 id="for-investors-tighter-subscription-monetization">For investors: tighter subscription monetization</h2>
@@ -340,6 +357,7 @@ tbody tr:last-child>*{border-bottom:0}
 <p>2026 pushed agents to build and review code. 2027 will apply those lessons at scale and at lower cost.</p>
 <p>The labs lead on models, but not necessarily on the layer around the model. That layer is where the rest of us can compete, and cost is where it shows up. The question becomes which layers you own, and which you rent.</p>
 <figure class="wide" id="fig-layers">
+<div class="fig-card">
 <div class="key"><span><i aria-hidden="true" class="sw own"></i>Own</span><span><i aria-hidden="true" class="sw rent"></i>Rent</span></div>
 <div class="stack">
 <div class="row"><div class="name">Measurement<small>cost per task, evals</small></div><div class="cells"><div class="cell own"><div class="tag">Own</div><p>The only way to settle the inner-loop question: subscription token prices are not published.</p>
@@ -362,6 +380,7 @@ tbody tr:last-child>*{border-bottom:0}
 <div class="chips"><span class="chip">Claude</span><span class="chip">GPT</span><span class="chip">Gemini</span><span class="chip">Grok</span></div></div><div class="cell rent"><div class="tag">Open-weight, cloud-hosted: rent compute</div><p>Pay per token or GPU hour; we choose and pin the model.</p>
 <div class="chips"><span class="chip">hosted inference</span><span class="chip">rented GPUs</span></div></div><div class="cell own"><div class="tag">Open-weight, true local: own</div><p>Our hardware. No per-token bill, no meter, works offline.</p>
 <div class="chips"><span class="chip">Ollama</span><span class="chip">llama.cpp</span><span class="chip">LM Studio</span><span class="chip">vLLM</span><span class="chip">Jan</span></div></div></div></div>
+</div>
 </div>
 <figcaption><b>Figure 3.</b> Which layers you own, and which you rent: an AI coding agent stack from the model (bottom) to measurement (top), with common examples.</figcaption>
 </figure>
@@ -426,7 +445,7 @@ tbody tr:last-child>*{border-bottom:0}
 <ul class="more"><li><a href="/managing-ai-costs/">A Practitioner’s Guide to Managing AI Costs</a><span>How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</span><small>Pete Palles · December 2026</small></li></ul>
 </aside>
 </main>
-<footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="mailto:hello@oddessentials.ai">hello@oddessentials.ai</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
 <script>
 var poster = document.querySelector(".video a img");
 function checkPoster() {

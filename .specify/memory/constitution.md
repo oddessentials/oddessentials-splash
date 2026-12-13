@@ -2,6 +2,10 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
+  Version change: 3.1.0 -> 3.2.0
+  Bump rationale: MINOR — one light design across every page: system sans
+                  stacks, /donate/ joins the shared design.
+  ------------------------------------------------------------
   Version change: 3.0.0 -> 3.1.0
   Bump rationale: MINOR — the site holds several articles at /<slug>/
                   with an index at /, and the index and articles share
@@ -41,12 +45,10 @@
 
 ### II. Design
 
-- The index and the articles use system font stacks only (serif
-  headings, sans text). No webfonts.
+- Every page uses system font stacks only. No webfonts.
 - Pages MUST follow the reader's light/dark preference or be legible in
   both, MUST be responsive down to 320px without horizontal page scroll,
   and MUST honour `prefers-reduced-motion`.
-- `/donate/` keeps its own terminal design.
 
 ### III. Every Page
 
@@ -91,4 +93,4 @@
   clarifications.
 - `CLAUDE.md` is derivative of this file and MUST stay in sync.
 
-**Version**: 3.1.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-12
+**Version**: 3.2.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-12

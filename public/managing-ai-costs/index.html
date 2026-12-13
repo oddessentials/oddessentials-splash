@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Practitioner’s Guide to Managing AI Costs | Odd Essentials</title>
+<title>A Practitioner’s Guide to Managing AI Costs</title>
 <meta name="description" content="How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Pete Palles">
 <link rel="canonical" href="https://oddessentials.ai/managing-ai-costs/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://oddessentials.ai/managing-ai-costs/">
 <meta property="og:title" content="A Practitioner’s Guide to Managing AI Costs">
 <meta property="og:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
-<meta property="og:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta property="og:image" content="https://oddessentials.ai/img/og/managing-ai-costs.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +32,7 @@
 <meta name="twitter:site" content="@odd_essentials">
 <meta name="twitter:title" content="A Practitioner’s Guide to Managing AI Costs">
 <meta name="twitter:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
-<meta name="twitter:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og/managing-ai-costs.png">
 <meta name="twitter:image:alt" content="A Practitioner’s Guide to Managing AI Costs: annual AI service spend falls 91%, from $2,692 in 2026 to $240 in 2027.">
 
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -74,7 +73,7 @@ gtag('config', 'G-P3YPFPDG49');
       ],
       "image": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "url": "https://oddessentials.ai/img/og/managing-ai-costs.png",
         "width": 1200,
         "height": 630
       },
@@ -103,7 +102,7 @@ gtag('config', 'G-P3YPFPDG49');
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "url": "https://oddessentials.ai/img/og/managing-ai-costs.png",
         "width": 1200,
         "height": 630
       },
@@ -173,44 +172,42 @@ gtag('config', 'G-P3YPFPDG49');
 <link rel="manifest" href="/img/favicons/manifest.json">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-:root{--plane:var(--rentbg);--axis:#c4c6cf;--s1:#257de0;--s2:#f47230;--good:#006c10;--cal-0:#ebedf0;--cal-1:#b6d5f8;--cal-2:#6aabf1;--cal-3:#2370cd;--cal-4:#0e3d7e}
-@media(prefers-color-scheme:dark){:root{--axis:#474a5c;--s1:#338ced;--s2:#e76624;--good:#53c556;--cal-0:#1f2131;--cal-1:#0f4a96;--cal-2:#1b64be;--cal-3:#338ced;--cal-4:#9dc8f7}}
-.dek{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.4;letter-spacing:-.005em;color:var(--mute);margin:0 0 18px;text-wrap:balance}
-blockquote.prompt{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--link);font-family:var(--serif);font-style:italic;font-size:1.25em;line-height:1.45}
+:root{--plane:#fff;--axis:#c4c6cf;--s1:#257de0;--s2:#f47230;--good:#006c10;--cal-0:#ebedf0;--cal-1:#b6d5f8;--cal-2:#6aabf1;--cal-3:#2370cd;--cal-4:#0e3d7e}
+blockquote.prompt{margin:1.8em 0;padding:4px 0 4px 22px;border-left:3px solid var(--ink);font:500 1.3em/1.4 var(--display);letter-spacing:-.015em;color:var(--ink)}
 blockquote.prompt p{margin:0}
 ul.studios{list-style:none;padding:0;margin:0 0 1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-ul.studios li{margin:0;font:14px/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--plane);border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
-.lever{font-family:var(--serif);font-size:1.35em;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:1.6em 0 .7em}
-.closer p{font-family:var(--serif);font-size:1.3em;line-height:1.45}
+ul.studios li{margin:0;font:14px/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--surface);border-radius:10px;padding:11px 14px}
+.lever{font-family:var(--display);color:var(--ink);font-size:1.4em;font-weight:680;letter-spacing:-.02em;line-height:1.3;letter-spacing:-.01em;margin:1.6em 0 .7em}
+.closer p{font:500 1.35em/1.4 var(--display);letter-spacing:-.015em;color:var(--ink)}
 hr{border:0;border-top:1px solid var(--rule);margin:3em 0 0}
 .refs{font-size:13.5px;line-height:1.55;color:var(--mute)}
-.refs h3{font:600 12px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:2em 0 .4em}
+.refs h3{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--ink);margin:2em 0 .4em}
 .refs ol{padding-left:2.4em;margin:0;font-variant-numeric:tabular-nums}
 .refs li{margin:.55em 0;overflow-wrap:anywhere}
 .refs a{color:var(--ink)}
 .refs a:hover{color:var(--link)}
 .refs .note{display:block}
 figure.fig{width:min(1000px,100vw - 2*var(--gutter));position:relative;left:50%;transform:translateX(-50%)}
-.fig-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:24px 0 8px}
+.fig-card{padding:32px 0 14px}
 figure.fig figcaption{margin-inline:4px}
 .fig-head{padding:0 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.fig-eyebrow{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 4px}
-.fig-title{font:600 clamp(19px,2vw,22px)/1.25 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
+.fig-eyebrow{font-size:13px;color:var(--mute);font-weight:550;margin:0 0 6px}
+.fig-title{font:650 clamp(19px,2.1vw,23px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
 .key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 24px 18px}
-.tile{background:var(--plane);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
+.tile{background:#fff;border-radius:14px;padding:16px 18px}
 .tile .label{font-size:12.5px;color:var(--mute);line-height:1.3;margin-bottom:4px}
-.tile .value{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tile .value{font-family:var(--display);color:var(--ink);font-size:28px;font-weight:680;letter-spacing:-.025em;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .tile .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
 .tile.hero .value{color:var(--good)}
 .fig table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
-.fig thead th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;letter-spacing:.07em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--axis)}
+.fig thead th{font-size:13px;font-weight:600;color:var(--mute);text-align:left;letter-spacing:0;padding:8px 12px;border-bottom:1px solid var(--axis)}
 .fig thead th.num{text-align:right}
 .fig th:first-child,.fig td:first-child{padding-left:24px}
 .fig th:last-child,.fig td:last-child{padding-right:24px}
 .fig tbody tr{border-bottom:1px solid var(--rule);outline:none}
 .fig tbody tr:last-child{border-bottom:0}
-#rows tr:hover,#rows tr:focus-within{background:var(--ownbg)}
+#rows tr:hover,#rows tr:focus-within{background:#fff}
 .fig td{padding:10px 12px;vertical-align:middle}
 .svc{font-weight:650;white-space:nowrap}
 .desc{color:var(--mute);font-size:13.5px}
@@ -249,9 +246,9 @@ table.heat tfoot td.tot{text-align:left}
 .heat-key,.launch-key{display:inline-flex;align-items:center;gap:6px}
 .heat-key i{width:72px;height:9px;border-radius:3px;background:linear-gradient(90deg,color-mix(in oklab,var(--s1) 12%,var(--surface)),var(--s1))}
 .launch-key i{width:0;height:12px;border-left:1.5px dashed var(--mute)}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;padding:2px;background:var(--plane)}
-.seg button{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.seg{display:inline-flex;border-radius:999px;padding:3px;background:#e8e8ed}
+.seg button{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
 .view-legend{display:flex;gap:18px;font-size:13px;color:var(--mute);padding:0 24px 14px;flex-wrap:wrap}
 .view[hidden],.cap[hidden]{display:none}
 table.models td,table.models th{vertical-align:top}
@@ -259,7 +256,7 @@ table.models td{padding-top:7px;padding-bottom:7px;font-size:14px}
 table.models td.model{font-weight:600;white-space:nowrap;width:34%}
 table.models code{font-size:13px;background:none;border:0;padding:0}
 table.models td.what{color:var(--mute)}
-table.models tr.group th{text-align:left;padding:18px 24px 8px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--axis);background:var(--surface)}
+table.models tr.group th{text-align:left;padding:22px 24px 8px;font-size:14px;font-weight:650;letter-spacing:0;color:var(--ink);border-bottom:1px solid var(--axis);background:var(--surface)}
 table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0}
 .cal-wrap{overflow-x:auto;padding:0 24px 4px;scrollbar-width:thin}
 .cal{display:grid;grid-template-columns:30px 1fr;column-gap:6px;min-width:760px}
@@ -278,7 +275,7 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 .cal-launch-key{display:inline-flex;align-items:center;gap:8px}
 .cal-launch-key i{width:10px;height:10px;border-radius:3px;background:var(--cal-2);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--s2)}
 .stats.three{padding-top:18px}
-#tip{position:fixed;pointer-events:none;z-index:10;opacity:0;transition:opacity .12s;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:13px;min-width:200px;line-height:1.5}
+#tip{position:fixed;pointer-events:none;z-index:10;opacity:0;transition:opacity .12s;background:#fff;color:var(--ink);border:0;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.12);padding:10px 12px;font-size:13px;min-width:200px;line-height:1.5}
 #tip.on{opacity:1}
 #tip .t{font-weight:650;margin-bottom:4px}
 #tip .r{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
@@ -291,13 +288,13 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 </style>
 </head>
 <body>
-<header class="site"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>Odd Essentials</a></header>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="Odd Essentials home"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Primary"><a href="/#writing">Writing</a><a class="cta" href="mailto:hello@oddessentials.ai">Contact</a></nav></div></header>
 <main>
 <article>
 <header class="head">
 <h1>A Practitioner’s Guide to Managing AI Costs</h1>
 <p class="dek">How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</p>
-<p class="dateline"><time datetime="2026-12-12">December 2026</time> · Pete Palles</p>
+<p class="byline"><b>Pete Palles</b><time datetime="2026-12-12">December 2026</time></p>
 </header>
 
   <figure class="fig" aria-labelledby="fig1-cal-title">
@@ -577,10 +574,10 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 </article>
 <aside class="next" aria-labelledby="next-title">
 <h2 id="next-title">More from Odd Essentials</h2>
-<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Odd Essentials · December 2026</small></li></ul>
+<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Pete Palles · December 2026</small></li></ul>
 </aside>
 </main>
-<footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="mailto:hello@oddessentials.ai">hello@oddessentials.ai</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
 <div id="tip" role="status" aria-live="polite"></div>
 <script>
 var tip = document.getElementById("tip");
