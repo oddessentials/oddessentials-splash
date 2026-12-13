@@ -188,15 +188,6 @@ gtag('config', 'G-P3YPFPDG49');
 <link rel="stylesheet" href="/css/site.css">
 <style>
 :root{--rentbg:#fff}
-.video{aspect-ratio:16/9;margin:0 0 clamp(var(--s2),4vw,var(--s4));border-radius:var(--s1);overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--rule)}
-.video a{display:block;position:relative;height:100%}
-.video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
-.video img{transform:scale(1.012);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s}
-.video a:hover img{transform:scale(1.03);opacity:.92}
-.play{position:absolute;right:20px;bottom:20px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(11,11,12,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
-.play svg{margin-left:3px}
-.video a:hover .play{transform:scale(1.06);background:rgba(11,11,12,.92)}
-.video.portrait{aspect-ratio:9/16;width:min(100%,340px);margin:0 auto}
 .short figcaption{text-align:center;margin-inline:auto}
 a.cite{color:var(--mute);text-decoration:none;font-size:.74em;font-weight:500;vertical-align:.2em;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 1px}
 a.cite{position:relative;border-radius:3px;transition:background-color .15s}
@@ -266,11 +257,9 @@ tbody tr:last-child>*{border-bottom:0}
 .chart{min-width:0}.lane{display:block;padding:var(--s-1) 0 var(--s-1)}.who{padding:0 0 var(--s-3);flex-direction:row;justify-content:flex-start;align-items:baseline;flex-wrap:wrap;gap:0 var(--s-3)}.track{height:22px}.dl{display:none}
 .ms{display:flex;flex-wrap:wrap;gap:3px var(--s-1);list-style:none;margin:var(--s-3) 0 0;padding:0;font-size:var(--t-1);line-height:1.4;color:var(--mute)}.ms li{margin:0;display:flex;align-items:center;gap:var(--s-4)}.ms li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink)}
 .axis{grid-template-columns:minmax(0,1fr)}.axis>span{display:none}.ticks span:nth-child(2),.ticks span:nth-child(4),.ticks span:nth-child(5){font-size:0}
-#fig-convergence table,#fig-convergence thead,#fig-convergence tbody{display:block}#fig-convergence tr{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px;column-gap:var(--s-3);align-items:center;padding:var(--s-2) 0;border-bottom:1px solid var(--rule)}#fig-convergence thead tr{align-items:end;padding-top:0;border-bottom-color:var(--ink)}#fig-convergence tbody tr:last-child{border-bottom:0;padding-bottom:0}#fig-convergence th,#fig-convergence td{border:0;padding:0;white-space:normal}#fig-convergence thead th:nth-child(2),#fig-convergence thead th:nth-child(3){display:none}#fig-convergence thead th:nth-child(4),#fig-convergence tbody td:nth-child(4){grid-column:2}#fig-convergence thead th:nth-child(5),#fig-convergence tbody td:nth-child(5){grid-column:3}#fig-convergence tbody th{grid-column:1;grid-row:1}#fig-convergence tbody td:nth-child(2),#fig-convergence tbody td:nth-child(3){grid-column:1;font-size:var(--t-2);line-height:1.35;color:var(--mute)}#fig-convergence tbody td:nth-child(2){grid-row:2;margin-top:2px}#fig-convergence tbody td:nth-child(3){grid-row:3}#fig-convergence tbody td:nth-child(2)::before{content:"Chat: "}#fig-convergence tbody td:nth-child(3)::before{content:"CLI: "}#fig-convergence tbody td:nth-child(4),#fig-convergence tbody td:nth-child(5){grid-row:1/4}#fig-convergence .meter{font-size:var(--t-1);gap:var(--s-4)}
-.play{right:14px;bottom:14px;width:52px;height:52px}.play svg{width:22px;height:22px}}
+#fig-convergence table,#fig-convergence thead,#fig-convergence tbody{display:block}#fig-convergence tr{display:grid;grid-template-columns:minmax(0,1fr) 80px 80px;column-gap:var(--s-3);align-items:center;padding:var(--s-2) 0;border-bottom:1px solid var(--rule)}#fig-convergence thead tr{align-items:end;padding-top:0;border-bottom-color:var(--ink)}#fig-convergence tbody tr:last-child{border-bottom:0;padding-bottom:0}#fig-convergence th,#fig-convergence td{border:0;padding:0;white-space:normal}#fig-convergence thead th:nth-child(2),#fig-convergence thead th:nth-child(3){display:none}#fig-convergence thead th:nth-child(4),#fig-convergence tbody td:nth-child(4){grid-column:2}#fig-convergence thead th:nth-child(5),#fig-convergence tbody td:nth-child(5){grid-column:3}#fig-convergence tbody th{grid-column:1;grid-row:1}#fig-convergence tbody td:nth-child(2),#fig-convergence tbody td:nth-child(3){grid-column:1;font-size:var(--t-2);line-height:1.35;color:var(--mute)}#fig-convergence tbody td:nth-child(2){grid-row:2;margin-top:2px}#fig-convergence tbody td:nth-child(3){grid-row:3}#fig-convergence tbody td:nth-child(2)::before{content:"Chat: "}#fig-convergence tbody td:nth-child(3)::before{content:"CLI: "}#fig-convergence tbody td:nth-child(4),#fig-convergence tbody td:nth-child(5){grid-row:1/4}#fig-convergence .meter{font-size:var(--t-1);gap:var(--s-4)}}
 @media(max-width:360px){#fig-convergence tr{grid-template-columns:minmax(0,1fr) 73px 73px}#fig-convergence .meter{font-size:var(--t-1);gap:5px}}
-@media(prefers-reduced-motion:reduce){.video img,.play{transition:none}}
-@media print{.video{display:none}.chart{min-width:0}.scroll{overflow:visible}.row{break-inside:avoid}}
+@media print{.chart{min-width:0}.scroll{overflow:visible}.row{break-inside:avoid}}
 </style>
 </head>
 <body>
