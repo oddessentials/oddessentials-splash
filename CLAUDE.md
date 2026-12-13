@@ -1,9 +1,6 @@
 # CLAUDE.md
 
 Guidance for Claude Code (and other agents) working in this repository.
-This file is **derivative of the constitution** at
-[`.specify/memory/constitution.md`](.specify/memory/constitution.md) — when the
-two disagree, the constitution wins, and this file should be updated to match.
 
 ## What this is
 
@@ -25,9 +22,10 @@ npx serve public        # preview locally
 ```
 public/
   index.html            Index of articles.
-  the-squeeze/          Article (click-to-play video script).
+  the-squeeze/          Article.
   managing-ai-costs/    Article (spend tooltip and figure view switch).
   css/site.css          Shared by every page: √φ type and spacing tokens; figure CSS stays inline.
+  js/video.js           Click-to-play for the article videos.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
@@ -37,7 +35,6 @@ worker/                 Inquiry Worker on api.oddessentials.ai (D1 + Resend), de
                         with wrangler from this folder, separately from Pages.
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
 scripts/og-*.html       Share-card generators (screenshotted, not shipped).
-.specify/               Constitution.
 ```
 
 ## Invariants `validate.mjs` enforces
