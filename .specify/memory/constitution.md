@@ -2,6 +2,9 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
+  Version change: 3.3.0 -> 3.3.1
+  Bump rationale: PATCH — the articles share /js/video.js.
+  ------------------------------------------------------------
   Version change: 3.2.0 -> 3.3.0
   Bump rationale: MINOR — the inquiry form posts to the site's own Worker
                   at api.oddessentials.ai; type and spacing follow √φ.
@@ -42,8 +45,8 @@
   no build step, bundler or runtime dependency.
 - Pages are `public/index.html` (the index of articles) and
   `public/<slug>/index.html`. The index and the articles share
-  `/css/site.css`; any other CSS and JavaScript a page needs is inline or
-  lives in its own `assets/` folder.
+  `/css/site.css`, and the articles share `/js/video.js`; any other CSS
+  and JavaScript a page needs is inline or lives in its own `assets/` folder.
 - Content that can be static markup MUST be static markup. JavaScript is
   for progressive enhancement only; a page MUST be readable without it.
 
@@ -103,4 +106,4 @@
   clarifications.
 - `CLAUDE.md` is derivative of this file and MUST stay in sync.
 
-**Version**: 3.3.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-13
+**Version**: 3.3.1 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-12

@@ -25,9 +25,10 @@ npx serve public        # preview locally
 ```
 public/
   index.html            Index of articles.
-  the-squeeze/          Article (click-to-play video script).
+  the-squeeze/          Article.
   managing-ai-costs/    Article (spend tooltip and figure view switch).
   css/site.css          Shared by every page: √φ type and spacing tokens; figure CSS stays inline.
+  js/video.js           Click-to-play for the article videos.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
