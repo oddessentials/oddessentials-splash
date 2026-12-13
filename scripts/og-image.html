@@ -6,31 +6,33 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{background:#0d0e18;color:#f3f2f8;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-.card{position:relative;width:1200px;height:630px;padding:56px 72px 0;background:radial-gradient(ellipse 80% 90% at 100% 0%,rgba(127,140,255,.16),transparent 62%),#0d0e18}
-.brand{display:flex;align-items:center;gap:16px;font-size:26px;font-weight:600;letter-spacing:.01em}
-.brand svg{width:46px;height:46px;flex:none}
-.brand span{color:#a3a6b4;font-weight:400;margin-left:auto;font-size:24px}
-h1{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:600;font-size:124px;line-height:1;letter-spacing:-.03em;margin-top:52px}
-p{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-size:46px;line-height:1.18;letter-spacing:-.012em;color:#d9d8e4;margin-top:20px;max-width:900px;text-wrap:balance}
-.chart{position:absolute;left:72px;right:72px;bottom:50px;display:grid;grid-template-columns:112px 1fr;gap:8px 0;align-items:center}
-.chart span{font-size:18px;line-height:18px;color:#a3a6b4}
-.lane{position:relative;height:18px;border-radius:4px;background:#1f2233;overflow:hidden}
+body{background:#fff;color:#0b0b0c;font-family:"Segoe UI Variable Display","SF Pro Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.card{position:relative;width:1200px;height:630px;padding:60px 76px 0}
+.brand{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:650;letter-spacing:-.01em}
+.brand svg{width:40px;height:40px;flex:none}
+.brand span{margin-left:auto;color:#6e6e76;font-weight:400;font-size:23px}
+h1{font-weight:700;letter-spacing:-.045em;line-height:.98}
+p{color:#6e6e76;letter-spacing:-.015em;line-height:1.2}
+h1{font-size:132px;margin-top:64px}
+p{font-size:42px;margin-top:20px;max-width:900px}
+.chart{position:absolute;left:76px;right:76px;bottom:58px;display:grid;grid-template-columns:112px 1fr;gap:9px 0;align-items:center}
+.chart span{font-size:18px;line-height:18px;color:#6e6e76}
+.lane{position:relative;height:18px;border-radius:5px;background:#ececf0;overflow:hidden}
 .lane i{position:absolute;top:0;bottom:0}
-.sep{background:#3fbf8a}.sha{background:#f06a5c}
-.key{position:absolute;right:72px;bottom:192px;display:flex;gap:26px;font-size:21px;color:#a3a6b4}
-.key b{display:inline-block;width:16px;height:16px;border-radius:3px;margin-right:9px;vertical-align:-1px}
+.sep{background:#159a6a}.sha{background:#e5484d}
+.key{position:absolute;right:76px;bottom:200px;display:flex;gap:26px;font-size:21px;color:#6e6e76}
+.key b{display:inline-block;width:16px;height:16px;border-radius:4px;margin-right:9px;vertical-align:-1px}
 </style>
 </head>
 <body>
 <div class="card">
   <div class="brand">
-    <svg viewBox="0 0 340.049 340.049" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="#f3f2f8"><circle cx="100" cy="100" r="80.902" fill="none" stroke="#f3f2f8" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>
+    <svg viewBox="0 0 340.049 340.049" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="#0b0b0c"><circle cx="100" cy="100" r="80.902" fill="none" stroke="#0b0b0c" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>
     Odd Essentials
     <span>oddessentials.ai</span>
   </div>
   <h1>The Squeeze</h1>
-  <p>Shared AI allowances make the agent harness a cost decision.</p>
+  <p>Shared AI limits make your agent harness a cost decision.</p>
   <div class="key"><span><b class="sep"></b>Separate limits</span><span><b class="sha"></b>Shared allowance</span></div>
   <div class="chart">
     <span>Anthropic</span><div class="lane"><i class="sha" style="left:0;width:100%"></i></div>

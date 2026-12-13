@@ -3,19 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Practitioner’s Guide to Managing AI Costs | Odd Essentials</title>
+<title>A Practitioner’s Guide to Managing AI Costs</title>
 <meta name="description" content="How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-<meta name="author" content="Pete Palles">
+<meta name="author" content="Peter M. Palles">
 <link rel="canonical" href="https://oddessentials.ai/managing-ai-costs/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://oddessentials.ai/managing-ai-costs/">
 <meta property="og:title" content="A Practitioner’s Guide to Managing AI Costs">
 <meta property="og:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
-<meta property="og:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta property="og:image" content="https://oddessentials.ai/img/og/managing-ai-costs.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +32,7 @@
 <meta name="twitter:site" content="@odd_essentials">
 <meta name="twitter:title" content="A Practitioner’s Guide to Managing AI Costs">
 <meta name="twitter:description" content="Frontier models for thinking, your own GPU for the work. How local AI models and agent orchestration cut AI costs, and what it means for enterprises.">
-<meta name="twitter:image" content="https://oddessentials.ai/img/og-managing-ai-costs.png">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og/managing-ai-costs.png">
 <meta name="twitter:image:alt" content="A Practitioner’s Guide to Managing AI Costs: annual AI service spend falls 91%, from $2,692 in 2026 to $240 in 2027.">
 
 <link rel="preconnect" href="https://www.googletagmanager.com">
@@ -74,7 +73,7 @@ gtag('config', 'G-P3YPFPDG49');
       ],
       "image": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "url": "https://oddessentials.ai/img/og/managing-ai-costs.png",
         "width": 1200,
         "height": 630
       },
@@ -103,7 +102,7 @@ gtag('config', 'G-P3YPFPDG49');
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-managing-ai-costs.png",
+        "url": "https://oddessentials.ai/img/og/managing-ai-costs.png",
         "width": 1200,
         "height": 630
       },
@@ -113,7 +112,8 @@ gtag('config', 'G-P3YPFPDG49');
     {
       "@type": "Person",
       "@id": "https://oddessentials.ai/#pete-palles",
-      "name": "Pete Palles",
+      "name": "Peter M. Palles",
+      "alternateName": "Pete Palles",
       "url": "https://www.linkedin.com/in/petepalles/",
       "sameAs": [
         "https://www.linkedin.com/in/petepalles/",
@@ -173,132 +173,143 @@ gtag('config', 'G-P3YPFPDG49');
 <link rel="manifest" href="/img/favicons/manifest.json">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-:root{--plane:var(--rentbg);--axis:#c4c6cf;--s1:#257de0;--s2:#f47230;--good:#006c10;--cal-0:#ebedf0;--cal-1:#b6d5f8;--cal-2:#6aabf1;--cal-3:#2370cd;--cal-4:#0e3d7e}
-@media(prefers-color-scheme:dark){:root{--axis:#474a5c;--s1:#338ced;--s2:#e76624;--good:#53c556;--cal-0:#1f2131;--cal-1:#0f4a96;--cal-2:#1b64be;--cal-3:#338ced;--cal-4:#9dc8f7}}
-.dek{font-family:var(--serif);font-size:clamp(19px,2.2vw,23px);line-height:1.4;letter-spacing:-.005em;color:var(--mute);margin:0 0 18px;text-wrap:balance}
-blockquote.prompt{margin:1.6em 0;padding:4px 0 4px 20px;border-left:3px solid var(--link);font-family:var(--serif);font-style:italic;font-size:1.25em;line-height:1.45}
+:root{--plane:#fff;--axis:#c4c6cf;--c1:#257de0;--c2:#f47230;--good:#006c10;--cal-0:#ebedf0;--cal-1:#b6d5f8;--cal-2:#6aabf1;--cal-3:#2370cd;--cal-4:#0e3d7e}
+blockquote.prompt{margin:1.8em 0;padding:4px 0 4px var(--s1);border-left:3px solid var(--ink);font:500 1.3em/1.4 var(--display);letter-spacing:-.015em;color:var(--ink)}
 blockquote.prompt p{margin:0}
-ul.studios{list-style:none;padding:0;margin:0 0 1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
-ul.studios li{margin:0;font:14px/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--plane);border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
-.lever{font-family:var(--serif);font-size:1.35em;font-weight:600;line-height:1.3;letter-spacing:-.01em;margin:1.6em 0 .7em}
-.closer p{font-family:var(--serif);font-size:1.3em;line-height:1.45}
+ul.studios{list-style:none;padding:0;margin:0 0 1.4em;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:var(--s-3)}
+ul.studios li{margin:0;font:var(--t-1)/1.4 ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;background:var(--surface);border-radius:10px;padding:var(--s-2) var(--s-1)}
+.lever{font-family:var(--display);color:var(--ink);font-size:1.4em;font-weight:680;letter-spacing:-.02em;line-height:1.3;letter-spacing:-.01em;margin:1.6em 0 .7em}
+.closer p{font:500 1.35em/1.4 var(--display);letter-spacing:-.015em;color:var(--ink)}
 hr{border:0;border-top:1px solid var(--rule);margin:3em 0 0}
-.refs{font-size:13.5px;line-height:1.55;color:var(--mute)}
-.refs h3{font:600 12px/1.4 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--ink);margin:2em 0 .4em}
+.refs{font-size:var(--t-1);line-height:1.55;color:var(--mute)}
+.refs h3{font:600 var(--t-1)/1.4 var(--sans);letter-spacing:0;color:var(--ink);margin:2em 0 .4em}
 .refs ol{padding-left:2.4em;margin:0;font-variant-numeric:tabular-nums}
 .refs li{margin:.55em 0;overflow-wrap:anywhere}
 .refs a{color:var(--ink)}
 .refs a:hover{color:var(--link)}
 .refs .note{display:block}
 figure.fig{width:min(1000px,100vw - 2*var(--gutter));position:relative;left:50%;transform:translateX(-50%)}
-.fig-card{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:24px 0 8px}
+.fig-card{padding:var(--s2) 0 var(--s-1)}
 figure.fig figcaption{margin-inline:4px}
-.fig-head{padding:0 24px 16px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
-.fig-eyebrow{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);font-weight:600;margin:0 0 4px}
-.fig-title{font:600 clamp(19px,2vw,22px)/1.25 var(--serif);letter-spacing:-.01em;margin:0;text-wrap:balance}
-.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 24px 18px}
-.tile{background:var(--plane);border:1px solid var(--rule);border-radius:10px;padding:14px 16px}
-.tile .label{font-size:12.5px;color:var(--mute);line-height:1.3;margin-bottom:4px}
-.tile .value{font-size:26px;font-weight:650;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
-.tile .sub{font-size:12.5px;color:var(--mute);margin-top:2px}
+.fig-head{padding:0 var(--s1) var(--s-1);display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-1);flex-wrap:wrap}
+.fig-eyebrow{font-size:var(--t-1);color:var(--mute);font-weight:550;margin:0 0 var(--s-4)}
+.fig-title{font:650 clamp(19px,2.1vw,23px)/1.25 var(--display);letter-spacing:-.02em;color:var(--ink);margin:0;text-wrap:balance}
+.key{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:var(--s-4)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s-2);padding:0 var(--s1) var(--s0)}
+.tile{background:#fff;border-radius:14px;padding:var(--s-1) var(--s0)}
+.tile .label{font-size:var(--t-1);color:var(--mute);line-height:1.3;margin-bottom:4px}
+.tile .value{font-family:var(--display);color:var(--ink);font-size:var(--t2);font-weight:680;letter-spacing:-.025em;line-height:1.15;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.tile .sub{font-size:var(--t-1);color:var(--mute);margin-top:2px}
 .tile.hero .value{color:var(--good)}
-.fig table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
-.fig thead th{font-size:12px;font-weight:600;color:var(--mute);text-align:left;letter-spacing:.07em;text-transform:uppercase;padding:8px 12px;border-bottom:1px solid var(--axis)}
+.fig table{width:100%;border-collapse:collapse;font-size:var(--t-1);line-height:1.45}
+.fig thead th{font-size:var(--t-1);font-weight:600;color:var(--mute);text-align:left;letter-spacing:0;padding:var(--s-3) var(--s-2);border-bottom:1px solid var(--axis)}
 .fig thead th.num{text-align:right}
-.fig th:first-child,.fig td:first-child{padding-left:24px}
-.fig th:last-child,.fig td:last-child{padding-right:24px}
+.fig th:first-child,.fig td:first-child{padding-left:var(--s1)}
+.fig th:last-child,.fig td:last-child{padding-right:var(--s1)}
 .fig tbody tr{border-bottom:1px solid var(--rule);outline:none}
 .fig tbody tr:last-child{border-bottom:0}
-#rows tr:hover,#rows tr:focus-within{background:var(--ownbg)}
-.fig td{padding:10px 12px;vertical-align:middle}
+#rows tr:hover,#rows tr:focus-within{background:#fff}
+.fig td{padding:var(--s-2) var(--s-2);vertical-align:middle}
 .svc{font-weight:650;white-space:nowrap}
-.desc{color:var(--mute);font-size:13.5px}
+.desc{color:var(--mute);font-size:var(--t-1)}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .v{font-weight:600}
-.per{display:block;font-weight:400;font-size:12px;color:var(--mute)}
+.per{display:block;font-weight:400;font-size:var(--t-2);color:var(--mute)}
 .dropped{color:var(--mute);font-weight:400}
-.tag{display:inline-block;margin-top:5px;font-size:11.5px;font-weight:600;line-height:1.5;color:var(--bg);background:var(--ink);border-radius:999px;padding:1px 9px;white-space:nowrap;letter-spacing:.01em}
+.tag{display:inline-block;margin-top:5px;font-size:var(--t-2);font-weight:600;line-height:1.5;color:var(--bg);background:var(--ink);border-radius:999px;padding:1px var(--s-3);white-space:nowrap;letter-spacing:.01em}
 .bars{width:30%;min-width:160px}
 .track{display:flex;flex-direction:column;gap:3px}
 .bar{height:9px;border-radius:0 4px 4px 0;min-width:2px}
-.b26{background:var(--s1)}
-.b27{background:var(--s2)}
-.fig tfoot td{border-top:1px solid var(--axis);padding-top:12px;padding-bottom:12px;font-weight:650}
-.heat-wrap{overflow-x:auto;padding:0 24px 6px;scrollbar-width:thin}
-table.heat{min-width:860px;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:12px}
+.b26{background:var(--c1)}
+.b27{background:var(--c2)}
+.fig tfoot td{border-top:1px solid var(--axis);padding-top:var(--s-2);padding-bottom:var(--s-2);font-weight:650}
+.heat-wrap{overflow-x:auto;padding:0 var(--s1) var(--s-4);scrollbar-width:thin}
+table.heat{min-width:860px;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-size:var(--t-2)}
 table.heat thead th.svc-h{width:124px}
-table.heat thead th.tot-h{width:84px;text-align:left;padding-left:8px}
-table.heat thead th{border-bottom:0;padding:4px 2px 6px;text-align:center;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+table.heat thead th.tot-h{width:84px;text-align:left;padding-left:var(--s-3)}
+table.heat thead th{border-bottom:0;padding:4px 2px var(--s-4);text-align:center;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
 table.heat thead th small{display:block;font-weight:400;color:var(--mute);min-height:1.2em}
 table.heat th:first-child,table.heat td:first-child{padding-left:0}
 table.heat th:last-child,table.heat td:last-child{padding-right:0}
 table.heat tbody tr{border-bottom:0}
-table.heat tbody th{text-align:left;font-weight:600;white-space:nowrap;padding:0 8px 0 0;font-size:13px}
-table.heat td.cell{text-align:center;font-variant-numeric:tabular-nums;padding:7px 1px;border-radius:4px;min-width:30px;color:var(--ink)}
+table.heat tbody th{text-align:left;font-weight:600;white-space:nowrap;padding:0 var(--s-3) 0 0;font-size:var(--t-1)}
+table.heat td.cell{text-align:center;font-variant-numeric:tabular-nums;padding:var(--s-4) 1px;border-radius:4px;min-width:30px;color:var(--ink)}
 table.heat td.cell.zero{color:var(--axis)}
 table.heat td.cell.dark{color:#fff}
 table.heat td.launch-edge,table.heat th.launch-edge{border-left:1.5px dashed var(--mute)}
 table.heat thead th.launch-edge small{color:var(--ink);font-weight:600;text-align:left;padding-left:4px}
-table.heat td.tot{white-space:nowrap;padding-left:8px;font-variant-numeric:tabular-nums}
-table.heat td.tot i{display:inline-block;height:9px;border-radius:0 4px 4px 0;background:var(--s1);vertical-align:middle;margin-right:6px}
+table.heat td.tot{white-space:nowrap;padding-left:var(--s-3);font-variant-numeric:tabular-nums}
+table.heat td.tot i{display:inline-block;height:9px;border-radius:0 4px 4px 0;background:var(--c1);vertical-align:middle;margin-right:var(--s-4)}
 table.heat td.tot b{font-weight:600}
-table.heat tfoot th,table.heat tfoot td{border-top:1px solid var(--axis);padding-top:8px;font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
+table.heat tfoot th,table.heat tfoot td{border-top:1px solid var(--axis);padding-top:var(--s-3);font-weight:650;text-align:center;font-variant-numeric:tabular-nums}
 table.heat tfoot th{text-align:left}
 table.heat tfoot td.tot{text-align:left}
-.heat-key,.launch-key{display:inline-flex;align-items:center;gap:6px}
-.heat-key i{width:72px;height:9px;border-radius:3px;background:linear-gradient(90deg,color-mix(in oklab,var(--s1) 12%,var(--surface)),var(--s1))}
+.heat-key,.launch-key{display:inline-flex;align-items:center;gap:var(--s-4)}
+.heat-key i{width:72px;height:9px;border-radius:3px;background:linear-gradient(90deg,color-mix(in oklab,var(--c1) 12%,var(--surface)),var(--c1))}
 .launch-key i{width:0;height:12px;border-left:1.5px dashed var(--mute)}
-.seg{display:inline-flex;border:1px solid var(--rule);border-radius:9px;padding:2px;background:var(--plane)}
-.seg button{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:0;border-radius:7px;padding:6px 12px;cursor:pointer}
-.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.12)}
-.view-legend{display:flex;gap:18px;font-size:13px;color:var(--mute);padding:0 24px 14px;flex-wrap:wrap}
+.seg{display:inline-flex;border-radius:999px;padding:3px;background:#e8e8ed}
+.seg button{font:inherit;font-size:var(--t-1);color:var(--mute);background:transparent;border:0;border-radius:999px;padding:var(--s-4) var(--s-1);cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.view-legend{display:flex;gap:var(--s0);font-size:var(--t-1);color:var(--mute);padding:0 var(--s1) var(--s-1);flex-wrap:wrap}
 .view[hidden],.cap[hidden]{display:none}
 table.models td,table.models th{vertical-align:top}
-table.models td{padding-top:7px;padding-bottom:7px;font-size:14px}
+table.models td{padding-top:var(--s-4);padding-bottom:var(--s-4);font-size:var(--t-1)}
 table.models td.model{font-weight:600;white-space:nowrap;width:34%}
-table.models code{font-size:13px;background:none;border:0;padding:0}
+table.models code{font-size:var(--t-1);background:none;border:0;padding:0}
 table.models td.what{color:var(--mute)}
-table.models tr.group th{text-align:left;padding:18px 24px 8px;font-size:12px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--ink);border-bottom:1px solid var(--axis);background:var(--surface)}
+table.models tr.group th{text-align:left;padding:var(--s1) var(--s1) var(--s-3);font-size:var(--t-1);font-weight:650;letter-spacing:0;color:var(--ink);border-bottom:1px solid var(--axis);background:var(--surface)}
 table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0}
-.cal-wrap{overflow-x:auto;padding:0 24px 4px;scrollbar-width:thin}
-.cal{display:grid;grid-template-columns:30px 1fr;column-gap:6px;min-width:760px}
-.cal-months{grid-column:2;position:relative;height:18px;font-size:11.5px;color:var(--mute)}
+.cal-wrap{overflow-x:auto;padding:0 var(--s1) 4px;scrollbar-width:thin}
+.cal{display:grid;grid-template-columns:30px 1fr;column-gap:var(--s-4);min-width:760px}
+.cal-months{grid-column:2;position:relative;height:18px;font-size:var(--t-2);color:var(--mute)}
 .cal-months span{position:absolute;top:0;white-space:nowrap}
-.cal-days{display:grid;grid-template-rows:repeat(7,1fr);row-gap:3px;font-size:11px;color:var(--mute)}
+.cal-days{display:grid;grid-template-rows:repeat(7,1fr);row-gap:3px;font-size:var(--t-2);color:var(--mute)}
 .cal-days span{line-height:12px;height:12px}
 .cal-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);grid-auto-columns:12px;gap:3px;justify-content:space-between}
 .cal-grid i{display:block;width:12px;height:12px;border-radius:3px;background:var(--cal-0)}
 .cal-grid i.l1{background:var(--cal-1)}.cal-grid i.l2{background:var(--cal-2)}.cal-grid i.l3{background:var(--cal-3)}.cal-grid i.l4{background:var(--cal-4)}
 .cal-grid i.out{background:transparent}
-.cal-grid i.launch{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--s2)}
-.cal-foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);padding:12px 24px 4px}
+.cal-grid i.launch{box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--c2)}
+.cal-foot{display:flex;justify-content:space-between;gap:var(--s-1);flex-wrap:wrap;font-size:var(--t-1);color:var(--mute);padding:var(--s-2) var(--s1) 4px}
 .cal-scale{display:inline-flex;align-items:center;gap:3px}
 .cal-scale i{width:12px;height:12px;border-radius:3px;display:inline-block}
-.cal-launch-key{display:inline-flex;align-items:center;gap:8px}
-.cal-launch-key i{width:10px;height:10px;border-radius:3px;background:var(--cal-2);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--s2)}
-.stats.three{padding-top:18px}
-#tip{position:fixed;pointer-events:none;z-index:10;opacity:0;transition:opacity .12s;background:var(--bg);color:var(--ink);border:1px solid var(--rule);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.14);padding:10px 12px;font-size:13px;min-width:200px;line-height:1.5}
+.cal-launch-key{display:inline-flex;align-items:center;gap:var(--s-3)}
+.cal-launch-key i{width:10px;height:10px;border-radius:3px;background:var(--cal-2);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--c2)}
+.stats.three{padding-top:var(--s0)}
+#tip{position:fixed;pointer-events:none;z-index:10;opacity:0;transition:opacity .12s;background:#fff;color:var(--ink);border:0;border-radius:12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 12px 32px rgba(0,0,0,.12);padding:var(--s-2) var(--s-2);font-size:var(--t-1);min-width:200px;line-height:1.5}
 #tip.on{opacity:1}
 #tip .t{font-weight:650;margin-bottom:4px}
-#tip .r{display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+#tip .r{display:flex;justify-content:space-between;gap:var(--s-1);font-variant-numeric:tabular-nums}
 #tip .r span:first-child{color:var(--mute)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.desc-col,td.desc{display:none}table.models td.model{white-space:normal}.fig-head,.view-legend,.cal-foot,.stats{padding-inline:16px}.cal-wrap,.heat-wrap{padding-inline:16px}.fig th:first-child,.fig td:first-child{padding-left:16px}.fig th:last-child,.fig td:last-child{padding-right:16px}table.models tr.group th{padding-inline:16px}.bars{width:auto;min-width:48px}.svc{white-space:normal}#rows td,.fig tfoot td,.fig thead th{padding-inline:6px}}
+@media(max-width:720px){.stats{grid-template-columns:1fr 1fr}.desc-col,td.desc{display:none}table.models td.model{white-space:normal}.fig-head,.view-legend,.cal-foot,.stats{padding-inline:var(--s-1)}.cal-wrap,.heat-wrap{padding-inline:var(--s-1)}.fig th:first-child,.fig td:first-child{padding-left:var(--s-1)}.fig th:last-child,.fig td:last-child{padding-right:var(--s-1)}table.models tr.group th{padding-inline:var(--s-1)}.bars{width:auto;min-width:48px}.svc{white-space:normal}#rows td,.fig tfoot td,.fig thead th{padding-inline:var(--s-4)}}
 @media(max-width:400px){.view[data-view="year"] table tr>:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 @media print{figure.fig{width:100%;left:0;transform:none;break-inside:avoid}.seg,#tip{display:none}}
+.video{aspect-ratio:16/9;margin:0 0 clamp(var(--s2),4vw,var(--s4));border-radius:20px;overflow:hidden;background:#000}
+.video a{display:block;position:relative;height:100%}
+.video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.video img{transform:scale(1.012);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s}
+.video a:hover img{transform:scale(1.03);opacity:.92}
+.play{position:absolute;right:20px;bottom:20px;width:64px;height:64px;display:grid;place-items:center;border-radius:50%;background:rgba(11,11,12,.72);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.28);transition:transform .2s,background-color .2s}
+.play svg{margin-left:3px}
+.video a:hover .play{transform:scale(1.06);background:rgba(11,11,12,.92)}
+.play{right:14px;bottom:14px;width:52px;height:52px}.play svg{width:22px;height:22px}}
+@media(max-width:720px){.play{right:14px;bottom:14px;width:52px;height:52px}.play svg{width:22px;height:22px}}
+@media(prefers-reduced-motion:reduce){.video img,.play{transition:none}}
+@media print{.video{display:none}}
 </style>
 </head>
 <body>
-<header class="site"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>Odd Essentials</a></header>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="Odd Essentials home"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Primary"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a class="cta" href="/advisory/#contact">Contact</a></nav></div></header>
 <main>
 <article>
 <header class="head">
 <h1>A Practitioner’s Guide to Managing AI Costs</h1>
 <p class="dek">How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</p>
-<p class="dateline"><time datetime="2026-12-12">December 2026</time> · Pete Palles</p>
+<p class="byline"><b>Peter M. Palles</b><time datetime="2026-12-12">December 2026</time></p>
 </header>
+<div class="video"><a href="https://www.youtube.com/watch?v=k8lUyg9uGcs" target="_blank" rel="noopener noreferrer" data-yt="k8lUyg9uGcs" aria-label="Play video"><img src="https://i.ytimg.com/vi/k8lUyg9uGcs/maxresdefault.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high"><span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path fill="currentColor" d="M8 5.14v13.72a1 1 0 0 0 1.5.86l11.5-6.86a1 1 0 0 0 0-1.72L9.5 4.28A1 1 0 0 0 8 5.14z"/></svg></span></a></div>
 
   <figure class="fig" aria-labelledby="fig1-cal-title">
     <div class="fig-card">
@@ -385,13 +396,13 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 
       <div class="view" data-view="year">
         <div class="view-legend" aria-hidden="true">
-          <span><span class="key" style="background:var(--s1)"></span>2026</span>
-          <span><span class="key" style="background:var(--s2)"></span>2027 (annualized)</span>
+          <span><span class="key" style="background:var(--c1)"></span>2026</span>
+          <span><span class="key" style="background:var(--c2)"></span>2027 (annualized)</span>
         </div>
         <div class="stats">
           <div class="tile hero"><div class="label">Change in annual spend</div><div class="value" id="pct">−91%</div><div class="sub">2026 vs. 2027</div></div>
-          <div class="tile"><div class="label"><span class="key" style="background:var(--s1)"></span>2026</div><div class="value" id="t26">$2,692</div><div class="sub" id="n26">13 services</div></div>
-          <div class="tile"><div class="label"><span class="key" style="background:var(--s2)"></span>2027</div><div class="value" id="t27">$240</div><div class="sub" id="t27m">$20 a month</div></div>
+          <div class="tile"><div class="label"><span class="key" style="background:var(--c1)"></span>2026</div><div class="value" id="t26">$2,692</div><div class="sub" id="n26">13 services</div></div>
+          <div class="tile"><div class="label"><span class="key" style="background:var(--c2)"></span>2027</div><div class="value" id="t27">$240</div><div class="sub" id="t27m">$20 a month</div></div>
           <div class="tile"><div class="label">Services kept</div><div class="value" id="kept">1 of 13</div><div class="sub" id="dropped">12 replaced or dropped</div></div>
         </div>
         <table>
@@ -418,19 +429,19 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
         </div>
         <div class="heat-wrap"><table class="heat" id="heat">
 <thead><tr><th scope="col" class="svc-h"><span class="sr-only">Service</span></th><th scope="col"><small>2025</small>Nov</th><th scope="col"><small></small>Dec</th><th scope="col"><small>2026</small>Jan</th><th scope="col"><small></small>Feb</th><th scope="col"><small></small>Mar</th><th scope="col"><small></small>Apr</th><th scope="col"><small></small>May</th><th scope="col"><small></small>Jun</th><th scope="col"><small></small>Jul</th><th scope="col"><small></small>Aug</th><th scope="col"><small></small>Sep</th><th scope="col" class="launch-edge"><small>Live</small>Oct</th><th scope="col"><small></small>Nov</th><th scope="col"><small></small>Dec</th><th scope="col"><small>2027</small>Jan</th><th scope="col" class="tot-h">Total</th></tr></thead>
-<tbody><tr><th scope="row">OpenAI</th><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, Nov 2025: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 39%, var(--surface))" title="OpenAI, Dec 2025: $84.80">$85</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 49%, var(--surface))" title="OpenAI, Jan 2026: $116.60">$117</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, Feb 2026: $21.20">$21</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 80%, var(--surface))" title="OpenAI, Mar 2026: $212.22">$212</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 85%, var(--surface))" title="OpenAI, Apr 2026: $228.19">$228</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="OpenAI, May 2026: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 53%, var(--surface))" title="OpenAI, Jun 2026: $127.20">$127</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 53%, var(--surface))" title="OpenAI, Jul 2026: $127.20">$127</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 70%, var(--surface))" title="OpenAI, Aug 2026: $180.20">$180</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 75%, var(--surface))" title="OpenAI, Sep 2026: $196.98">$197</td><td class="cell dark launch-edge" style="background:color-mix(in oklab, var(--s1) 62%, var(--surface))" title="OpenAI, Oct 2026: $156.55">$157</td><td class="cell dark" style="background:color-mix(in oklab, var(--s1) 60%, var(--surface))" title="OpenAI, Nov 2026: $150.00">$150</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="OpenAI, Dec 2026: $20.00">$20</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="OpenAI, Jan 2027: $20.00">$20</td><td class="tot"><i style="width:30.0px"></i><b>$1,684</b></td></tr>
-<tr><th scope="row">Runway</th><td class="cell zero" title="Runway, Nov 2025: $0.00">–</td><td class="cell zero" title="Runway, Dec 2025: $0.00">–</td><td class="cell zero" title="Runway, Jan 2026: $0.00">–</td><td class="cell zero" title="Runway, Feb 2026: $0.00">–</td><td class="cell zero" title="Runway, Mar 2026: $0.00">–</td><td class="cell zero" title="Runway, Apr 2026: $0.00">–</td><td class="cell zero" title="Runway, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 24%, var(--surface))" title="Runway, Jun 2026: $37.10">$37</td><td class="cell zero" title="Runway, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="Runway, Aug 2026: $100.70">$101</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="Runway, Sep 2026: $100.70">$101</td><td class="cell zero launch-edge" title="Runway, Oct 2026: $0.00">–</td><td class="cell zero" title="Runway, Nov 2026: $0.00">–</td><td class="cell zero" title="Runway, Dec 2026: $0.00">–</td><td class="cell zero" title="Runway, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.2px"></i><b>$239</b></td></tr>
-<tr><th scope="row">xAI</th><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="xAI, Nov 2025: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 23%, var(--surface))" title="xAI, Dec 2025: $35.00">$35</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="xAI, Jan 2026: $50.00">$50</td><td class="cell zero" title="xAI, Feb 2026: $0.00">–</td><td class="cell zero" title="xAI, Mar 2026: $0.00">–</td><td class="cell zero" title="xAI, Apr 2026: $0.00">–</td><td class="cell zero" title="xAI, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 44%, var(--surface))" title="xAI, Jun 2026: $98.99">$99</td><td class="cell zero" title="xAI, Jul 2026: $0.00">–</td><td class="cell zero" title="xAI, Aug 2026: $0.00">–</td><td class="cell zero" title="xAI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="xAI, Oct 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="xAI, Nov 2026: $15.90">$16</td><td class="cell zero" title="xAI, Dec 2026: $0.00">–</td><td class="cell zero" title="xAI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.1px"></i><b>$230</b></td></tr>
-<tr><th scope="row">Hedra</th><td class="cell zero" title="Hedra, Nov 2025: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2025: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2026: $0.00">–</td><td class="cell zero" title="Hedra, Feb 2026: $0.00">–</td><td class="cell zero" title="Hedra, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Apr 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, May 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Jun 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Jul 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 22%, var(--surface))" title="Hedra, Aug 2026: $31.80">$32</td><td class="cell zero" title="Hedra, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Hedra, Oct 2026: $0.00">–</td><td class="cell zero" title="Hedra, Nov 2026: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2026: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.8px"></i><b>$155</b></td></tr>
-<tr><th scope="row">ElevenLabs</th><td class="cell zero" title="ElevenLabs, Nov 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Feb 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 16%, var(--surface))" title="ElevenLabs, Apr 2026: $11.66">$12</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, May 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Jun 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Jul 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="ElevenLabs, Aug 2026: $23.32">$23</td><td class="cell zero" title="ElevenLabs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="ElevenLabs, Oct 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Nov 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$105</b></td></tr>
-<tr><th scope="row">Suno</th><td class="cell zero" title="Suno, Nov 2025: $0.00">–</td><td class="cell zero" title="Suno, Dec 2025: $0.00">–</td><td class="cell zero" title="Suno, Jan 2026: $0.00">–</td><td class="cell zero" title="Suno, Feb 2026: $0.00">–</td><td class="cell zero" title="Suno, Mar 2026: $0.00">–</td><td class="cell zero" title="Suno, Apr 2026: $0.00">–</td><td class="cell zero" title="Suno, May 2026: $0.00">–</td><td class="cell zero" title="Suno, Jun 2026: $0.00">–</td><td class="cell zero" title="Suno, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 43%, var(--surface))" title="Suno, Aug 2026: $96.00">$96</td><td class="cell zero" title="Suno, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Suno, Oct 2026: $0.00">–</td><td class="cell zero" title="Suno, Nov 2026: $0.00">–</td><td class="cell zero" title="Suno, Dec 2026: $0.00">–</td><td class="cell zero" title="Suno, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$96</b></td></tr>
-<tr><th scope="row">fal</th><td class="cell zero" title="fal, Nov 2025: $0.00">–</td><td class="cell zero" title="fal, Dec 2025: $0.00">–</td><td class="cell zero" title="fal, Jan 2026: $0.00">–</td><td class="cell zero" title="fal, Feb 2026: $0.00">–</td><td class="cell zero" title="fal, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="fal, Apr 2026: $21.20">$21</td><td class="cell zero" title="fal, May 2026: $0.00">–</td><td class="cell zero" title="fal, Jun 2026: $0.00">–</td><td class="cell zero" title="fal, Jul 2026: $0.00">–</td><td class="cell zero" title="fal, Aug 2026: $0.00">–</td><td class="cell zero" title="fal, Sep 2026: $0.00">–</td><td class="cell launch-edge" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="fal, Oct 2026: $50.00">$50</td><td class="cell zero" title="fal, Nov 2026: $0.00">–</td><td class="cell zero" title="fal, Dec 2026: $0.00">–</td><td class="cell zero" title="fal, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$71</b></td></tr>
-<tr><th scope="row">Martian</th><td class="cell zero" title="Martian, Nov 2025: $0.00">–</td><td class="cell zero" title="Martian, Dec 2025: $0.00">–</td><td class="cell zero" title="Martian, Jan 2026: $0.00">–</td><td class="cell zero" title="Martian, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 28%, var(--surface))" title="Martian, Mar 2026: $50.00">$50</td><td class="cell zero" title="Martian, Apr 2026: $0.00">–</td><td class="cell zero" title="Martian, May 2026: $0.00">–</td><td class="cell zero" title="Martian, Jun 2026: $0.00">–</td><td class="cell zero" title="Martian, Jul 2026: $0.00">–</td><td class="cell zero" title="Martian, Aug 2026: $0.00">–</td><td class="cell zero" title="Martian, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Martian, Oct 2026: $0.00">–</td><td class="cell zero" title="Martian, Nov 2026: $0.00">–</td><td class="cell zero" title="Martian, Dec 2026: $0.00">–</td><td class="cell zero" title="Martian, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$50</b></td></tr>
-<tr><th scope="row">EditGPT</th><td class="cell zero" title="EditGPT, Nov 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Feb 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Mar 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Apr 2026: $0.00">–</td><td class="cell zero" title="EditGPT, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="EditGPT, Jun 2026: $15.00">$15</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 17%, var(--surface))" title="EditGPT, Jul 2026: $15.00">$15</td><td class="cell zero" title="EditGPT, Aug 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="EditGPT, Oct 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Nov 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$30</b></td></tr>
-<tr><th scope="row">Ideogram</th><td class="cell zero" title="Ideogram, Nov 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 19%, var(--surface))" title="Ideogram, Mar 2026: $21.20">$21</td><td class="cell zero" title="Ideogram, Apr 2026: $0.00">–</td><td class="cell zero" title="Ideogram, May 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jun 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jul 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Aug 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Ideogram, Oct 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Nov 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$21</b></td></tr>
-<tr><th scope="row">Black Forest Labs</th><td class="cell zero" title="Black Forest Labs, Nov 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Feb 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="Black Forest Labs, Apr 2026: $20.00">$20</td><td class="cell zero" title="Black Forest Labs, May 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jun 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jul 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Aug 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Black Forest Labs, Oct 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Nov 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
-<tr><th scope="row">Together AI</th><td class="cell zero" title="Together AI, Nov 2025: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2025: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2026: $0.00">–</td><td class="cell zero" title="Together AI, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 18%, var(--surface))" title="Together AI, Mar 2026: $20.00">$20</td><td class="cell zero" title="Together AI, Apr 2026: $0.00">–</td><td class="cell zero" title="Together AI, May 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jun 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jul 2026: $0.00">–</td><td class="cell zero" title="Together AI, Aug 2026: $0.00">–</td><td class="cell zero" title="Together AI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Together AI, Oct 2026: $0.00">–</td><td class="cell zero" title="Together AI, Nov 2026: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
-<tr><th scope="row">Perplexity</th><td class="cell zero" title="Perplexity, Nov 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--s1) 15%, var(--surface))" title="Perplexity, Mar 2026: $10.60">$11</td><td class="cell zero" title="Perplexity, Apr 2026: $0.00">–</td><td class="cell zero" title="Perplexity, May 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jun 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jul 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Aug 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Perplexity, Oct 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Nov 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$11</b></td></tr></tbody>
+<tbody><tr><th scope="row">OpenAI</th><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="OpenAI, Nov 2025: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 39%, var(--surface))" title="OpenAI, Dec 2025: $84.80">$85</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 49%, var(--surface))" title="OpenAI, Jan 2026: $116.60">$117</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="OpenAI, Feb 2026: $21.20">$21</td><td class="cell dark" style="background:color-mix(in oklab, var(--c1) 80%, var(--surface))" title="OpenAI, Mar 2026: $212.22">$212</td><td class="cell dark" style="background:color-mix(in oklab, var(--c1) 85%, var(--surface))" title="OpenAI, Apr 2026: $228.19">$228</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="OpenAI, May 2026: $21.20">$21</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 53%, var(--surface))" title="OpenAI, Jun 2026: $127.20">$127</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 53%, var(--surface))" title="OpenAI, Jul 2026: $127.20">$127</td><td class="cell dark" style="background:color-mix(in oklab, var(--c1) 70%, var(--surface))" title="OpenAI, Aug 2026: $180.20">$180</td><td class="cell dark" style="background:color-mix(in oklab, var(--c1) 75%, var(--surface))" title="OpenAI, Sep 2026: $196.98">$197</td><td class="cell dark launch-edge" style="background:color-mix(in oklab, var(--c1) 62%, var(--surface))" title="OpenAI, Oct 2026: $156.55">$157</td><td class="cell dark" style="background:color-mix(in oklab, var(--c1) 60%, var(--surface))" title="OpenAI, Nov 2026: $150.00">$150</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 18%, var(--surface))" title="OpenAI, Dec 2026: $20.00">$20</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 18%, var(--surface))" title="OpenAI, Jan 2027: $20.00">$20</td><td class="tot"><i style="width:30.0px"></i><b>$1,684</b></td></tr>
+<tr><th scope="row">Runway</th><td class="cell zero" title="Runway, Nov 2025: $0.00">–</td><td class="cell zero" title="Runway, Dec 2025: $0.00">–</td><td class="cell zero" title="Runway, Jan 2026: $0.00">–</td><td class="cell zero" title="Runway, Feb 2026: $0.00">–</td><td class="cell zero" title="Runway, Mar 2026: $0.00">–</td><td class="cell zero" title="Runway, Apr 2026: $0.00">–</td><td class="cell zero" title="Runway, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 24%, var(--surface))" title="Runway, Jun 2026: $37.10">$37</td><td class="cell zero" title="Runway, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 44%, var(--surface))" title="Runway, Aug 2026: $100.70">$101</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 44%, var(--surface))" title="Runway, Sep 2026: $100.70">$101</td><td class="cell zero launch-edge" title="Runway, Oct 2026: $0.00">–</td><td class="cell zero" title="Runway, Nov 2026: $0.00">–</td><td class="cell zero" title="Runway, Dec 2026: $0.00">–</td><td class="cell zero" title="Runway, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.2px"></i><b>$239</b></td></tr>
+<tr><th scope="row">xAI</th><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="xAI, Nov 2025: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 23%, var(--surface))" title="xAI, Dec 2025: $35.00">$35</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 28%, var(--surface))" title="xAI, Jan 2026: $50.00">$50</td><td class="cell zero" title="xAI, Feb 2026: $0.00">–</td><td class="cell zero" title="xAI, Mar 2026: $0.00">–</td><td class="cell zero" title="xAI, Apr 2026: $0.00">–</td><td class="cell zero" title="xAI, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 44%, var(--surface))" title="xAI, Jun 2026: $98.99">$99</td><td class="cell zero" title="xAI, Jul 2026: $0.00">–</td><td class="cell zero" title="xAI, Aug 2026: $0.00">–</td><td class="cell zero" title="xAI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="xAI, Oct 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 17%, var(--surface))" title="xAI, Nov 2026: $15.90">$16</td><td class="cell zero" title="xAI, Dec 2026: $0.00">–</td><td class="cell zero" title="xAI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:4.1px"></i><b>$230</b></td></tr>
+<tr><th scope="row">Hedra</th><td class="cell zero" title="Hedra, Nov 2025: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2025: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2026: $0.00">–</td><td class="cell zero" title="Hedra, Feb 2026: $0.00">–</td><td class="cell zero" title="Hedra, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="Hedra, Apr 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="Hedra, May 2026: $30.00">$30</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="Hedra, Jun 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="Hedra, Jul 2026: $31.80">$32</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 22%, var(--surface))" title="Hedra, Aug 2026: $31.80">$32</td><td class="cell zero" title="Hedra, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Hedra, Oct 2026: $0.00">–</td><td class="cell zero" title="Hedra, Nov 2026: $0.00">–</td><td class="cell zero" title="Hedra, Dec 2026: $0.00">–</td><td class="cell zero" title="Hedra, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.8px"></i><b>$155</b></td></tr>
+<tr><th scope="row">ElevenLabs</th><td class="cell zero" title="ElevenLabs, Nov 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2025: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Feb 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 16%, var(--surface))" title="ElevenLabs, Apr 2026: $11.66">$12</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="ElevenLabs, May 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="ElevenLabs, Jun 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="ElevenLabs, Jul 2026: $23.32">$23</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="ElevenLabs, Aug 2026: $23.32">$23</td><td class="cell zero" title="ElevenLabs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="ElevenLabs, Oct 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Nov 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Dec 2026: $0.00">–</td><td class="cell zero" title="ElevenLabs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$105</b></td></tr>
+<tr><th scope="row">Suno</th><td class="cell zero" title="Suno, Nov 2025: $0.00">–</td><td class="cell zero" title="Suno, Dec 2025: $0.00">–</td><td class="cell zero" title="Suno, Jan 2026: $0.00">–</td><td class="cell zero" title="Suno, Feb 2026: $0.00">–</td><td class="cell zero" title="Suno, Mar 2026: $0.00">–</td><td class="cell zero" title="Suno, Apr 2026: $0.00">–</td><td class="cell zero" title="Suno, May 2026: $0.00">–</td><td class="cell zero" title="Suno, Jun 2026: $0.00">–</td><td class="cell zero" title="Suno, Jul 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 43%, var(--surface))" title="Suno, Aug 2026: $96.00">$96</td><td class="cell zero" title="Suno, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Suno, Oct 2026: $0.00">–</td><td class="cell zero" title="Suno, Nov 2026: $0.00">–</td><td class="cell zero" title="Suno, Dec 2026: $0.00">–</td><td class="cell zero" title="Suno, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$96</b></td></tr>
+<tr><th scope="row">fal</th><td class="cell zero" title="fal, Nov 2025: $0.00">–</td><td class="cell zero" title="fal, Dec 2025: $0.00">–</td><td class="cell zero" title="fal, Jan 2026: $0.00">–</td><td class="cell zero" title="fal, Feb 2026: $0.00">–</td><td class="cell zero" title="fal, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="fal, Apr 2026: $21.20">$21</td><td class="cell zero" title="fal, May 2026: $0.00">–</td><td class="cell zero" title="fal, Jun 2026: $0.00">–</td><td class="cell zero" title="fal, Jul 2026: $0.00">–</td><td class="cell zero" title="fal, Aug 2026: $0.00">–</td><td class="cell zero" title="fal, Sep 2026: $0.00">–</td><td class="cell launch-edge" style="background:color-mix(in oklab, var(--c1) 28%, var(--surface))" title="fal, Oct 2026: $50.00">$50</td><td class="cell zero" title="fal, Nov 2026: $0.00">–</td><td class="cell zero" title="fal, Dec 2026: $0.00">–</td><td class="cell zero" title="fal, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$71</b></td></tr>
+<tr><th scope="row">Martian</th><td class="cell zero" title="Martian, Nov 2025: $0.00">–</td><td class="cell zero" title="Martian, Dec 2025: $0.00">–</td><td class="cell zero" title="Martian, Jan 2026: $0.00">–</td><td class="cell zero" title="Martian, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 28%, var(--surface))" title="Martian, Mar 2026: $50.00">$50</td><td class="cell zero" title="Martian, Apr 2026: $0.00">–</td><td class="cell zero" title="Martian, May 2026: $0.00">–</td><td class="cell zero" title="Martian, Jun 2026: $0.00">–</td><td class="cell zero" title="Martian, Jul 2026: $0.00">–</td><td class="cell zero" title="Martian, Aug 2026: $0.00">–</td><td class="cell zero" title="Martian, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Martian, Oct 2026: $0.00">–</td><td class="cell zero" title="Martian, Nov 2026: $0.00">–</td><td class="cell zero" title="Martian, Dec 2026: $0.00">–</td><td class="cell zero" title="Martian, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$50</b></td></tr>
+<tr><th scope="row">EditGPT</th><td class="cell zero" title="EditGPT, Nov 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2025: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Feb 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Mar 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Apr 2026: $0.00">–</td><td class="cell zero" title="EditGPT, May 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 17%, var(--surface))" title="EditGPT, Jun 2026: $15.00">$15</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 17%, var(--surface))" title="EditGPT, Jul 2026: $15.00">$15</td><td class="cell zero" title="EditGPT, Aug 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="EditGPT, Oct 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Nov 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Dec 2026: $0.00">–</td><td class="cell zero" title="EditGPT, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$30</b></td></tr>
+<tr><th scope="row">Ideogram</th><td class="cell zero" title="Ideogram, Nov 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2025: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 19%, var(--surface))" title="Ideogram, Mar 2026: $21.20">$21</td><td class="cell zero" title="Ideogram, Apr 2026: $0.00">–</td><td class="cell zero" title="Ideogram, May 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jun 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jul 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Aug 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Ideogram, Oct 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Nov 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Dec 2026: $0.00">–</td><td class="cell zero" title="Ideogram, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$21</b></td></tr>
+<tr><th scope="row">Black Forest Labs</th><td class="cell zero" title="Black Forest Labs, Nov 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2025: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Feb 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Mar 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 18%, var(--surface))" title="Black Forest Labs, Apr 2026: $20.00">$20</td><td class="cell zero" title="Black Forest Labs, May 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jun 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jul 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Aug 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Black Forest Labs, Oct 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Nov 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Dec 2026: $0.00">–</td><td class="cell zero" title="Black Forest Labs, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
+<tr><th scope="row">Together AI</th><td class="cell zero" title="Together AI, Nov 2025: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2025: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2026: $0.00">–</td><td class="cell zero" title="Together AI, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 18%, var(--surface))" title="Together AI, Mar 2026: $20.00">$20</td><td class="cell zero" title="Together AI, Apr 2026: $0.00">–</td><td class="cell zero" title="Together AI, May 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jun 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jul 2026: $0.00">–</td><td class="cell zero" title="Together AI, Aug 2026: $0.00">–</td><td class="cell zero" title="Together AI, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Together AI, Oct 2026: $0.00">–</td><td class="cell zero" title="Together AI, Nov 2026: $0.00">–</td><td class="cell zero" title="Together AI, Dec 2026: $0.00">–</td><td class="cell zero" title="Together AI, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$20</b></td></tr>
+<tr><th scope="row">Perplexity</th><td class="cell zero" title="Perplexity, Nov 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2025: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Feb 2026: $0.00">–</td><td class="cell" style="background:color-mix(in oklab, var(--c1) 15%, var(--surface))" title="Perplexity, Mar 2026: $10.60">$11</td><td class="cell zero" title="Perplexity, Apr 2026: $0.00">–</td><td class="cell zero" title="Perplexity, May 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jun 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jul 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Aug 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Sep 2026: $0.00">–</td><td class="cell zero launch-edge" title="Perplexity, Oct 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Nov 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Dec 2026: $0.00">–</td><td class="cell zero" title="Perplexity, Jan 2027: $0.00">–</td><td class="tot"><i style="width:2.0px"></i><b>$11</b></td></tr></tbody>
 <tfoot><tr><th scope="row">All services</th><td>$51</td><td>$120</td><td>$167</td><td>$21</td><td>$314</td><td>$311</td><td>$75</td><td>$333</td><td>$197</td><td>$432</td><td>$298</td><td class="launch-edge">$207</td><td>$166</td><td>$20</td><td>$20</td><td class="tot"><b>$2,732</b></td></tr></tfoot></table></div>
       </div>
     </div>
@@ -575,12 +586,13 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
     </ol>
   </section>
 </article>
+<aside class="author" aria-label="About the author"><img src="/img/peter-palles-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><p><b>Peter M. Palles</b> is an engineering leader, systems architect and AI researcher, and the founder of Odd Essentials.</p><p><a href="/advisory/">Advisory</a><span aria-hidden="true"> · </span><a href="/about/">About</a></p></div></aside>
 <aside class="next" aria-labelledby="next-title">
 <h2 id="next-title">More from Odd Essentials</h2>
-<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Odd Essentials · December 2026</small></li></ul>
+<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Peter M. Palles · December 2026</small></li></ul>
 </aside>
 </main>
-<footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
 <div id="tip" role="status" aria-live="polite"></div>
 <script>
 var tip = document.getElementById("tip");
@@ -588,8 +600,8 @@ var rows = document.getElementById("rows");
 function show(tr, x, y) {
   var c = tr.cells, per = c[4].querySelector(".per");
   tip.innerHTML = '<div class="t">' + tr.querySelector(".svc").textContent + '</div>' +
-    '<div class="r"><span><span class="key" style="background:var(--s1)"></span>2026</span><span>' + c[3].textContent + '</span></div>' +
-    '<div class="r"><span><span class="key" style="background:var(--s2)"></span>2027</span><span>' + (per ? c[4].firstChild.textContent + " (" + per.textContent + ")" : "Dropped") + '</span></div>';
+    '<div class="r"><span><span class="key" style="background:var(--c1)"></span>2026</span><span>' + c[3].textContent + '</span></div>' +
+    '<div class="r"><span><span class="key" style="background:var(--c2)"></span>2027</span><span>' + (per ? c[4].firstChild.textContent + " (" + per.textContent + ")" : "Dropped") + '</span></div>';
   tip.classList.add("on");
   var w = tip.offsetWidth, h = tip.offsetHeight, left = x + 16, top = y + 16;
   if (left + w > innerWidth - 8) left = x - w - 16;
@@ -614,6 +626,26 @@ document.querySelectorAll(".seg button").forEach(function (btn) {
     fig.querySelectorAll(".seg button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
     fig.querySelectorAll(".view, .cap").forEach(function (el) { el.hidden = el.dataset.view !== v; });
   });
+});
+</script>
+<script>
+var poster = document.querySelector(".video a img");
+function checkPoster() {
+  if (poster.naturalWidth > 120) return;
+  if (poster.src.indexOf("maxresdefault") > -1) poster.src = poster.src.replace("maxresdefault", "hqdefault");
+  else poster.style.visibility = "hidden";
+}
+poster.addEventListener("load", checkPoster);
+if (poster.complete) checkPoster();
+document.querySelector(".video a").addEventListener("click", function (e) {
+  e.preventDefault();
+  var f = document.createElement("iframe");
+  f.src = "https://www.youtube-nocookie.com/embed/" + this.dataset.yt + "?autoplay=1&rel=0";
+  f.title = "Video";
+  f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  f.allowFullscreen = true;
+  f.referrerPolicy = "strict-origin-when-cross-origin";
+  this.replaceWith(f);
 });
 </script>
 </body>

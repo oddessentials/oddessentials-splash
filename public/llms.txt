@@ -9,6 +9,8 @@
 - [Odd Essentials](https://oddessentials.ai/): Home page and index of articles.
 - [A Practitioner’s Guide to Managing AI Costs](https://oddessentials.ai/managing-ai-costs/): How the author cut annual AI subscription spend by 91% by having frontier models build local GPU studios for image, video, music and voice work, coordinated through Agent Guild over a local MCP server, and what the same approach could mean for enterprise AI economics. Includes a contributions calendar, a local tool inventory, a before-and-after spend table, a local model inventory and grouped references.
 - [The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision](https://oddessentials.ai/the-squeeze/): Sourced article on how AI subscriptions moved chat and CLI coding agents onto shared, token-metered allowances between May 2025 and December 2026, and why the agent harness now decides how fast that allowance is spent. Includes a provider timeline, a convergence table, an own-versus-rent layer diagram and numbered references.
+- [Advisory](https://oddessentials.ai/advisory/): Senior AI advisory led by Peter M. Palles: fixed-scope strategic reviews of AI spend, architecture and agent strategy; advisory retainers; executive briefings and workshops. Every engagement is fixed-price and agreed before work begins. Includes the contact form.
+- [Peter M. Palles](https://oddessentials.ai/about/): Founder of Odd Essentials. Engineering leader, systems architect and AI researcher; creator of Yo Coney Bot and Agent Guild; author of The Coney Island (2026).
 - [Buy the Lab a Beer](https://oddessentials.ai/donate/): Tip jar for the free and open-source tools Odd Essentials publishes. One-time contributions of $5, $15, $50 or a custom amount, processed by Stripe. Odd Essentials is an LLC, not a charity, so contributions are not tax-deductible and buy no goods or services.
 
 ## Products
@@ -24,5 +26,5 @@
 
 ## Contact
 
-- Email: hello@oddessentials.ai
+- Contact form: https://oddessentials.ai/advisory/#contact
 - GitHub: https://github.com/oddessentials

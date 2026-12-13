@@ -2,6 +2,14 @@
   ============================================================
   SYNC IMPACT REPORT
   ============================================================
+  Version change: 3.2.0 -> 3.3.0
+  Bump rationale: MINOR — the inquiry form posts to the site's own Worker
+                  at api.oddessentials.ai; type and spacing follow √φ.
+  ------------------------------------------------------------
+  Version change: 3.1.0 -> 3.2.0
+  Bump rationale: MINOR — one light design across every page: system sans
+                  stacks, /donate/ joins the shared design.
+  ------------------------------------------------------------
   Version change: 3.0.0 -> 3.1.0
   Bump rationale: MINOR — the site holds several articles at /<slug>/
                   with an index at /, and the index and articles share
@@ -41,12 +49,12 @@
 
 ### II. Design
 
-- The index and the articles use system font stacks only (serif
-  headings, sans text). No webfonts.
+- Every page uses system font stacks only. No webfonts.
+- Type sizes and spacing step by √φ, the ratio of the OE mark, from the
+  tokens in `/css/site.css`.
 - Pages MUST follow the reader's light/dark preference or be legible in
   both, MUST be responsive down to 320px without horizontal page scroll,
   and MUST honour `prefers-reduced-motion`.
-- `/donate/` keeps its own terminal design.
 
 ### III. Every Page
 
@@ -67,7 +75,11 @@
 - External links MUST use `target="_blank" rel="noopener noreferrer"`,
   except hosted-checkout destinations (`buy.stripe.com`), which MUST
   navigate in the same tab.
-- Secrets MUST live in GitHub Actions secrets, never in the repository.
+- The only data that leaves the site is the inquiry form, which posts to
+  the site's own Worker at `https://api.oddessentials.ai` and works without
+  JavaScript.
+- Secrets MUST live in GitHub Actions or Worker secrets, never in the
+  repository.
 
 ### V. CI/CD & Version Control
 
@@ -91,4 +103,4 @@
   clarifications.
 - `CLAUDE.md` is derivative of this file and MUST stay in sync.
 
-**Version**: 3.1.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-12
+**Version**: 3.3.0 | **Ratified**: 2026-03-02 | **Last Amended**: 2026-12-13

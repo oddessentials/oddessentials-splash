@@ -7,18 +7,17 @@
 <meta name="description" content="Odd Essentials is an AI lab and incubator in Pennsylvania. Sourced articles on AI agents, agent harnesses and what AI really costs to run.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <link rel="canonical" href="https://oddessentials.ai/">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0d0e18" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff">
 
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oddessentials.ai/">
 <meta property="og:title" content="Odd Essentials — AI Lab and Incubator">
 <meta property="og:description" content="Odd Essentials is an AI lab and incubator in Pennsylvania. Sourced articles on AI agents, agent harnesses and what AI really costs to run.">
-<meta property="og:image" content="https://oddessentials.ai/img/og-home.png">
+<meta property="og:image" content="https://oddessentials.ai/img/og/home.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Odd Essentials: AI lab and incubator. Force multipliers for small businesses.">
+<meta property="og:image:alt" content="Odd Essentials: force multipliers for small businesses.">
 <meta property="og:site_name" content="Odd Essentials">
 <meta property="og:locale" content="en_US">
 
@@ -26,8 +25,8 @@
 <meta name="twitter:site" content="@odd_essentials">
 <meta name="twitter:title" content="Odd Essentials — AI Lab and Incubator">
 <meta name="twitter:description" content="Odd Essentials is an AI lab and incubator in Pennsylvania. Sourced articles on AI agents, agent harnesses and what AI really costs to run.">
-<meta name="twitter:image" content="https://oddessentials.ai/img/og-home.png">
-<meta name="twitter:image:alt" content="Odd Essentials: AI lab and incubator. Force multipliers for small businesses.">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og/home.png">
+<meta name="twitter:image:alt" content="Odd Essentials: force multipliers for small businesses.">
 
 <link rel="preconnect" href="https://www.googletagmanager.com">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-P3YPFPDG49"></script>
@@ -57,7 +56,7 @@ gtag('config', 'G-P3YPFPDG49');
       },
       "primaryImageOfPage": {
         "@type": "ImageObject",
-        "url": "https://oddessentials.ai/img/og-home.png",
+        "url": "https://oddessentials.ai/img/og/home.png",
         "width": 1200,
         "height": 630
       },
@@ -129,38 +128,51 @@ gtag('config', 'G-P3YPFPDG49');
 <link rel="manifest" href="/img/favicons/manifest.json">
 <link rel="stylesheet" href="/css/site.css">
 <style>
-.home{max-width:1100px;margin:0 auto}
-.home .head{max-width:68ch}
-.home h1{margin-bottom:10px}
-.home h2.label{margin:0 0 1em;font-size:13px;font-family:var(--sans);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
-.posts{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:clamp(28px,4vw,48px)}
-.posts li{margin:0}
-#further-reading{margin-top:clamp(56px,8vw,96px)}
-.home #further-reading~*{max-width:68ch}
-.posts a{display:block;color:var(--ink);text-decoration:none}
-.posts img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1px var(--rule);transition:transform .4s cubic-bezier(.3,.7,.2,1)}
-.posts a:hover img{transform:translateY(-3px)}
-.pt{display:block;margin:18px 0 8px;font:600 clamp(21px,2.4vw,26px)/1.2 var(--serif);letter-spacing:-.015em;text-wrap:balance}
-.posts a:hover .pt{color:var(--link)}
-.posts p{margin:0 0 10px;color:var(--mute)}
-@media(prefers-reduced-motion:reduce){.posts img{transition:none}}
+.home{max-width:var(--wrap);margin:0 auto}
+.hero{padding:clamp(var(--s1),6vw,var(--s7)) 0 clamp(var(--s6),10vw,var(--s8))}
+.hero h1{font-size:clamp(var(--t4),7.6vw,var(--t7));line-height:.98;letter-spacing:-.045em;max-width:13ch;margin-bottom:var(--s2)}
+.hero .dek{max-width:34ch;margin-bottom:var(--s3);font-size:clamp(var(--t0),2.3vw,var(--t1))}
+.section{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:var(--s-1) var(--s4);padding-top:var(--s2);border-top:1px solid var(--ink);margin-bottom:clamp(var(--s6),10vw,var(--s8))}
+.section>h2{margin:0;font:600 var(--t-1)/1.5 var(--sans);letter-spacing:0;color:var(--ink)}
+.section>h2 small{display:block;margin-top:var(--s-4);font-size:var(--t-1);font-weight:400;color:var(--mute);max-width:24ch}
+.posts{list-style:none;padding:0;margin:0}
+.posts li{margin:0;border-bottom:1px solid var(--rule)}
+.posts li:first-child a{padding-top:0}
+.posts a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-2) var(--s2);padding:var(--s2) 0 var(--s2);color:inherit;text-decoration:none}
+.pt{grid-column:1;font:680 clamp(23px,2.8vw,32px)/1.12 var(--display);letter-spacing:-.028em;color:var(--ink);text-wrap:balance}
+.pd{grid-column:1;color:var(--mute);max-width:60ch}
+.pm{grid-column:1;font-size:var(--t-1);color:var(--mute)}
+.pm b{color:var(--ink);font-weight:600}
+.posts a::after{content:"→";grid-column:2;grid-row:1;align-self:start;font:400 var(--t1)/1.1 var(--display);color:var(--mute);transition:transform .25s var(--ease),color .25s var(--ease)}
+.posts a:hover::after{transform:translateX(6px);color:var(--ink)}
+.posts a:hover .pt{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em;text-decoration-color:#c9c9d0}
+.more.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--s4)}
+.more.cols li:nth-last-child(2):nth-child(odd){border-bottom:0}
+.more.cols li:first-child,.more.cols li:nth-child(2){padding-top:0}
+.after{margin:var(--s0) 0 0;font-size:var(--t-1);color:var(--mute)}
+.after a{color:var(--ink)}
+@media(max-width:820px){.section{grid-template-columns:minmax(0,1fr)}.more.cols{grid-template-columns:minmax(0,1fr)}.more.cols li:nth-child(2){padding-top:var(--s0)}.more.cols li:nth-last-child(2):nth-child(odd){border-bottom:1px solid var(--rule)}}
 </style>
 </head>
 <body>
-<header class="site"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg>Odd Essentials</a></header>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="Odd Essentials home"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Primary"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a class="cta" href="/advisory/#contact">Contact</a></nav></div></header>
 <main><div class="home">
-<header class="head">
-<h1>Odd Essentials</h1>
-<p class="lede">Force multipliers for small businesses.</p>
-</header>
-<h2 class="label">Articles</h2>
-<ul class="posts">
-<li><a href="/managing-ai-costs/"><img src="/img/og-managing-ai-costs.png" alt="" width="1200" height="630" decoding="async"><span class="pt">A Practitioner’s Guide to Managing AI Costs</span></a><p>How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</p><p class="dateline"><time datetime="2026-12-12">December 2026 · Pete Palles</time></p></li>
-<li><a href="/the-squeeze/"><img src="/img/og-the-squeeze.png" alt="" width="1200" height="630" decoding="async"><span class="pt">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</span></a><p>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</p><p class="dateline"><time datetime="2026-12-10">December 2026</time></p></li>
-</ul>
-<h2 id="further-reading" class="label">Further reading</h2>
-<p>More writing by Pete Palles on building software with AI agents.</p>
-<ul class="more">
+<section class="hero">
+<h1>Force multipliers for small businesses.</h1>
+<p class="dek">AI-ready public presence, AI-native products, and AI-agent workflows that can be owned, operated, and measured.</p>
+<a class="button" href="/advisory/">Advisory</a>
+</section>
+<section class="section" id="writing">
+<h2>Writing</h2>
+<ol class="posts">
+<li><a href="/managing-ai-costs/"><span class="pt">A Practitioner’s Guide to Managing AI Costs</span><span class="pd">How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</span><span class="pm"><b>Peter M. Palles</b> · <time datetime="2026-12-12">December 2026</time></span></a></li>
+<li><a href="/the-squeeze/"><span class="pt">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</span><span class="pd">Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><span class="pm"><b>Peter M. Palles</b> · <time datetime="2026-12-10">December 2026</time></span></a></li>
+</ol>
+</section>
+<section class="section" id="further-reading">
+<h2>Further reading<small>More writing by Peter M. Palles on building software with AI agents.</small></h2>
+<div>
+<ul class="more cols">
 <li><a href="https://medium.com/@pete.palles/build-like-an-onion-e7de331745ab" target="_blank" rel="noopener noreferrer">Build Like an Onion</a><span>Why the best software architectures make the next platform easier to build than the last.</span><small>Medium · October 2026</small></li>
 <li><a href="https://dev.to/oddessentials/build-like-an-onion-govern-like-a-god-50h5" target="_blank" rel="noopener noreferrer">Build Like an Onion, Govern Like a God</a><span>How to scale agentic builders to infinite</span><small>DEV · October 2026</small></li>
 <li><a href="https://dev.to/oddessentials/visualizing-coding-agents-across-providers-3de7" target="_blank" rel="noopener noreferrer">Visualizing Coding Agents Across Providers</a><span>Four agents were working for me on a Tuesday night. At 11:40 the fourth one went quiet.</span><small>DEV · October 2026</small></li>
@@ -172,8 +184,10 @@ gtag('config', 'G-P3YPFPDG49');
 <li><a href="https://medium.com/@pete.palles/from-puppeteer-to-conductor-520c8f18e37f" target="_blank" rel="noopener noreferrer">From Puppeteer to Conductor</a><span>Designing Autonomous Systems Without Sacrificing Safety or Determinism</span><small>Medium · December 2025</small></li>
 <li><a href="https://medium.com/@pete.palles/the-future-of-software-engineering-51de53d2e45a" target="_blank" rel="noopener noreferrer">The Future of Software Engineering</a><span>Supercolonies: Where the Most Skilled Engineers Command Hives and Swarms</span><small>Medium · December 2025</small></li>
 </ul>
-<p>All articles are on <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer">Medium</a> and <a href="https://dev.to/oddessentials" target="_blank" rel="noopener noreferrer">DEV</a>. Connect with Pete on <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+<p class="after">All articles are on <a href="https://medium.com/@pete.palles" target="_blank" rel="noopener noreferrer">Medium</a> and <a href="https://dev.to/oddessentials" target="_blank" rel="noopener noreferrer">DEV</a>. Connect with Peter on <a href="https://www.linkedin.com/in/petepalles/" target="_blank" rel="noopener noreferrer">LinkedIn</a>.</p>
+</div>
+</section>
 </div></main>
-<footer class="site"><span>© 2026 Odd Essentials, LLC</span><span><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="/donate/">Tip jar</a></span></footer>
+<footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
 </body>
 </html>
