@@ -1,3 +1,17 @@
+# [2.5.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.4.0...v2.5.0) (2026-12-13)
+
+
+### Bug Fixes
+
+* frame the article videos with a hairline edge ([e8b034c](https://github.com/oddessentials/oddessentials-splash/commit/e8b034c139858f6b025533d98de294d47aabc67b))
+* shrink the video play button on phones and drop the stale governance file ([5b5e620](https://github.com/oddessentials/oddessentials-splash/commit/5b5e620543aad333f77ee5feb55bad467e38f2ff))
+
+
+### Features
+
+* give the site an editorial serif, a gold accent and dark sections ([daa4beb](https://github.com/oddessentials/oddessentials-splash/commit/daa4beb1aa7ca57588a4e5e1c35ee90827cde755))
+* position the site as AI advisory and refresh the share cards ([91d6210](https://github.com/oddessentials/oddessentials-splash/commit/91d62104ecbac43efdd1a2eefcb2f0f7655bcf59))
+
 # [2.4.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.3.0...v2.4.0) (2026-12-13)
 
 
