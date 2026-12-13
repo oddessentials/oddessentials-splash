@@ -1,3 +1,13 @@
+# [2.3.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.2.1...v2.3.0) (2026-12-13)
+
+
+### Features
+
+* add the managing AI costs article and an index at / ([9aadb14](https://github.com/oddessentials/oddessentials-splash/commit/9aadb14e915e2799858de64dc411d4790efe9567))
+* drop the lab line from the index intro ([92dfdb7](https://github.com/oddessentials/oddessentials-splash/commit/92dfdb7863579afc1923bd7396d9fcfc92a1cd9c))
+* list the two DEV posts under further reading ([1d386af](https://github.com/oddessentials/oddessentials-splash/commit/1d386af1669ee725ede2fafd4bbce904a601bed5))
+* move further reading from The Squeeze to the index ([1d7922c](https://github.com/oddessentials/oddessentials-splash/commit/1d7922c576fa003b0d658ee9b9c8bac1358a98b4))
+
 ## [2.2.1](https://github.com/oddessentials/oddessentials-splash/compare/v2.2.0...v2.2.1) (2026-12-11)
 
 
