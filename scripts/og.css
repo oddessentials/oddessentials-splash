@@ -1,0 +1,18 @@
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{background:#fff;color:#0b0b0c;font-family:"Segoe UI Variable Display","SF Pro Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.card{position:relative;width:1200px;height:630px;padding:60px 76px 0}
+.brand{display:flex;align-items:center;gap:14px;font-size:26px;font-weight:650;letter-spacing:-.01em}
+.brand svg{width:40px;height:40px;flex:none}
+.brand span{margin-left:auto;color:#6e6e76;font-weight:400;font-size:23px}
+h1{font-family:"New York","Iowan Old Style","Sitka Display","Sitka",Charter,Georgia,serif;font-weight:400;letter-spacing:-.028em;line-height:1}
+p{color:#6e6e76;letter-spacing:-.015em;line-height:1.25}
+.eyebrow{font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2b}
+.rule{position:absolute;left:76px;right:76px;bottom:0;height:10px;background:#b08a3e}
+body.night{background:#0e0e10;color:#f4f4f5}
+.night .brand span,.night p{color:#a1a1a8}
+.construct{position:absolute;right:60px;top:110px;width:420px;height:470px;color:#f4f4f5}
+.construct .g{fill:none;stroke:#b08a3e;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.construct .d{stroke-dasharray:4 5}
+.construct .x{opacity:.6}
+.construct text{fill:#d6b878;font:italic 400 16px/1 "Sitka Display",Georgia,serif;text-anchor:middle}
