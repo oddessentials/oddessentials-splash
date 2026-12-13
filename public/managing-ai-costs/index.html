@@ -286,7 +286,7 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 @media(max-width:400px){.view[data-view="year"] table tr>:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){#tip{transition:none}}
 @media print{figure.fig{width:100%;left:0;transform:none;break-inside:avoid}.seg,#tip{display:none}}
-.video{aspect-ratio:16/9;margin:0 0 clamp(var(--s2),4vw,var(--s4));border-radius:20px;overflow:hidden;background:#000}
+.video{aspect-ratio:16/9;margin:0 0 clamp(var(--s2),4vw,var(--s4));border-radius:var(--s1);overflow:hidden;background:var(--surface);box-shadow:0 0 0 1px var(--rule)}
 .video a{display:block;position:relative;height:100%}
 .video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
 .video img{transform:scale(1.012);transition:transform .5s cubic-bezier(.3,.7,.2,1),opacity .2s}
