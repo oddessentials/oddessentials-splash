@@ -21,6 +21,7 @@ const ALLOWED_EXTERNAL_SCRIPT_HOSTS = new Set(["www.googletagmanager.com"]);
 // Hosted checkout navigates in the SAME tab: a new tab strands the provider's
 // post-payment redirect. These hosts must carry no target attribute.
 const SAME_TAB_EXTERNAL_HOSTS = new Set(["buy.stripe.com"]);
+const FORM_ACTION_ORIGIN = "https://api.oddessentials.ai";
 
 let failed = false;
 function fail(msg) {
@@ -69,25 +70,28 @@ for (const { route, file } of pages) {
   const bad = msg => fail(`${file} — ${msg}`);
   const url = ORIGIN + route;
 
+  const noindex = /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
   const title = /<title>([^<]+)<\/title>/i.exec(html);
   if (!title) bad("missing non-empty <title>");
   else if (titles.has(title[1])) bad(`<title> duplicates ${titles.get(title[1])}`);
   else titles.set(title[1], file);
   if (!/<meta\s+name="description"\s+content="[^"]+"/i.test(html)) bad("missing meta description");
-  const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
-  if (!canonical) bad("missing canonical link");
-  else if (canonical[1] !== url) bad(`canonical is ${canonical[1]}, expected ${url}`);
-  const ogUrl = /<meta\s+property="og:url"\s+content="([^"]+)"/i.exec(html);
-  if (!ogUrl || ogUrl[1] !== url) bad(`og:url must be ${url}`);
-  const jsonLd = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
-  if (!jsonLd.length) bad("missing JSON-LD structured data");
-  for (const m of jsonLd) {
-    try { JSON.parse(m[1]); } catch (e) { bad(`JSON-LD does not parse: ${e.message}`); }
+  if (!noindex) {
+    const canonical = /<link\s+rel="canonical"\s+href="([^"]+)"/i.exec(html);
+    if (!canonical) bad("missing canonical link");
+    else if (canonical[1] !== url) bad(`canonical is ${canonical[1]}, expected ${url}`);
+    const ogUrl = /<meta\s+property="og:url"\s+content="([^"]+)"/i.exec(html);
+    if (!ogUrl || ogUrl[1] !== url) bad(`og:url must be ${url}`);
+    const jsonLd = [...html.matchAll(/<script\s+type="application\/ld\+json">([\s\S]*?)<\/script>/gi)];
+    if (!jsonLd.length) bad("missing JSON-LD structured data");
+    for (const m of jsonLd) {
+      try { JSON.parse(m[1]); } catch (e) { bad(`JSON-LD does not parse: ${e.message}`); }
+    }
   }
   if (/REPLACE[-_]WITH/i.test(html)) bad("contains an unreplaced REPLACE-WITH placeholder");
 
-  const images = [...html.matchAll(/<meta\s+(?:property="og:image"|name="twitter:image")\s+content="([^"]+)"/gi)].map(m => m[1]);
-  if (images.length < 2) bad("missing og:image and/or twitter:image");
+  const images = noindex ? [] : [...html.matchAll(/<meta\s+(?:property="og:image"|name="twitter:image")\s+content="([^"]+)"/gi)].map(m => m[1]);
+  if (!noindex && images.length < 2) bad("missing og:image and/or twitter:image");
   for (const img of images) {
     if (!img.startsWith(ORIGIN + "/")) bad(`social image ${img} is not self-hosted under ${ORIGIN}`);
     else if (!resolvesLocally(img.slice(ORIGIN.length))) bad(`social image ${img} does not resolve under ${ROOT}/ (case-sensitive)`);
@@ -109,6 +113,11 @@ for (const { route, file } of pages) {
     if (!ALLOWED_EXTERNAL_SCRIPT_HOSTS.has(host)) bad(`external script from ${host} — only ${[...ALLOWED_EXTERNAL_SCRIPT_HOSTS].join(", ")} is permitted`);
   }
 
+  for (const m of html.matchAll(/<form\b[^>]*>/gi)) {
+    const action = attr(m[0], "action") || "";
+    if (!action.startsWith(FORM_ACTION_ORIGIN + "/")) bad(`form posts to ${action || "(no action)"} — forms may only post to ${FORM_ACTION_ORIGIN}`);
+  }
+
   for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
     const tag = m[0];
     const href = attr(tag, "href");
@@ -128,6 +137,10 @@ for (const { route, file } of pages) {
     }
   }
 
+  if (noindex) {
+    if (sitemap.includes(`<loc>${url}</loc>`)) bad(`noindex route ${url} must not be in ${ROOT}/sitemap.xml`);
+    continue;
+  }
   if (!sitemap.includes(`<loc>${url}</loc>`)) bad(`route ${url} missing from ${ROOT}/sitemap.xml`);
   if (!llms.includes(`(${url})`)) bad(`route ${url} missing from ${ROOT}/llms.txt`);
 }

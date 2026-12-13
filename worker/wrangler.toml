@@ -1,0 +1,21 @@
+name = "oddessentials-inquiry"
+main = "src/index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+routes = [{ pattern = "api.oddessentials.ai", custom_domain = true }]
+
+[vars]
+ALLOWED_ORIGINS = "https://oddessentials.ai,https://www.oddessentials.ai"
+THANKS_URL = "https://oddessentials.ai/thanks/"
+TO_EMAIL = "hello@oddessentials.ai"
+FROM_NOTIFY = "Odd Essentials <inquiries@oddessentials.ai>"
+FROM_CONFIRM = "Peter M. Palles <hello@oddessentials.ai>"
+IP_SALT = "oe-inquiry-2026"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oe-inquiries"
+database_id = "733d6afd-49ce-4644-a880-d5dcfd1b19ea"
+
+[triggers]
+crons = ["17 6 * * *"]

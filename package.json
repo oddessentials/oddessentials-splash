@@ -17,6 +17,7 @@
   },
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "test:worker": "node --test \"worker/test/*.test.mjs\"",
     "prepare": "git config core.hooksPath .githooks",
     "semantic-release": "semantic-release"
   },
