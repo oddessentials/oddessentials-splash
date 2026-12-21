@@ -577,7 +577,7 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 <aside class="author" aria-label="About the author"><img src="/img/peter-palles-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><p><b>Peter M. Palles</b> is an engineering leader, systems architect and AI researcher, and the founder of Odd Essentials.</p><p><a href="/advisory/">Advisory</a><span aria-hidden="true"> · </span><a href="/about/">About</a></p></div></aside>
 <aside class="next" aria-labelledby="next-title">
 <h2 id="next-title">More from Odd Essentials</h2>
-<ul class="more"><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Peter M. Palles · December 2026</small></li></ul>
+<ul class="more"><li><a href="/the-third-bifurcation/">The Third Bifurcation</a><span>Software is becoming personal while the means of producing it concentrate. What public records on compute, capital and power show about who will control the tools.</span><small>Peter M. Palles · December 2026</small></li><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Peter M. Palles · December 2026</small></li></ul>
 </aside>
 </main>
 <footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
@@ -585,7 +585,9 @@ table.models tr.group th .count{float:right;color:var(--mute);font-weight:400;te
 <script>
 var tip = document.getElementById("tip");
 var rows = document.getElementById("rows");
+var owner = null;
 function show(tr, x, y) {
+  owner = tr;
   var c = tr.cells, per = c[4].querySelector(".per");
   tip.innerHTML = '<div class="t">' + tr.querySelector(".svc").textContent + '</div>' +
     '<div class="r"><span><span class="key" style="background:var(--c1)"></span>2026</span><span>' + c[3].textContent + '</span></div>' +
@@ -597,11 +599,13 @@ function show(tr, x, y) {
   tip.style.left = left + "px";
   tip.style.top = top + "px";
 }
-function hide() { tip.classList.remove("on"); }
+function hide() { owner = null; tip.classList.remove("on"); }
+function showAtRow(tr) { var b = tr.getBoundingClientRect(); show(tr, b.left + b.width * 0.55, b.top + b.height / 2); }
 rows.addEventListener("mousemove", function (e) { var tr = e.target.closest("tr"); tr ? show(tr, e.clientX, e.clientY) : hide(); });
 rows.addEventListener("mouseleave", hide);
-rows.addEventListener("focusin", function (e) { var tr = e.target.closest("tr"); if (!tr) return; var b = tr.getBoundingClientRect(); show(tr, b.left + b.width * 0.55, b.top + b.height / 2); });
+rows.addEventListener("focusin", function (e) { var tr = e.target.closest("tr"); if (tr) showAtRow(tr); });
 rows.addEventListener("focusout", hide);
+addEventListener("scroll", function () { if (owner && owner === document.activeElement) showAtRow(owner); else hide(); }, { capture: true, passive: true });
 rows.addEventListener("keydown", function (e) {
   var tr = e.target.closest("tr"); if (!tr) return;
   if (e.key === "ArrowDown" && tr.nextElementSibling) { e.preventDefault(); tr.nextElementSibling.focus(); }
