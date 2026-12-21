@@ -1,3 +1,16 @@
+# [2.6.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.5.0...v2.6.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* keep focused chart bars in view and drop their tooltip when swiped away ([d63d2e3](https://github.com/oddessentials/oddessentials-splash/commit/d63d2e3f596c099a7e4ea6c664f2fff05f6ac8f6))
+
+
+### Features
+
+* add The Third Bifurcation article ([07aaec2](https://github.com/oddessentials/oddessentials-splash/commit/07aaec25342b49f108071312d639f357e88d909c))
+* show known and unaccounted-for compute on The Third Bifurcation share card ([1ff9758](https://github.com/oddessentials/oddessentials-splash/commit/1ff97582102a8d606511381992cc508737ce9527))
+
 # [2.5.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.4.0...v2.5.0) (2026-12-13)
 
 
