@@ -9,6 +9,8 @@ h1{font-family:"New York","Iowan Old Style","Sitka Display","Sitka",Charter,Geor
 p{color:#6e6e76;letter-spacing:-.015em;line-height:1.25}
 .eyebrow{font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8a6a2b}
 .rule{position:absolute;left:76px;right:76px;bottom:0;height:10px;background:#b08a3e}
+html:has(#cover:target),#cover:target,#cover:target .card{height:675px}
+#cover:target .rule{display:none}
 body.night{background:#0e0e10;color:#f4f4f5}
 .night .brand span,.night p{color:#a1a1a8}
 .construct{position:absolute;right:60px;top:110px;width:420px;height:470px;color:#f4f4f5}
