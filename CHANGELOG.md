@@ -1,3 +1,19 @@
+# [2.7.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.6.0...v2.7.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* enlarge the pyramid labels on phones ([9e4cd83](https://github.com/oddessentials/oddessentials-splash/commit/9e4cd83588626479412f02467930ddc4af066518))
+* keep the pyramid labels readable on tablets and the schedule caption true when stacked ([f6bea92](https://github.com/oddessentials/oddessentials-splash/commit/f6bea92bab2c183500fd87ae52c3c2bb54615209))
+* restore the sans-serif figures in the AI costs table ([1ca139c](https://github.com/oddessentials/oddessentials-splash/commit/1ca139c9fe6a0cc9a50f0075ddb32715c626f858))
+* self-host the video covers in the current style and clear the play button ([84a0b59](https://github.com/oddessentials/oddessentials-splash/commit/84a0b599b6156d7a4b804a9a8255cd9deb50e816))
+
+
+### Features
+
+* add The Testing Pyramid Needs a Second Dimension article ([e74c9f2](https://github.com/oddessentials/oddessentials-splash/commit/e74c9f280419f48e4f0c9638495b6fd7696f3e5a))
+* show the extended pyramid beside the lead article and name its second dimension ([821fc9d](https://github.com/oddessentials/oddessentials-splash/commit/821fc9d7d563e5596c17f6cb41d99f9d9ec3a77c))
+
 # [2.6.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.5.0...v2.6.0) (2026-12-21)
 
 
