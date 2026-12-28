@@ -22,19 +22,18 @@ npx serve public        # preview locally
 ```
 public/
   index.html            Index of articles.
-  the-squeeze/          Article.
-  managing-ai-costs/    Article (spend tooltip and figure view switch).
   css/site.css          Shared by every page: √φ type and spacing tokens; figure CSS stays inline.
   js/video.js           Click-to-play for the article videos.
   donate/index.html     Tip jar (Stripe payment links), own assets/ folder.
   404.html              Served by GitHub Pages for unknown paths.
   favicon.ico           Byte-identical copy of img/favicons/favicon.ico.
-  img/                  favicons/, og/ (share cards).
+  img/                  favicons/, og/ (share cards), covers/ (video posters).
   sitemap.xml llms.txt robots.txt
 worker/                 Inquiry Worker on api.oddessentials.ai (D1 + Resend), deployed
                         with wrangler from this folder, separately from Pages.
 scripts/validate.mjs    Single gate for CI, release and the pre-commit hook.
-scripts/og-*.html       Share-card generators (screenshotted, not shipped).
+scripts/og-*.html       Share-card generators (screenshotted, not shipped);
+                        append #cover at 1200×675 for the video poster.
 ```
 
 ## Invariants `validate.mjs` enforces

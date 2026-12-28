@@ -1,11 +1,3 @@
-var poster = document.querySelector(".video a img");
-function checkPoster() {
-  if (poster.naturalWidth > 120) return;
-  if (poster.src.indexOf("maxresdefault") > -1) poster.src = poster.src.replace("maxresdefault", "hqdefault");
-  else poster.style.visibility = "hidden";
-}
-poster.addEventListener("load", checkPoster);
-if (poster.complete) checkPoster();
 document.querySelector(".video a").addEventListener("click", function (e) {
   e.preventDefault();
   var f = document.createElement("iframe");
