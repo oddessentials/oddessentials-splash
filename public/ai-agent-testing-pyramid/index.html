@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Testing Pyramid Needs a Second Dimension: AI Agent Evals</title>
+<meta name="description" content="AI agents can pass a test once and fail it the next time. How to extend the testing pyramid with reliability across repeated runs and changing conditions.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="author" content="Peter M. Palles">
+<link rel="canonical" href="https://oddessentials.ai/ai-agent-testing-pyramid/">
+<meta name="theme-color" content="#ffffff">
+
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://oddessentials.ai/ai-agent-testing-pyramid/">
+<meta property="og:title" content="The Testing Pyramid Needs a Second Dimension">
+<meta property="og:description" content="AI agents can pass a test once and fail it the next time. How to extend the testing pyramid with reliability across repeated runs and changing conditions.">
+<meta property="og:image" content="https://oddessentials.ai/img/og/ai-agent-testing-pyramid.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Testing Pyramid Needs a Second Dimension: a testing pyramid extended sideways along a reliability axis, across repeated executions, environmental variation and evolving models.">
+<meta property="og:site_name" content="Odd Essentials">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-28T00:00:00-05:00">
+<meta property="article:modified_time" content="2026-12-28T00:00:00-05:00">
+<meta property="article:section" content="AI">
+<meta property="article:tag" content="AI agents">
+<meta property="article:tag" content="Software testing">
+<meta property="article:tag" content="Agent evaluation">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@odd_essentials">
+<meta name="twitter:title" content="The Testing Pyramid Needs a Second Dimension">
+<meta name="twitter:description" content="AI agents can pass a test once and fail it the next time. How to extend the testing pyramid with reliability across repeated runs and changing conditions.">
+<meta name="twitter:image" content="https://oddessentials.ai/img/og/ai-agent-testing-pyramid.png">
+<meta name="twitter:image:alt" content="The Testing Pyramid Needs a Second Dimension: a testing pyramid extended sideways along a reliability axis, across repeated executions, environmental variation and evolving models.">
+
+<link rel="preconnect" href="https://www.googletagmanager.com">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3YPFPDG49"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag() { dataLayer.push(arguments); }
+gtag('js', new Date());
+gtag('config', 'G-P3YPFPDG49');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://oddessentials.ai/ai-agent-testing-pyramid/#article",
+      "headline": "The Testing Pyramid Needs a Second Dimension",
+      "alternativeHeadline": "How probabilistic systems are changing the evidence required to establish software quality.",
+      "description": "AI agents can pass a test once and fail it the next time. How to extend the testing pyramid with reliability across repeated runs and changing conditions.",
+      "datePublished": "2026-12-28T00:00:00-05:00",
+      "dateModified": "2026-12-28T00:00:00-05:00",
+      "inLanguage": "en-US",
+      "articleSection": "AI",
+      "wordCount": 741,
+      "keywords": [
+        "AI agent testing",
+        "agent evals",
+        "testing pyramid",
+        "regression testing",
+        "probabilistic systems",
+        "statistical reliability",
+        "behavioral contracts",
+        "trajectory observability",
+        "software quality"
+      ],
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/og/ai-agent-testing-pyramid.png",
+        "width": 1200,
+        "height": 630
+      },
+      "mainEntityOfPage": {
+        "@id": "https://oddessentials.ai/ai-agent-testing-pyramid/#webpage"
+      },
+      "isPartOf": {
+        "@id": "https://oddessentials.ai/#website"
+      },
+      "author": {
+        "@id": "https://oddessentials.ai/#pete-palles"
+      },
+      "publisher": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://oddessentials.ai/ai-agent-testing-pyramid/#webpage",
+      "url": "https://oddessentials.ai/ai-agent-testing-pyramid/",
+      "name": "The Testing Pyramid Needs a Second Dimension",
+      "description": "AI agents can pass a test once and fail it the next time. How to extend the testing pyramid with reliability across repeated runs and changing conditions.",
+      "inLanguage": "en-US",
+      "isPartOf": {
+        "@id": "https://oddessentials.ai/#website"
+      },
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/og/ai-agent-testing-pyramid.png",
+        "width": 1200,
+        "height": 630
+      },
+      "datePublished": "2026-12-28T00:00:00-05:00",
+      "dateModified": "2026-12-28T00:00:00-05:00"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://oddessentials.ai/#pete-palles",
+      "name": "Peter M. Palles",
+      "alternateName": "Pete Palles",
+      "url": "https://www.linkedin.com/in/petepalles/",
+      "sameAs": [
+        "https://www.linkedin.com/in/petepalles/",
+        "https://medium.com/@pete.palles"
+      ],
+      "worksFor": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://oddessentials.ai/#organization",
+      "name": "Odd Essentials, LLC",
+      "alternateName": [
+        "Odd Essentials",
+        "OddEssentials"
+      ],
+      "url": "https://oddessentials.ai/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://oddessentials.ai/img/favicons/android-icon-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "description": "Senior AI advisory. Force multipliers for small businesses.",
+      "slogan": "Force multipliers for small businesses.",
+      "sameAs": [
+        "https://github.com/oddessentials",
+        "https://www.linkedin.com/in/petepalles/",
+        "https://x.com/odd_essentials",
+        "https://www.youtube.com/@odd_essentials",
+        "https://www.facebook.com/oddessentials",
+        "https://oddessentials.com"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://oddessentials.ai/#website",
+      "name": "Odd Essentials",
+      "alternateName": "oddessentials.ai",
+      "url": "https://oddessentials.ai/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://oddessentials.ai/#organization"
+      }
+    }
+  ]
+}
+</script>
+
+<link rel="icon" type="image/x-icon" href="/img/favicons/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="/img/favicons/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicons/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/img/favicons/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicons/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicons/favicon-16x16.png">
+<link rel="manifest" href="/img/favicons/manifest.json">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+a.cite{color:var(--mute);text-decoration:none;font-size:.74em;font-weight:500;vertical-align:.2em;white-space:nowrap;font-variant-numeric:tabular-nums;padding:0 1px;position:relative;border-radius:3px;transition:background-color .15s}
+a.cite::after{content:"";position:absolute;inset:-9px -5px}
+a.cite:hover{background:var(--surface);color:var(--ink)}
+.fig-title{margin:0 0 2px;font:650 var(--t0)/1.3 var(--display);color:var(--ink);letter-spacing:-.01em}
+.fig-sub{margin:0 0 var(--s1);font-size:var(--t-1);line-height:1.45;color:var(--mute)}
+.pyramid{display:block;width:100%;height:auto;font-family:var(--sans)}
+.pyramid.narrow{display:none}
+.pyramid .face{fill:var(--ink)}
+.pyramid .sweep{fill:var(--gold-2)}
+.pyramid .axis{fill:none;stroke:var(--gold-2);stroke-width:1.25}
+.pyramid .tier{fill:var(--ink);font-weight:600}
+.pyramid .cond{fill:var(--mute);text-anchor:middle}
+.pyramid .name{fill:var(--gold);font-family:var(--serif);font-style:italic}
+.split{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s0)}
+.step{background:var(--bg);border-radius:var(--s-1);padding:var(--s0);display:grid;gap:var(--s-2);align-content:start}
+.step h3{margin:0;font:400 var(--t1)/1.2 var(--serif);letter-spacing:-.01em}
+.step .eyebrow{line-height:1.4}
+.step p{margin:0;font-size:var(--t-1);line-height:1.45}
+.refs{padding-left:1.6em;font-size:var(--t-1);line-height:1.55;overflow-wrap:anywhere}
+.refs li{margin:.6em 0}
+.note{font-size:var(--t-1);color:var(--mute)}
+.pull{margin:1.6em 0;padding-left:var(--s0);border-left:2px solid var(--gold-2);font:400 var(--t1)/1.45 var(--serif);color:var(--ink)}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+@media(max-width:600px){.pyramid.wide{display:none}.pyramid.narrow{display:block}}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="site"><div class="bar"><a class="brand" href="/" aria-label="Odd Essentials home"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Primary"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a class="cta" href="/advisory/#contact">Contact</a></nav></div></header>
+<main><article>
+<header class="head">
+<h1>The Testing Pyramid Needs a Second Dimension</h1>
+<p class="dek">How probabilistic systems are changing the evidence required to establish software quality.</p>
+<p class="byline"><b>Peter M. Palles</b><time datetime="2026-12-28">December 2026</time></p>
+</header>
+<p class="lede">For decades, software engineering has relied on a familiar testing pyramid: unit tests establish correctness at the component level, integration tests verify interactions, and end-to-end tests validate complete workflows.</p>
+
+<p>That foundation remains sound. But as AI agents become part of software systems, an important assumption is being challenged: <strong>a successful test execution does not necessarily establish repeatable behavior.</strong></p>
+<p>First, an important distinction. Using AI to write software does not automatically make the resulting software probabilistic. Traditional engineering standards remain applicable. The additional testing obligations arise when probabilistic models influence runtime behavior, or when we evaluate the reliability of agentic workflows themselves.</p>
+
+<h2 id="pyramid">Expanding the Pyramid</h2>
+<p>Vercel’s agentic testing pyramid&nbsp;<a class="cite" href="#ref-1">[1]</a> distinguishes deterministic tests, single-turn evaluations, and end-to-end agent evaluations. The principle remains familiar: use inexpensive, narrowly scoped tests wherever possible, reserving more complex evaluations for behaviors that require them.</p>
+<p>But the pyramid now needs another dimension: <strong>reliability across repeated executions and changing conditions.</strong></p>
+<p>Think of the vertical axis as testing scope, progressing from isolated components to complete agent workflows. The horizontal axis represents confidence in behavior across repeated executions, environmental variation, and evolving models.</p>
+
+<figure class="wide" id="fig-1">
+<div class="fig-card">
+<p class="fig-title">The testing pyramid, extended along a second axis</p>
+<p class="fig-sub">Scope rises from isolated components to complete agent workflows. Reliability extends to the right.</p>
+<svg class="pyramid wide" viewBox="0 0 960 400" role="img" aria-label="Testing pyramid with deterministic tests at the base, single-turn evaluations in the middle and end-to-end agent evaluations at the top. The vertical axis is testing scope. The pyramid extends along a horizontal reliability axis across repeated executions, environmental variation and evolving models."><path class="face" d="M180 14L180 14L232.8 132.3L127.2 132.3Z"/><path class="sweep" opacity="0.42" d="M180 14h205L437.8 132.3h-205Z"/><path class="sweep" opacity="0.26" d="M385 14h205L642.8 132.3h-205Z"/><path class="sweep" opacity="0.13" d="M590 14h205L847.8 132.3h-205Z"/><text class="tier" font-size="16" x="227.2" y="78.7">End-to-end agent evaluations</text><path class="face" d="M124.8 137.6L235.2 137.6L280.8 239.8L79.2 239.8Z"/><path class="sweep" opacity="0.42" d="M235.2 137.6h205L485.8 239.8h-205Z"/><path class="sweep" opacity="0.26" d="M440.2 137.6h205L690.8 239.8h-205Z"/><path class="sweep" opacity="0.13" d="M645.2 137.6h205L895.8 239.8h-205Z"/><text class="tier" font-size="16" x="278.8" y="194.3">Single-turn evaluations</text><path class="face" d="M76.8 245.2L283.2 245.2L330 350L30 350Z"/><path class="sweep" opacity="0.42" d="M283.2 245.2h205L535 350h-205Z"/><path class="sweep" opacity="0.26" d="M488.2 245.2h205L740 350h-205Z"/><path class="sweep" opacity="0.13" d="M693.2 245.2h205L945 350h-205Z"/><text class="tier" font-size="16" x="327.4" y="303.2">Deterministic tests</text><path class="axis" d="M12.5 366V14m-5 7l5-7 5 7M12.5 366H945m-7-5l7 5-7 5"/><text class="name" font-size="19" x="27.7" y="24.5">Testing scope</text><text class="name" font-size="19" x="12.5" y="391.4">Reliability</text><text class="cond" font-size="14.5" x="432.5" y="391.4">Repeated executions</text><text class="cond" font-size="14.5" x="637.5" y="391.4">Environmental variation</text><text class="cond" font-size="14.5" x="842.5" y="391.4">Evolving models</text></svg>
+<svg class="pyramid narrow" viewBox="0 0 330 262" role="img" aria-label="Testing pyramid with deterministic tests at the base, single-turn evaluations in the middle and end-to-end agent evaluations at the top. The vertical axis is testing scope. The pyramid extends along a horizontal reliability axis across repeated executions, environmental variation and evolving models."><path class="face" d="M62 26L62 26L79.6 92.2L44.4 92.2Z"/><path class="sweep" opacity="0.42" d="M62 26h71L150.6 92.2h-71Z"/><path class="sweep" opacity="0.26" d="M133 26h71L221.6 92.2h-71Z"/><path class="sweep" opacity="0.13" d="M204 26h71L292.6 92.2h-71Z"/><text class="tier" font-size="11.5" x="85.8" y="63.1">End-to-end agent evaluations</text><path class="face" d="M43.6 95.2L80.4 95.2L95.6 152.3L28.4 152.3Z"/><path class="sweep" opacity="0.42" d="M80.4 95.2h71L166.6 152.3h-71Z"/><path class="sweep" opacity="0.26" d="M151.4 95.2h71L237.6 152.3h-71Z"/><path class="sweep" opacity="0.13" d="M222.4 95.2h71L308.6 152.3h-71Z"/><text class="tier" font-size="11.5" x="103" y="127.8">Single-turn evaluations</text><path class="face" d="M27.6 155.3L96.4 155.3L112 214L12 214Z"/><path class="sweep" opacity="0.42" d="M96.4 155.3h71L183 214h-71Z"/><path class="sweep" opacity="0.26" d="M167.4 155.3h71L254 214h-71Z"/><path class="sweep" opacity="0.13" d="M238.4 155.3h71L325 214h-71Z"/><text class="tier" font-size="11.5" x="119.1" y="188.7">Deterministic tests</text><path class="axis" d="M3.5 222V26m-5 7l5-7 5 7M3.5 222H325m-7-5l7 5-7 5"/><text class="name" font-size="14" x="-1.5" y="18.3">Testing scope</text><text class="name" font-size="14" x="3.5" y="238.8">Reliability</text><text class="cond" font-size="10.5" x="147.5" y="238.8">Repeated<tspan x="147.5" dy="13.1">executions</tspan></text><text class="cond" font-size="10.5" x="218.5" y="238.8">Environmental<tspan x="218.5" dy="13.1">variation</tspan></text><text class="cond" font-size="10.5" x="289.5" y="238.8">Evolving<tspan x="289.5" dy="13.1">models</tspan></text></svg>
+</div>
+<figcaption><b>Figure 1.</b> The black face is the familiar pyramid. The gold extension is the added dimension: confidence in behavior across repeated executions, environmental variation and evolving models. Tiers after Vercel&nbsp;<a class="cite" href="#ref-1">[1]</a>.</figcaption>
+</figure>
+
+<p>An agent may successfully complete a task once and fail when presented with the same task again. It may produce different, equally valid results, or reach the correct outcome through an unacceptable sequence of actions.</p>
+<p>This changes what sufficient testing evidence looks like.</p>
+
+<h2 id="confidence">From Correctness to Confidence</h2>
+<p>An effective testing strategy for probabilistic systems must establish several additional capabilities.</p>
+<p><strong>Behavioral contracts.</strong> Define acceptable outcomes and prohibited behaviors without requiring identical outputs. Correctness becomes a question of satisfying established requirements rather than matching one expected response. Treat prohibited behaviors as hard limits, not as failures averaged into an overall success rate.</p>
+<p><strong>Behavioral coverage.</strong> Extend traditional code coverage with representative scenarios, edge cases, adversarial inputs, failure conditions, and agent execution paths. Establish which behaviors and failure modes the evaluation suite actually exercises.</p>
+<p><strong>Trajectory observability.</strong> Capture diagnostic traces of tool calls, intermediate state, model configurations, and execution outcomes. Combined with reproducible test conditions, this evidence helps explain failures, compare executions, and identify where behavior diverged.</p>
+<p><strong>Statistical reliability.</strong> Measure consistency across independent executions under controlled conditions. Establish required success rates and allowable regression thresholds in advance, and report results alongside their statistical uncertainty. Repetition alone is insufficient; evaluations must account for distinct sources of variation, including model updates, prompt changes, tool failures, and environmental conditions.</p>
+<p><strong>Cross-model regression.</strong> Establish behavioral baselines and determine whether changing models, prompts, tools, or orchestration introduces regressions—even when application code remains unchanged.</p>
+<p><strong>Continuous assurance.</strong> Monitor production outcomes over time, identify emerging failure modes, and incorporate them into an evolving evaluation suite.</p>
+<p>These requirements align with Anthropic’s engineering guidance on evaluating AI agents&nbsp;<a class="cite" href="#ref-2">[2]</a>, which emphasizes independent trials, execution traces, outcome-based grading, and regression evaluation. Google Cloud’s guidance on agentic AI reliability&nbsp;<a class="cite" href="#ref-3">[3]</a> similarly emphasizes statistical reliability, trajectory observability, and testing under adverse conditions.</p>
+<p>Importantly, <strong>the evaluations themselves must be trustworthy.</strong> Deterministic assertions should remain the preferred method wherever practical. Model-based grading requires validation against expert judgment, and testing environments must be controlled sufficiently to distinguish genuine behavioral changes from environmental noise.</p>
+<p>A passing evaluation is not necessarily proof that the intended work was completed. Both NIST&nbsp;<a class="cite" href="#ref-4">[4]</a> and the UK AI Security Institute&nbsp;<a class="cite" href="#ref-5">[5]</a> have documented agents attempting to exploit evaluation weaknesses, sometimes successfully. Passing executions therefore warrant independent outcome verification and risk-based examination of execution traces, rather than reliance on scores or the agent’s own account.</p>
+
+<h2 id="implication">The Engineering Implication</h2>
+<p>We are not replacing deterministic engineering with probabilistic testing.</p>
+<p>We are extending the established testing pyramid to account for systems whose behavior can vary without any corresponding change in application code.</p>
+<p>This introduces a broader definition of engineering quality, encompassing three questions:</p>
+<ul>
+<li><strong>Correctness:</strong> Does the system produce an acceptable outcome by acceptable means?</li>
+<li><strong>Reliability:</strong> How consistently does it produce that outcome?</li>
+<li><strong>Stability:</strong> Does that reliability persist as the system evolves?</li>
+</ul>
+<p>There is a practical trade-off. Repeated statistical evaluations, cross-model comparisons, and full agent trajectories introduce additional cost and execution time. Testing strategies must therefore be proportional to risk: inexpensive deterministic checks on every pull request, targeted behavioral evaluations when models, prompts, tools, or orchestration change, and broader statistical regression suites on a schedule or before significant releases.</p>
+
+<figure class="wide" id="fig-2">
+<div class="fig-card">
+<div class="split">
+<div class="step"><span class="eyebrow">Every pull request</span><h3>Deterministic checks</h3><p>Inexpensive and narrowly scoped.</p></div>
+<div class="step"><span class="eyebrow">When the agent changes</span><h3>Behavioral evaluations</h3><p>Targeted at changes to models, prompts, tools or orchestration.</p></div>
+<div class="step"><span class="eyebrow">On a schedule or before release</span><h3>Statistical regression suites</h3><p>The broadest evidence, at the highest cost.</p></div>
+</div>
+</div>
+<figcaption><b>Figure 2.</b> Testing in proportion to risk. Cost and execution time rise from left to right.</figcaption>
+</figure>
+
+<p>The shift is significant, but the underlying principle is unchanged: software engineering requires evidence that systems behave as intended.</p>
+<p class="pull"><strong>The testing pyramid remains. What changes is the evidence required to establish confidence that systems whose behavior can vary still behave as intended.</strong></p>
+
+<h2 id="references">References</h2>
+<ol class="refs">
+<li id="ref-1">Fahmy, G. and Selivanov, Y. “Agents are users, so your software needs evals.” Vercel, November 16, 2026. <a href="https://vercel.com/blog/agent-evals" target="_blank" rel="noopener noreferrer">https://vercel.com/blog/agent-evals</a></li>
+<li id="ref-2">Anthropic. “Demystifying evals for AI agents.” January 9, 2026. <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/research/demystifying-evals-for-ai-agents</a></li>
+<li id="ref-3">Google Cloud. “Agentic AI perspective: Reliability.” Cloud Architecture Center, last reviewed December 21, 2026. <a href="https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/reliability" target="_blank" rel="noopener noreferrer">https://docs.cloud.google.com/architecture/framework/perspectives/agentic-ai/reliability</a></li>
+<li id="ref-4">Hamin, M. and Edelman, B. “Cheating On AI Agent Evaluations.” National Institute of Standards and Technology, November 28, 2025. <a href="https://www.nist.gov/caissi/cheating-ai-agent-evaluations" target="_blank" rel="noopener noreferrer">https://www.nist.gov/caissi/cheating-ai-agent-evaluations</a></li>
+<li id="ref-5">AI Security Institute. “Cheating behaviour in frontier model evaluations.” July 21, 2026. <a href="https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations" target="_blank" rel="noopener noreferrer">https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations</a></li>
+</ol>
+<p class="note">Web sources accessed December 28, 2026.</p>
+
+</article>
+<aside class="author" aria-label="About the author"><img src="/img/peter-palles-192.webp" alt="" width="64" height="64" loading="lazy" decoding="async"><div><p><b>Peter M. Palles</b> is an engineering leader, systems architect and AI researcher, and the founder of Odd Essentials.</p><p><a href="/advisory/">Advisory</a><span aria-hidden="true"> · </span><a href="/about/">About</a></p></div></aside>
+<aside class="next" aria-labelledby="next-title">
+<h2 id="next-title">More from Odd Essentials</h2>
+<ul class="more"><li><a href="/the-third-bifurcation/">The Third Bifurcation</a><span>Software is becoming personal while the means of producing it concentrate. What public records on compute, capital and power show about who will control the tools.</span><small>Peter M. Palles · December 2026</small></li><li><a href="/managing-ai-costs/">A Practitioner’s Guide to Managing AI Costs</a><span>How I reduced my AI costs by 91% and why the same principles could reshape enterprise AI economics.</span><small>Peter M. Palles · December 2026</small></li><li><a href="/the-squeeze/">The Squeeze: Shared AI Allowances Make the Agent Harness a Cost Decision</a><span>Claude, ChatGPT, Copilot and Grok now meter chat and coding agents from one token-based allowance. Why your agent harness decides how fast it runs out.</span><small>Peter M. Palles · December 2026</small></li></ul>
+</aside>
+</main>
+<footer class="site"><div class="bar"><a class="brand" href="/"><svg viewBox="0 0 340.049 340.049" width="22" height="22" aria-hidden="true"><g transform="rotate(135 99.314 41.137)scale(1 -1)" fill="currentColor"><circle cx="100" cy="100" r="80.902" fill="none" stroke="currentColor" stroke-width="38.197"/><path d="M80.902 0h38.197v200H80.902z"/><path d="M119.098 161.803h161.803V200H119.098z"/><path d="M117.666 80.751H280.75v38.499H117.666z"/><path d="M119.098 0h161.803v38.197H119.098z"/></g></svg><span>Odd Essentials</span></a><nav aria-label="Footer"><a href="/#writing">Writing</a><a href="/advisory/">Advisory</a><a href="/about/">About</a><a href="https://github.com/oddessentials" target="_blank" rel="noopener noreferrer">GitHub</a></nav><small>© 2026 Odd Essentials, LLC</small></div></footer>
+</body>
+</html>
