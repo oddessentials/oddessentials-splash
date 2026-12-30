@@ -1,3 +1,10 @@
+# [2.9.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.8.0...v2.9.0) (2026-12-30)
+
+
+### Features
+
+* present commerce for customers and AI agents on About and Advisory ([08c058a](https://github.com/oddessentials/oddessentials-splash/commit/08c058a8aab1406d6387353462e4ac5131332ddf))
+
 # [2.8.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.7.0...v2.8.0) (2026-12-30)
 
 
