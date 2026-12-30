@@ -1,3 +1,16 @@
+# [2.8.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.7.0...v2.8.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* match the author line on every page to the About page ([b48af38](https://github.com/oddessentials/oddessentials-splash/commit/b48af38ea36553094ef0434dfbba730df083655d))
+
+
+### Features
+
+* **about:** present the career record, selected work and a named recommendation ([dfedc82](https://github.com/oddessentials/oddessentials-splash/commit/dfedc82000ae75e61e73f189acd40e068db6a5df))
+* **advisory:** offer fractional CTO leadership and widen the review beyond AI ([f213638](https://github.com/oddessentials/oddessentials-splash/commit/f21363865ab8252fa4fd0a449ee291dde774bd95))
+
 # [2.7.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.6.0...v2.7.0) (2026-12-28)
 
 
