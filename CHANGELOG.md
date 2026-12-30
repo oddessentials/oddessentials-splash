@@ -1,3 +1,10 @@
+# [2.10.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.9.0...v2.10.0) (2026-12-30)
+
+
+### Features
+
+* refocus Advisory on revenue, cost and control, and consolidate About's selected work ([bbf5231](https://github.com/oddessentials/oddessentials-splash/commit/bbf5231782860cb425accd36dc58a6877f89206c))
+
 # [2.9.0](https://github.com/oddessentials/oddessentials-splash/compare/v2.8.0...v2.9.0) (2026-12-30)
 
 
